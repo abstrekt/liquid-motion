@@ -49,7 +49,7 @@ const svg = (name) => readFileSync(join(modules, 'lucide-static/icons', `${name}
 const inside = (name) => svg(name).replace(/<!--.*?-->/s, '').replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/\s*\n\s*/g, '').replaceAll(' />', '/>');
 export function iconsCss() {
   const image = (name) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inside(name)}</svg>`).replaceAll('%20', ' ').replaceAll('%22', "'").replaceAll('%3D', '=').replaceAll('%2F', '/')}")`;
-  const inControls = ['check', 'chevron-down', 'chevron-right', 'chevrons-up-down', 'circle-alert', 'circle-check', 'minus', 'search'];
+  const inControls = ['check', 'chevron-down', 'chevron-right', 'chevrons-up-down', 'circle-alert', 'circle-check', 'minus', 'rotate-ccw', 'search'];
   return [
     '/* The shapes the controls draw themselves */',
     block(':root', inControls.map((name) => `--ui-icon-shape-${name}: ${image(name)}`)),

@@ -34,13 +34,13 @@ export declare function Menu({ trigger, items, side, 'aria-label': label }: {
     'aria-label': string;
 }): import("react").JSX.Element;
 /** Anything that opens next to a button. `children` can be a function that gets `close`. */
-export declare function Popover({ trigger, title, side, 'aria-label': label, children }: {
+export declare function Popover({ trigger, title, side, width, className, style, 'aria-label': label, children, ...rest }: Props<'div', {
     trigger: Trigger;
     title?: ReactNode;
-    side?: 'end';
-    'aria-label'?: string;
+    side?: 'end'; /** 340 pixels unless you say so. It never gets wider than the window. */
+    width?: number | string;
     children: ReactNode | ((close: () => void) => ReactNode);
-}): import("react").JSX.Element;
+}>): import("react").JSX.Element;
 /** A few words about the one control inside it, shown on hover and keyboard focus. Never the only place for something the reader needs. */
 export declare function Tooltip({ text, delay, children }: {
     text: ReactNode;
@@ -56,8 +56,9 @@ export type ToastMessage = {
     }; /** Stays until it is closed. */
     stay?: boolean;
 };
-/** Gives a function that shows a short message at the bottom right: `toast('Saved')`. */
-export declare function useToast(): (message: ToastMessage | string) => void;
+type ShowToast = (message: ToastMessage | string) => () => void;
+/** Gives a function that shows a short message at the bottom right: `toast('Saved')`. What it gives back ends that message early. */
+export declare function useToast(): ShowToast;
 /** Put this once around the app. It shows the last three messages. */
 export declare function Toasts({ children, closeLabel }: {
     children: ReactNode;

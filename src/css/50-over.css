@@ -30,7 +30,7 @@
 }
 .ui-menu { min-width: 200px; padding: var(--ui-space-6); }
 .ui-options { min-width: anchor-size(width); padding: var(--ui-space-6); }
-.ui-popover { width: 340px; padding: var(--ui-space-20); }
+.ui-popover { width: 340px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); padding: var(--ui-space-20); }
 .ui-popover-title { margin-bottom: var(--ui-space-8); font: var(--ui-text-body-strong); }
 .ui-option {
   display: flex; align-items: center; gap: var(--ui-space-12); width: 100%; min-height: var(--ui-height-control); padding: var(--ui-space-8) var(--ui-space-12); border: 0; border-radius: 14px;

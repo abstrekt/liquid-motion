@@ -39,17 +39,22 @@ export declare function Tabs({ tabs, value, defaultValue, onValue, className, 'a
 export type Step = {
     label: ReactNode;
     href?: string;
-    state?: 'done' | 'now' | 'wrong';
+    state?: 'done' | 'now' | 'again' | 'wrong';
 };
-/** Without a `state` of its own, a step is done before `current` and still to come after it. */
-export declare function Steps({ steps, current, words, className, ...rest }: Props<'ol', {
+/**
+ * `current` is how far the work is: without a `state` of its own, a step is done before it and still to come after it.
+ * `open` is the step the reader looks at, when that can be another one.
+ */
+export declare function Steps({ steps, current, open, words, className, ...rest }: Omit<Props<'ol'>, 'children'> & {
     steps: Step[];
     current?: number;
+    open?: number;
     words?: {
-        done: string;
-        wrong: string;
+        done?: string;
+        again?: string;
+        wrong?: string;
     };
-}>): import("react").JSX.Element;
+}): import("react").JSX.Element;
 /** Which page numbers to show: the ends, and one on either side of the open page. null is a gap. */
 export declare function pageNumbers(page: number, pages: number): (number | null)[];
 export declare function Pagination({ page, pages, onPage, words, className, ...rest }: Props<'nav', {

@@ -8,11 +8,13 @@
 :where(ul, ol):where([class^="ui-"], [class*=" ui-"]) { list-style: none; }
 :where([class^="ui-"], [class*=" ui-"]):focus-visible { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
 
+/* Where a rule asks for [aria-current] it leaves out "" and "false": both mean that this is not the open page. */
+
 /* Read out by a screen reader, not shown */
 .ui-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @keyframes ui-turn { to { rotate: 1turn; } }
 
 /* Keeps room for the bold letters of a picked choice, so nothing moves when it is picked: <span class="ui-steady">Week<span aria-hidden="true">Week</span></span> */
-.ui-steady { display: inline-grid; justify-items: center; }
-.ui-steady > [aria-hidden] { height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
+.ui-steady { display: inline-block; min-width: 0; max-width: 100%; overflow: hidden; text-align: center; text-overflow: ellipsis; vertical-align: bottom; }
+.ui-steady > [aria-hidden] { display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }

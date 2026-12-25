@@ -17,15 +17,20 @@ function Radios({ options, value, defaultValue = '', onValue, disabled, name, cl
     const own = useId(), [now, pick] = usePick(value, defaultValue, onValue), { row, required } = useGroup(rest);
     return (_jsx("div", { role: "radiogroup", "aria-required": required, ...rest, ...row, className: className, children: options.map((o, i) => draw(o, _jsx("input", { type: "radio", "aria-labelledby": o.hint ? `${own}-${i}` : undefined, "aria-describedby": o.hint ? `${own}-${i}-hint` : undefined, name: name ?? own, value: o.value, checked: o.value === now, disabled: disabled || o.disabled, onChange: () => pick(o.value), className: "ui-radio", "aria-invalid": row['aria-invalid'] }), `${own}-${i}`)) }));
 }
+/** These look like buttons, so Return presses the one that has the focus. Left alone, the browser would send the form. */
+const press = (e) => { if (e.key === 'Enter' && e.target instanceof HTMLInputElement) {
+    e.preventDefault();
+    e.target.click();
+} };
 const choice = (o, input) => _jsxs("label", { className: "ui-choice", children: [input, o.label] }, o.value);
 /** One of a few, all in view. The arrow keys move the pick. */
-export const Choices = ({ className, ...rest }) => _jsx(Radios, { ...rest, className: cx('ui-choices', className), draw: choice });
+export const Choices = ({ className, ...rest }) => _jsx(Radios, { onKeyDown: press, ...rest, className: cx('ui-choices', className), draw: choice });
 /** The same, joined. For two to five short words. */
-export const Segmented = ({ className, ...rest }) => _jsx(Radios, { ...rest, className: cx('ui-segmented', className), draw: (o, input) => _jsxs("label", { className: "ui-choice", children: [input, _jsx(Steady, { text: o.label })] }, o.value) });
+export const Segmented = ({ className, ...rest }) => _jsx(Radios, { onKeyDown: press, ...rest, className: cx('ui-segmented', className), draw: (o, input) => _jsxs("label", { className: "ui-choice", children: [input, _jsx(Steady, { text: o.label })] }, o.value) });
 /** Any number of a few. */
 export function MultiChoices({ options, value, defaultValue = [], onValue, disabled, name, className, ...rest }) {
     const [now, pick] = usePick(value, defaultValue, onValue), { row: { 'aria-invalid': _, ...row } } = useGroup(rest);
-    return (_jsx("div", { role: "group", ...rest, ...row, className: cx('ui-choices', className), children: options.map((o) => choice(o, _jsx("input", { type: "checkbox", name: name, value: o.value, checked: now.includes(o.value), disabled: disabled || o.disabled, onChange: (e) => pick(e.currentTarget.checked ? [...now, o.value] : now.filter((v) => v !== o.value)) }))) }));
+    return (_jsx("div", { role: "group", onKeyDown: press, ...rest, ...row, className: cx('ui-choices', className), children: options.map((o) => choice(o, _jsx("input", { type: "checkbox", name: name, value: o.value, checked: now.includes(o.value), disabled: disabled || o.disabled, onChange: (e) => pick(e.currentTarget.checked ? [...now, o.value] : now.filter((v) => v !== o.value)) }))) }));
 }
 function Check({ label, hint, onValue, onChange, className, ...rest }) {
     const id = useId();

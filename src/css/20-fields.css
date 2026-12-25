@@ -78,7 +78,8 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 /* Where the browser allows it, its list looks like the menu. Elsewhere it is the computer's own list. */
 @supports (appearance: base-select) {
   .ui-select > select, .ui-select > select::picker(select) { appearance: base-select; }
-  .ui-select > select { align-items: center; }
+  /* Long words are cut before the arrow, not under it. */
+  .ui-select > select { align-items: center; overflow: clip; overflow-clip-margin: content-box; }
   .ui-select > select::picker-icon { display: none; }
   .ui-select > select::picker(select) { max-height: 360px; margin-block: var(--ui-space-6); padding: var(--ui-space-6); border: 0; border-radius: var(--ui-radius-panel); background: var(--ui-float); color: var(--ui-ink); box-shadow: var(--ui-shadow-float); }
   .ui-select option { gap: var(--ui-space-8); min-height: var(--ui-height-control); padding: var(--ui-space-8) var(--ui-space-12); border-radius: 14px; font: var(--ui-text-body); cursor: pointer; }
@@ -133,13 +134,13 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 }
 
 /* Segmented: the same, joined, for two to five short words */
-.ui-segmented { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; max-width: 100%; padding: var(--ui-space-4); border-radius: var(--ui-radius-control); background: var(--ui-control); }
+.ui-segmented { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); max-width: 100%; padding: var(--ui-space-4); border-radius: var(--ui-radius-control); background: var(--ui-control); }
 .ui-segmented > .ui-choice {
-  justify-content: center; gap: var(--ui-space-6); min-height: var(--ui-height-small); padding: var(--ui-space-4) var(--ui-space-10); background: none; white-space: nowrap;
+  justify-content: center; gap: 0; min-width: 0; min-height: var(--ui-height-small); padding: var(--ui-space-4); background: none; white-space: nowrap;
 
-  /* Room for the tick on both sides, so picking a part doesn't move the words. */
-  &::before, &::after { content: ""; flex: none; width: 16px; height: 16px; }
-
+  /* Room for the tick on both sides, so picking a part doesn't move the words. In a narrow place the empty room goes first. */
+  &::before, &::after { content: ""; flex: 0 9999 auto; width: 28px; min-width: 0; height: 16px; }
+  &:has(:checked)::before { flex-shrink: 0; width: 28px; mask-position: right var(--ui-space-6) center; mask-size: 16px; }
   &:hover:not(:has(:disabled)) { background: var(--ui-control); }
   &:active:not(:has(:disabled)) { background: var(--ui-control-hover); }
   /* The picked one stays the same under the pointer: pressing it does nothing, and a stronger tint on the track would leave the text too faint. */

@@ -50,9 +50,9 @@ export function Menu({ trigger, items, side, 'aria-label': label }: { trigger: T
   );
 }
 /** Anything that opens next to a button. `children` can be a function that gets `close`. */
-export function Popover({ trigger, title, side, 'aria-label': label, children }: { trigger: Trigger; title?: ReactNode; side?: 'end'; 'aria-label'?: string; children: ReactNode | ((close: () => void) => ReactNode) }) {
+export function Popover({ trigger, title, side, width, className, style, 'aria-label': label, children, ...rest }: Props<'div', { trigger: Trigger; title?: ReactNode; side?: 'end'; /** 340 pixels unless you say so. It never gets wider than the window. */ width?: number | string; children: ReactNode | ((close: () => void) => ReactNode) }>) {
   const { button, panel, id, open, close } = useOpener(trigger, 'dialog');
-  return <>{button}<div {...panel} role="dialog" aria-label={label} aria-labelledby={title && !label ? `${id}-title` : undefined} data-side={side} className="ui-popover">{title && <div className="ui-popover-title" id={`${id}-title`}>{title}</div>}{open && (typeof children === 'function' ? children(close) : children)}</div></>;
+  return <>{button}<div {...rest} {...panel} role="dialog" aria-label={label} aria-labelledby={title && !label ? `${id}-title` : undefined} data-side={side} className={cx('ui-popover', className)} style={{ width, ...style, ...panel.style }}>{title && <div className="ui-popover-title" id={`${id}-title`}>{title}</div>}{open && (typeof children === 'function' ? children(close) : children)}</div></>;
 }
 
 /** A few words about the one control inside it, shown on hover and keyboard focus. Never the only place for something the reader needs. */
@@ -76,8 +76,9 @@ export function Tooltip({ text, delay = 400, children }: { text: ReactNode; dela
 }
 
 export type ToastMessage = { text: ReactNode; icon?: IconLike; action?: { label: string; onPress: () => void }; /** Stays until it is closed. */ stay?: boolean };
-const ToastContext = createContext<((message: ToastMessage | string) => void) | null>(null);
-/** Gives a function that shows a short message at the bottom right: `toast('Saved')`. */
+type ShowToast = (message: ToastMessage | string) => () => void;
+const ToastContext = createContext<ShowToast | null>(null);
+/** Gives a function that shows a short message at the bottom right: `toast('Saved')`. What it gives back ends that message early. */
 export function useToast() {
   const toast = use(ToastContext);
   if (!toast) throw new Error('useToast needs <Toasts> around the app.');
@@ -99,9 +100,10 @@ function Toast({ message, onGone, closeLabel }: { message: ToastMessage; onGone:
 /** Put this once around the app. It shows the last three messages. */
 export function Toasts({ children, closeLabel = 'Close' }: { children: ReactNode; closeLabel?: string }) {
   const [list, setList] = useState<{ id: number; message: ToastMessage }[]>([]), next = useRef(0), box = useRef<HTMLDivElement>(null);
-  const toast = useCallback((message: ToastMessage | string) => setList((old) => [...old, { id: next.current++, message: typeof message === 'string' ? { text: message } : message }].slice(-3)), []);
+  const end = useCallback((id: number) => setList((old) => old.filter((t) => t.id !== id)), []);
+  const toast = useCallback<ShowToast>((message) => { const id = next.current++; setList((old) => [...old, { id, message: typeof message === 'string' ? { text: message } : message }].slice(-3)); return () => end(id); }, [end]);
   // Shown again for each message, so it also lies on top of a dialog that was opened later.
   const last = list.at(-1)?.id;
   useEffect(() => { const el = box.current!; if (el.matches(':popover-open')) el.hidePopover(); el.showPopover(); }, [last]);
-  return <ToastContext value={toast}>{children}<div ref={box} popover="manual" role="status" className="ui-toasts">{list.map(({ id, message }) => <Toast key={id} message={message} closeLabel={closeLabel} onGone={() => setList((old) => old.filter((t) => t.id !== id))} />)}</div></ToastContext>;
+  return <ToastContext value={toast}>{children}<div ref={box} popover="manual" role="status" className="ui-toasts">{list.map(({ id, message }) => <Toast key={id} message={message} closeLabel={closeLabel} onGone={() => end(id)} />)}</div></ToastContext>;
 }

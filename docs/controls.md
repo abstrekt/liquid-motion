@@ -30,7 +30,7 @@ Each one in React and in plain HTML. `npm run gallery` in this repository shows 
 | Select | `<Select options={[{ value, label }]} placeholder>`. As wide as its form row; a pill outside one | `<span class="ui-select ui-select-wide"><select>…</select></span>` |
 | Dropdown | `<Dropdown options={[{ value, label, hint, picture }]}>`: a select with a picture and a second line per row. More than 8 options bring a search box | needs a script |
 | Combobox | `<Combobox options>`: type to narrow a long list | needs a script; `<input class="ui-input" list="…">` is close |
-| Choice | `<Choices options>` for one, `<MultiChoices options>` for any number | `<div class="ui-choices" role="radiogroup"><label class="ui-choice"><input type="radio" name="a">Day</label></div>` |
+| Choice | `<Choices options>` for one, `<MultiChoices options>` for any number. Return presses a choice and doesn't send the form | `<div class="ui-choices" role="radiogroup"><label class="ui-choice"><input type="radio" name="a">Day</label></div>` |
 | Segmented choice | `<Segmented options>` | the same, with `ui-segmented` |
 | Slider | `<Slider min max valueText={(v) => v + '%'}>` | `<input type="range" class="ui-slider" oninput="this.style.setProperty('--ui-value', this.value + '%')">` |
 | Checkbox | `<Checkbox label hint partly>` | `<label class="ui-check"><input type="checkbox" class="ui-checkbox">Remember me</label>` |
@@ -47,7 +47,7 @@ Each one in React and in plain HTML. `npm run gallery` in this repository shows 
 | Side menu | `<SideMenu aria-label="Main"><SideItem href icon current count>`, `<SideHeading>`, `<SideEnd>` for items at its foot. `slim` makes it 96 wide, with icons above their words | `<nav class="ui-side-menu ui-side-menu-slim"><a class="ui-side-item" aria-current="page">` |
 | Top bar | `<TopBar start title end>` | `<header class="ui-top-bar">` |
 | Tabs | `<Tabs aria-label tabs={[{ value, label, content }]}>` | for pages: `<nav class="ui-tabs"><a class="ui-tab" aria-current="page">` |
-| Steps | `<Steps steps={[{ label }]} current={1}>` | `<ol class="ui-steps"><li class="ui-step" data-state="done">`. States: `done`, `now`, `wrong` |
+| Steps | `<Steps steps={[{ label, href, state }]} current={1}>`. `state` can be `again` or `wrong`. `open` is the step the reader looks at, when that is not the one the work is at | `<ol class="ui-steps"><li class="ui-step" data-state="done">`. States: `done`, `now`, `again`, `wrong`. `data-open="true"` for the open one |
 | Page numbers | `<Pagination page pages onPage>` | `<ul class="ui-pages"><li><a class="ui-page" aria-current="page">` |
 | Breadcrumbs | `<Breadcrumbs items={[{ label, href }]}>` | `<ol class="ui-crumbs"><li><a>` |
 
@@ -81,6 +81,6 @@ Use the chart colours in their order. Every series also needs its name or value 
 | Dialog | `<Dialog open onClose title actions>`. With `onSubmit` it is a form | `<dialog class="ui-dialog" id="a">`, opened by `<button command="show-modal" commandfor="a">` |
 | Side sheet | `<SideSheet open onClose title actions>` | `<dialog class="ui-dialog ui-sheet">` |
 | Menu | `<Menu aria-label="File" trigger={<Button>File</Button>} items={[{ label, icon, onPick, danger }, 'line']}>` | `<div popover class="ui-menu" id="b">` and `<button popovertarget="b">` |
-| Popover | `<Popover trigger title>` | the same, with `ui-popover` |
+| Popover | `<Popover trigger title width={480} className>` | the same, with `ui-popover` |
 | Tooltip | `<Tooltip text>` around one control | `<span class="ui-tooltip-spot"><button aria-describedby="t">…</button><span class="ui-tooltip" role="tooltip" id="t">…</span></span>` |
-| Toast | `<Toasts>` once around the app, then `const toast = useToast(); toast('Saved')` or `toast({ text, action: { label: 'Undo', onPress } })` | needs a script; the box is `<div class="ui-toasts"><div class="ui-toast">` |
+| Toast | `<Toasts>` once around the app, then `const toast = useToast(); toast('Saved')` or `toast({ text, action: { label: 'Undo', onPress } })`. It gives back a function that ends that message early | needs a script; the box is `<div class="ui-toasts"><div class="ui-toast">` |

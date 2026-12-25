@@ -47,9 +47,9 @@
 
   &:hover:not(:disabled) { background: var(--ui-control); }
   &:active:not(:disabled) { background: var(--ui-control-hover); .ui-row-detail { color: var(--ui-ink); } }
-  &[aria-current], &[aria-pressed=true] { background: var(--ui-accent-soft); .ui-row-detail { color: var(--ui-ink); } }
-  &:is([aria-current], [aria-pressed=true]):hover { background: var(--ui-accent-soft-hover); }
-  &:is([aria-current], [aria-pressed=true]):active { background: var(--ui-accent-soft-pressed); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])), &[aria-pressed=true] { background: var(--ui-accent-soft); .ui-row-detail { color: var(--ui-ink); } }
+  &:is([aria-current]:where(:not([aria-current=""], [aria-current=false])), [aria-pressed=true]):hover { background: var(--ui-accent-soft-hover); }
+  &:is([aria-current]:where(:not([aria-current=""], [aria-current=false])), [aria-pressed=true]):active { background: var(--ui-accent-soft-pressed); }
   &:disabled { opacity: .5; cursor: default; }
 }
 
@@ -71,7 +71,7 @@
 }
 
 /* On something picked, one see-through colour on another would leave the words too faint. */
-:is([aria-selected=true], [aria-current], [aria-pressed=true]):not(.ui-tab) :is(.ui-chip:not([class*="ui-chip-"]), .ui-count) { background: var(--ui-page); }
+:is([aria-selected=true], [aria-current]:where(:not([aria-current=""], [aria-current=false])), [aria-pressed=true]):not(.ui-tab) :where(.ui-chip:not([class*="ui-chip-"]), .ui-count) { background: var(--ui-page); }
 
 /* Avatar: a picture, or the first letters of a name */
 .ui-avatar { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--ui-radius-control); overflow: hidden; background: var(--ui-accent-tint); color: var(--ui-accent-text); font: var(--ui-text-caption); object-fit: cover; user-select: none; }

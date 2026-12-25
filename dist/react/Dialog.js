@@ -1,6 +1,6 @@
 'use client';
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef } from 'react';
 import { cx } from './shared.js';
 /** Opens and closes a <dialog> with `open`. The browser keeps the focus inside, and gives it back afterwards. */
 export function useDialog({ open, onClose }) {
@@ -12,8 +12,8 @@ export function useDialog({ open, onClose }) {
         if (!open && dialog.open)
             dialog.close();
     }, [open]);
-    // Leaving the page while it is open must also give the focus back.
-    useEffect(() => { const dialog = ref.current; return () => dialog.close(); }, []);
+    // Taken off the page while it is open, it must also give the focus back. A plain effect would be too late: the element is gone by then.
+    useLayoutEffect(() => { const dialog = ref.current; return () => dialog.close(); }, []);
     return { ref, onCancel: (e) => { if (e.target !== e.currentTarget)
             return; e.preventDefault(); onClose(); } };
 }

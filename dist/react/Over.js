@@ -49,9 +49,9 @@ export function Menu({ trigger, items, side, 'aria-label': label }) {
                 }) })] }));
 }
 /** Anything that opens next to a button. `children` can be a function that gets `close`. */
-export function Popover({ trigger, title, side, 'aria-label': label, children }) {
+export function Popover({ trigger, title, side, width, className, style, 'aria-label': label, children, ...rest }) {
     const { button, panel, id, open, close } = useOpener(trigger, 'dialog');
-    return _jsxs(_Fragment, { children: [button, _jsxs("div", { ...panel, role: "dialog", "aria-label": label, "aria-labelledby": title && !label ? `${id}-title` : undefined, "data-side": side, className: "ui-popover", children: [title && _jsx("div", { className: "ui-popover-title", id: `${id}-title`, children: title }), open && (typeof children === 'function' ? children(close) : children)] })] });
+    return _jsxs(_Fragment, { children: [button, _jsxs("div", { ...rest, ...panel, role: "dialog", "aria-label": label, "aria-labelledby": title && !label ? `${id}-title` : undefined, "data-side": side, className: cx('ui-popover', className), style: { width, ...style, ...panel.style }, children: [title && _jsx("div", { className: "ui-popover-title", id: `${id}-title`, children: title }), open && (typeof children === 'function' ? children(close) : children)] })] });
 }
 /** A few words about the one control inside it, shown on hover and keyboard focus. Never the only place for something the reader needs. */
 export function Tooltip({ text, delay = 400, children }) {
@@ -72,7 +72,7 @@ export function Tooltip({ text, delay = 400, children }) {
             turn(true); }, onBlur: () => turn(false), onPointerDown: () => turn(false), children: [cloneElement(children, { 'aria-describedby': cx(children.props['aria-describedby'], id), style: { ...children.props.style, anchorName: anchor } }), _jsx("span", { ref: ref, popover: "manual", role: "tooltip", id: id, className: "ui-tooltip", style: { positionAnchor: anchor }, children: text })] }));
 }
 const ToastContext = createContext(null);
-/** Gives a function that shows a short message at the bottom right: `toast('Saved')`. */
+/** Gives a function that shows a short message at the bottom right: `toast('Saved')`. What it gives back ends that message early. */
 export function useToast() {
     const toast = use(ToastContext);
     if (!toast)
@@ -90,10 +90,11 @@ function Toast({ message, onGone, closeLabel }) {
 /** Put this once around the app. It shows the last three messages. */
 export function Toasts({ children, closeLabel = 'Close' }) {
     const [list, setList] = useState([]), next = useRef(0), box = useRef(null);
-    const toast = useCallback((message) => setList((old) => [...old, { id: next.current++, message: typeof message === 'string' ? { text: message } : message }].slice(-3)), []);
+    const end = useCallback((id) => setList((old) => old.filter((t) => t.id !== id)), []);
+    const toast = useCallback((message) => { const id = next.current++; setList((old) => [...old, { id, message: typeof message === 'string' ? { text: message } : message }].slice(-3)); return () => end(id); }, [end]);
     // Shown again for each message, so it also lies on top of a dialog that was opened later.
     const last = list.at(-1)?.id;
     useEffect(() => { const el = box.current; if (el.matches(':popover-open'))
         el.hidePopover(); el.showPopover(); }, [last]);
-    return _jsxs(ToastContext, { value: toast, children: [children, _jsx("div", { ref: box, popover: "manual", role: "status", className: "ui-toasts", children: list.map(({ id, message }) => _jsx(Toast, { message: message, closeLabel: closeLabel, onGone: () => setList((old) => old.filter((t) => t.id !== id)) }, id)) })] });
+    return _jsxs(ToastContext, { value: toast, children: [children, _jsx("div", { ref: box, popover: "manual", role: "status", className: "ui-toasts", children: list.map(({ id, message }) => _jsx(Toast, { message: message, closeLabel: closeLabel, onGone: () => end(id) }, id)) })] });
 }

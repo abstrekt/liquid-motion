@@ -2645,6 +2645,24 @@
    "fill": "raised",
    "radius": "0",
    "opacity": 1
+  },
+  {
+   "name": "Step",
+   "state": "Again",
+   "width": 93,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Step",
+   "state": "Open",
+   "width": 95,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
   }
  ]
 }

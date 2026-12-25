@@ -210,6 +210,7 @@
   --ui-icon-shape-circle-alert: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
   --ui-icon-shape-circle-check: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m16 9-5.5 5.5L8 12'/%3E%3C/svg%3E");
   --ui-icon-shape-minus: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+  --ui-icon-shape-rotate-ccw: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E");
   --ui-icon-shape-search: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E");
 }
 
@@ -290,14 +291,16 @@ span.ui-icon { background: currentColor; mask: var(--ui-icon) center / contain n
 :where(ul, ol):where([class^="ui-"], [class*=" ui-"]) { list-style: none; }
 :where([class^="ui-"], [class*=" ui-"]):focus-visible { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
 
+/* Where a rule asks for [aria-current] it leaves out "" and "false": both mean that this is not the open page. */
+
 /* Read out by a screen reader, not shown */
 .ui-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @keyframes ui-turn { to { rotate: 1turn; } }
 
 /* Keeps room for the bold letters of a picked choice, so nothing moves when it is picked: <span class="ui-steady">Week<span aria-hidden="true">Week</span></span> */
-.ui-steady { display: inline-grid; justify-items: center; }
-.ui-steady > [aria-hidden] { height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
+.ui-steady { display: inline-block; min-width: 0; max-width: 100%; overflow: hidden; text-align: center; text-overflow: ellipsis; vertical-align: bottom; }
+.ui-steady > [aria-hidden] { display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
 
 /* Button: .ui-button, with -primary, -quiet or -danger, -small, -wide */
 .ui-button {
@@ -445,7 +448,8 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 /* Where the browser allows it, its list looks like the menu. Elsewhere it is the computer's own list. */
 @supports (appearance: base-select) {
   .ui-select > select, .ui-select > select::picker(select) { appearance: base-select; }
-  .ui-select > select { align-items: center; }
+  /* Long words are cut before the arrow, not under it. */
+  .ui-select > select { align-items: center; overflow: clip; overflow-clip-margin: content-box; }
   .ui-select > select::picker-icon { display: none; }
   .ui-select > select::picker(select) { max-height: 360px; margin-block: var(--ui-space-6); padding: var(--ui-space-6); border: 0; border-radius: var(--ui-radius-panel); background: var(--ui-float); color: var(--ui-ink); box-shadow: var(--ui-shadow-float); }
   .ui-select option { gap: var(--ui-space-8); min-height: var(--ui-height-control); padding: var(--ui-space-8) var(--ui-space-12); border-radius: 14px; font: var(--ui-text-body); cursor: pointer; }
@@ -500,13 +504,13 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 }
 
 /* Segmented: the same, joined, for two to five short words */
-.ui-segmented { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; max-width: 100%; padding: var(--ui-space-4); border-radius: var(--ui-radius-control); background: var(--ui-control); }
+.ui-segmented { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); max-width: 100%; padding: var(--ui-space-4); border-radius: var(--ui-radius-control); background: var(--ui-control); }
 .ui-segmented > .ui-choice {
-  justify-content: center; gap: var(--ui-space-6); min-height: var(--ui-height-small); padding: var(--ui-space-4) var(--ui-space-10); background: none; white-space: nowrap;
+  justify-content: center; gap: 0; min-width: 0; min-height: var(--ui-height-small); padding: var(--ui-space-4); background: none; white-space: nowrap;
 
-  /* Room for the tick on both sides, so picking a part doesn't move the words. */
-  &::before, &::after { content: ""; flex: none; width: 16px; height: 16px; }
-
+  /* Room for the tick on both sides, so picking a part doesn't move the words. In a narrow place the empty room goes first. */
+  &::before, &::after { content: ""; flex: 0 9999 auto; width: 28px; min-width: 0; height: 16px; }
+  &:has(:checked)::before { flex-shrink: 0; width: 28px; mask-position: right var(--ui-space-6) center; mask-size: 16px; }
   &:hover:not(:has(:disabled)) { background: var(--ui-control); }
   &:active:not(:has(:disabled)) { background: var(--ui-control-hover); }
   /* The picked one stays the same under the pointer: pressing it does nothing, and a stronger tint on the track would leave the text too faint. */
@@ -585,10 +589,10 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
   > .ui-icon { color: var(--ui-muted); }
   &:hover { background: var(--ui-control); }
   &:active { background: var(--ui-control-hover); }
-  &[aria-current] { background: var(--ui-accent-soft); font: var(--ui-text-body-strong); }
-  &[aria-current] > .ui-icon { color: var(--ui-accent-text); }
-  &[aria-current]:hover { background: var(--ui-accent-soft-hover); }
-  &[aria-current]:active { background: var(--ui-accent-soft-pressed); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])) { background: var(--ui-accent-soft); font: var(--ui-text-body-strong); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])) > .ui-icon { color: var(--ui-accent-text); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):hover { background: var(--ui-accent-soft-hover); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):active { background: var(--ui-accent-soft-pressed); }
   &[aria-disabled=true] { opacity: .5; cursor: default; background: none; }
 }
 .ui-side-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -603,10 +607,10 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
   &:hover { color: var(--ui-ink); }
   &:active { color: var(--ui-ink); }
   /* The pill is a layer of its own, so it can slide from page to page when movement is on. */
-  &[aria-current] { background: none; color: var(--ui-ink); font: var(--ui-text-small-strong); }
-  &[aria-current]::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--ui-accent-soft); }
-  &[aria-current]:hover::before { background: var(--ui-accent-soft-hover); }
-  &[aria-current]:active::before { background: var(--ui-accent-soft-pressed); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])) { background: none; color: var(--ui-ink); font: var(--ui-text-small-strong); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false]))::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--ui-accent-soft); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):hover::before { background: var(--ui-accent-soft-hover); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):active::before { background: var(--ui-accent-soft-pressed); }
   > .ui-side-label { flex: none; max-width: 100%; }
   > .ui-count { position: absolute; top: var(--ui-space-4); left: calc(50% + 4px); min-width: 18px; padding: 1px var(--ui-space-4); background: var(--ui-accent-fill); color: var(--ui-on-accent); }
 }
@@ -629,20 +633,23 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
   &:disabled { opacity: .5; cursor: default; }
   /* Inside the edge: the strip scrolls, so it would cut a ring outside */
   &:focus-visible { outline-offset: -2px; }
-  &:is([aria-selected=true], [aria-current]) { color: var(--ui-ink); font: var(--ui-text-body-strong); }
-  &:is([aria-selected=true], [aria-current])::after { content: ""; position: absolute; inset-inline: var(--ui-space-12); bottom: 0; height: 3px; border-radius: 2px; background: var(--ui-accent-fill); }
+  &:is([aria-selected=true], [aria-current]:where(:not([aria-current=""], [aria-current=false]))) { color: var(--ui-ink); font: var(--ui-text-body-strong); }
+  &:is([aria-selected=true], [aria-current]:where(:not([aria-current=""], [aria-current=false])))::after { content: ""; position: absolute; inset-inline: var(--ui-space-12); bottom: 0; height: 3px; border-radius: 2px; background: var(--ui-accent-fill); }
 }
 .ui-tab-panel { padding-top: var(--ui-space-20); border-radius: var(--ui-radius-field); }
 .ui-count { min-width: 20px; padding: 2px var(--ui-space-6); border-radius: var(--ui-radius-control); background: var(--ui-control-hover); color: var(--ui-ink); font: var(--ui-text-caption); text-align: center; font-variant-numeric: tabular-nums; }
 
-/* Steps: data-state is done, now, wrong or nothing */
+/* Steps: data-state is done, now, again, wrong or nothing. data-open="true" is the one the reader looks at, when that is not the one the work is at. */
 .ui-steps { display: flex; flex-wrap: wrap; gap: var(--ui-space-8) var(--ui-space-24); counter-reset: ui-step; }
 .ui-step { display: flex; align-items: center; gap: var(--ui-space-8); min-height: 24px; color: var(--ui-muted); font: var(--ui-text-body); counter-increment: ui-step; }
 .ui-step::before { content: counter(ui-step); display: grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1.5px solid var(--ui-line-control); border-radius: 50%; font: var(--ui-text-caption); }
-.ui-step[data-state=done], .ui-step[data-state=now], .ui-step[data-state=wrong] { color: var(--ui-ink); }
-.ui-step[data-state=now] { font: var(--ui-text-body-strong); }
+.ui-step:is([data-state], [data-open=true]) { color: var(--ui-ink); }
+.ui-step[data-state=now]:not([data-open=false]), .ui-step[data-open=true] { font: var(--ui-text-body-strong); }
+.ui-step[data-open=true] { position: relative; }
+.ui-step[data-open=true]::after { content: ""; position: absolute; inset-inline: var(--ui-space-32) 0; bottom: calc(var(--ui-space-6) * -1); height: 3px; border-radius: 2px; background: var(--ui-accent-fill); }
 .ui-step[data-state=now]::before { border-color: var(--ui-accent-fill); background: var(--ui-accent-fill); color: var(--ui-on-accent); }
-.ui-step:is([data-state=done], [data-state=wrong])::before { content: ""; border: 0; background: var(--ui-accent-text); mask: var(--ui-icon-shape-circle-check) center / contain no-repeat; border-radius: 0; }
+.ui-step:is([data-state=done], [data-state=again], [data-state=wrong])::before { content: ""; border: 0; background: var(--ui-accent-text); mask: var(--ui-icon-shape-circle-check) center / contain no-repeat; border-radius: 0; }
+.ui-step[data-state=again]::before { background: var(--ui-yellow); mask-image: var(--ui-icon-shape-rotate-ccw); }
 .ui-step[data-state=wrong]::before { background: var(--ui-red); mask-image: var(--ui-icon-shape-circle-alert); }
 .ui-step > a { color: inherit; text-decoration: none; border-radius: var(--ui-space-4); }
 :is(.ui-step > a, .ui-crumbs a):focus-visible { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
@@ -658,9 +665,9 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 
   &:hover:not(:disabled) { background: var(--ui-control); }
   &:active:not(:disabled) { background: var(--ui-control-hover); }
-  &[aria-current] { background: var(--ui-accent-soft); font: var(--ui-text-meta-strong); }
-  &[aria-current]:hover { background: var(--ui-accent-soft-hover); }
-  &[aria-current]:active { background: var(--ui-accent-soft-pressed); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])) { background: var(--ui-accent-soft); font: var(--ui-text-meta-strong); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):hover { background: var(--ui-accent-soft-hover); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):active { background: var(--ui-accent-soft-pressed); }
   &:disabled { opacity: .5; cursor: default; }
 }
 .ui-page-gap { min-width: 24px; color: var(--ui-muted); font: var(--ui-text-meta); text-align: center; }
@@ -672,8 +679,8 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 .ui-crumbs a { padding: 2px var(--ui-space-6); border-radius: var(--ui-space-6); color: var(--ui-muted); text-decoration: none; }
 .ui-crumbs a:hover { background: var(--ui-control); color: var(--ui-ink); }
 .ui-crumbs a:active { background: var(--ui-control-hover); color: var(--ui-ink); }
-.ui-crumbs a[aria-current] { color: var(--ui-ink); }
-.ui-crumbs span[aria-current] { padding: 2px var(--ui-space-6); color: var(--ui-ink); }
+.ui-crumbs a[aria-current]:where(:not([aria-current=""], [aria-current=false])) { color: var(--ui-ink); }
+.ui-crumbs span[aria-current]:where(:not([aria-current=""], [aria-current=false])) { padding: 2px var(--ui-space-6); color: var(--ui-ink); }
 
 /* Card. -link is a card that is a link or a button. */
 .ui-card { display: flex; flex-direction: column; gap: var(--ui-space-12); min-width: 0; padding: var(--ui-space-20); border: 0; border-radius: var(--ui-radius-panel); background: var(--ui-raised); color: var(--ui-ink); font: var(--ui-text-body); text-align: start; text-decoration: none; overflow-wrap: anywhere; }
@@ -724,9 +731,9 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 
   &:hover:not(:disabled) { background: var(--ui-control); }
   &:active:not(:disabled) { background: var(--ui-control-hover); .ui-row-detail { color: var(--ui-ink); } }
-  &[aria-current], &[aria-pressed=true] { background: var(--ui-accent-soft); .ui-row-detail { color: var(--ui-ink); } }
-  &:is([aria-current], [aria-pressed=true]):hover { background: var(--ui-accent-soft-hover); }
-  &:is([aria-current], [aria-pressed=true]):active { background: var(--ui-accent-soft-pressed); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])), &[aria-pressed=true] { background: var(--ui-accent-soft); .ui-row-detail { color: var(--ui-ink); } }
+  &:is([aria-current]:where(:not([aria-current=""], [aria-current=false])), [aria-pressed=true]):hover { background: var(--ui-accent-soft-hover); }
+  &:is([aria-current]:where(:not([aria-current=""], [aria-current=false])), [aria-pressed=true]):active { background: var(--ui-accent-soft-pressed); }
   &:disabled { opacity: .5; cursor: default; }
 }
 
@@ -748,7 +755,7 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 }
 
 /* On something picked, one see-through colour on another would leave the words too faint. */
-:is([aria-selected=true], [aria-current], [aria-pressed=true]):not(.ui-tab) :is(.ui-chip:not([class*="ui-chip-"]), .ui-count) { background: var(--ui-page); }
+:is([aria-selected=true], [aria-current]:where(:not([aria-current=""], [aria-current=false])), [aria-pressed=true]):not(.ui-tab) :where(.ui-chip:not([class*="ui-chip-"]), .ui-count) { background: var(--ui-page); }
 
 /* Avatar: a picture, or the first letters of a name */
 .ui-avatar { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--ui-radius-control); overflow: hidden; background: var(--ui-accent-tint); color: var(--ui-accent-text); font: var(--ui-text-caption); object-fit: cover; user-select: none; }
@@ -831,7 +838,7 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 }
 .ui-menu { min-width: 200px; padding: var(--ui-space-6); }
 .ui-options { min-width: anchor-size(width); padding: var(--ui-space-6); }
-.ui-popover { width: 340px; padding: var(--ui-space-20); }
+.ui-popover { width: 340px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); padding: var(--ui-space-20); }
 .ui-popover-title { margin-bottom: var(--ui-space-8); font: var(--ui-text-body-strong); }
 .ui-option {
   display: flex; align-items: center; gap: var(--ui-space-12); width: 100%; min-height: var(--ui-height-control); padding: var(--ui-space-8) var(--ui-space-12); border: 0; border-radius: 14px;

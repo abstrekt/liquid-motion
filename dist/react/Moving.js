@@ -31,12 +31,16 @@ export function Tabs({ tabs, value, defaultValue, onValue, className, 'aria-labe
     };
     return (_jsxs("div", { ...rest, className: className, children: [_jsx("div", { className: "ui-tabs", role: "tablist", "aria-label": label, onKeyDown: key, children: tabs.map((t) => _jsxs("button", { type: "button", role: "tab", id: `${id}-${t.value}`, "aria-selected": t.value === now, "aria-controls": t.value === now && t.content !== undefined ? `${id}-panel` : undefined, tabIndex: t.value === now ? 0 : -1, disabled: t.disabled, className: "ui-tab", onClick: () => pick(t.value), children: [showIcon(t.icon), typeof t.label === 'string' ? _jsx(Steady, { text: t.label }) : t.label, t.count !== undefined && _jsx("span", { className: "ui-count", children: t.count })] }, t.value)) }), open?.content !== undefined && _jsx("div", { className: "ui-tab-panel", role: "tabpanel", id: `${id}-panel`, "aria-labelledby": `${id}-${now}`, tabIndex: 0, children: open.content })] }));
 }
-/** Without a `state` of its own, a step is done before `current` and still to come after it. */
-export function Steps({ steps, current, words = { done: 'Done', wrong: 'Needs attention' }, className, ...rest }) {
+/**
+ * `current` is how far the work is: without a `state` of its own, a step is done before it and still to come after it.
+ * `open` is the step the reader looks at, when that can be another one.
+ */
+export function Steps({ steps, current, open, words, className, ...rest }) {
+    const say = { done: 'Done', again: 'Do again', wrong: 'Needs attention', ...words };
     return (_jsx("ol", { ...rest, className: cx('ui-steps', className), children: steps.map((s, i) => {
             const state = s.state ?? (current === undefined || i > current ? undefined : i === current ? 'now' : 'done');
-            const said = state === 'done' || state === 'wrong' ? _jsxs("span", { className: "ui-hidden", children: [", ", words[state]] }) : null;
-            return _jsx("li", { className: "ui-step", "data-state": state, "aria-current": i === current ? 'step' : undefined, children: s.href ? _jsxs("a", { href: s.href, children: [s.label, said] }) : _jsxs("span", { children: [s.label, said] }) }, i);
+            const said = state && state !== 'now' ? _jsxs("span", { className: "ui-hidden", children: [", ", say[state]] }) : null;
+            return _jsx("li", { className: "ui-step", "data-state": state, "data-open": open === undefined ? undefined : i === open, "aria-current": i === (open ?? current) ? 'step' : undefined, children: s.href ? _jsxs("a", { href: s.href, children: [s.label, said] }) : _jsxs("span", { children: [s.label, said] }) }, i);
         }) }));
 }
 /** Which page numbers to show: the ends, and one on either side of the open page. null is a gap. */

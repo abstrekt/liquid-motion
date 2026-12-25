@@ -65,7 +65,7 @@ function playIn(holder) { if (!isOff(holder))
             playIcon(icon); }
 /** The line under the open tab, and the pill behind the open page in a slim side menu, slide from the old one to the new one. */
 const MARKERS = [['.ui-tabs', '.ui-tab', '::after'], ['.ui-side-menu-slim', '.ui-side-item', '::before']];
-const isOpen = (el) => el.getAttribute('aria-selected') === 'true' || el.hasAttribute('aria-current');
+const isOpen = (el) => el.getAttribute('aria-selected') === 'true' || !['false', '', null].includes(el.getAttribute('aria-current'));
 function slide(records) {
     if (reducedMotion())
         return;

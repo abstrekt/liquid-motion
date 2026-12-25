@@ -70,7 +70,7 @@ function playIn(holder: Element) { if (!isOff(holder)) for (const icon of holder
 
 /** The line under the open tab, and the pill behind the open page in a slim side menu, slide from the old one to the new one. */
 const MARKERS = [['.ui-tabs', '.ui-tab', '::after'], ['.ui-side-menu-slim', '.ui-side-item', '::before']] as const;
-const isOpen = (el: Element) => el.getAttribute('aria-selected') === 'true' || el.hasAttribute('aria-current');
+const isOpen = (el: Element) => el.getAttribute('aria-selected') === 'true' || !['false', '', null].includes(el.getAttribute('aria-current'));
 function slide(records: MutationRecord[]) {
   if (reducedMotion()) return;
   for (const [box, item, pseudoElement] of MARKERS) {

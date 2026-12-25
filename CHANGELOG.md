@@ -1,5 +1,22 @@
 # Changes
 
+## 0.3.0
+
+New:
+
+- **Steps:** the state `again`, and `open` for the step the reader looks at when that is not the one the work is at.
+- **Popover** takes `width`, `className` and any other property of a `div`, and grows as high as the window.
+- **Toasts** can be ended from code: `const end = toast('Saved'); end()`.
+
+Fixed:
+
+- The count on the open page of a slim side menu could not be read.
+- `aria-current="false"` looked like the open page.
+- A segmented choice stuck out of a narrow box.
+- A dialog taken off the page while open didn't give the focus back.
+- Long words in a select ran under its arrow.
+- Return on a choice sent the form. It now presses the choice.
+
 ## 0.2.0
 
 - **Dropdown:** a select whose rows have a picture and a second line, with a search in a long list.

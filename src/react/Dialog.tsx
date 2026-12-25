@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useId, useRef, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, type FormEvent, type ReactNode } from 'react';
 import { cx, type Props } from './shared.ts';
 
 type Open = {
@@ -15,8 +15,8 @@ export function useDialog({ open, onClose }: Open) {
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
   }, [open]);
-  // Leaving the page while it is open must also give the focus back.
-  useEffect(() => { const dialog = ref.current!; return () => dialog.close(); }, []);
+  // Taken off the page while it is open, it must also give the focus back. A plain effect would be too late: the element is gone by then.
+  useLayoutEffect(() => { const dialog = ref.current!; return () => dialog.close(); }, []);
   return { ref, onCancel: (e: { preventDefault: () => void; target: unknown; currentTarget: unknown }) => { if (e.target !== e.currentTarget) return; e.preventDefault(); onClose(); } };
 }
 export function pressedOutside(e: { target: EventTarget; currentTarget: HTMLElement; clientX: number; clientY: number }) {

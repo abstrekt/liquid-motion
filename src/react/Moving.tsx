@@ -37,15 +37,19 @@ export function Tabs({ tabs, value, defaultValue, onValue, className, 'aria-labe
   );
 }
 
-export type Step = { label: ReactNode; href?: string; state?: 'done' | 'now' | 'wrong' };
-/** Without a `state` of its own, a step is done before `current` and still to come after it. */
-export function Steps({ steps, current, words = { done: 'Done', wrong: 'Needs attention' }, className, ...rest }: Props<'ol', { steps: Step[]; current?: number; words?: { done: string; wrong: string } }>) {
+export type Step = { label: ReactNode; href?: string; state?: 'done' | 'now' | 'again' | 'wrong' };
+/**
+ * `current` is how far the work is: without a `state` of its own, a step is done before it and still to come after it.
+ * `open` is the step the reader looks at, when that can be another one.
+ */
+export function Steps({ steps, current, open, words, className, ...rest }: Omit<Props<'ol'>, 'children'> & { steps: Step[]; current?: number; open?: number; words?: { done?: string; again?: string; wrong?: string } }) {
+  const say = { done: 'Done', again: 'Do again', wrong: 'Needs attention', ...words };
   return (
     <ol {...rest} className={cx('ui-steps', className)}>
       {steps.map((s, i) => {
         const state = s.state ?? (current === undefined || i > current ? undefined : i === current ? 'now' : 'done');
-        const said = state === 'done' || state === 'wrong' ? <span className="ui-hidden">, {words[state]}</span> : null;
-        return <li key={i} className="ui-step" data-state={state} aria-current={i === current ? 'step' : undefined}>{s.href ? <a href={s.href}>{s.label}{said}</a> : <span>{s.label}{said}</span>}</li>;
+        const said = state && state !== 'now' ? <span className="ui-hidden">, {say[state]}</span> : null;
+        return <li key={i} className="ui-step" data-state={state} data-open={open === undefined ? undefined : i === open} aria-current={i === (open ?? current) ? 'step' : undefined}>{s.href ? <a href={s.href}>{s.label}{said}</a> : <span>{s.label}{said}</span>}</li>;
       })}
     </ol>
   );

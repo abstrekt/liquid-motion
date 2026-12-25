@@ -1,5 +1,5 @@
 'use client';
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useRow, useRowLabel } from './Field.tsx';
 import { Steady } from './Icon.tsx';
 import { cx, type Props } from './shared.ts';
@@ -25,17 +25,19 @@ function Radios<O extends Option & { hint?: ReactNode }>({ options, value, defau
     </div>
   );
 }
+/** These look like buttons, so Return presses the one that has the focus. Left alone, the browser would send the form. */
+const press = (e: KeyboardEvent<HTMLElement>) => { if (e.key === 'Enter' && e.target instanceof HTMLInputElement) { e.preventDefault(); e.target.click(); } };
 const choice = (o: Option, input: ReactNode) => <label key={o.value} className="ui-choice">{input}{o.label}</label>;
 
 /** One of a few, all in view. The arrow keys move the pick. */
-export const Choices = ({ className, ...rest }: GroupProps<string>) => <Radios {...rest} className={cx('ui-choices', className)} draw={choice} />;
+export const Choices = ({ className, ...rest }: GroupProps<string>) => <Radios onKeyDown={press} {...rest} className={cx('ui-choices', className)} draw={choice} />;
 /** The same, joined. For two to five short words. */
-export const Segmented = ({ className, ...rest }: GroupProps<string>) => <Radios {...rest} className={cx('ui-segmented', className)} draw={(o, input) => <label key={o.value} className="ui-choice">{input}<Steady text={o.label} /></label>} />;
+export const Segmented = ({ className, ...rest }: GroupProps<string>) => <Radios onKeyDown={press} {...rest} className={cx('ui-segmented', className)} draw={(o, input) => <label key={o.value} className="ui-choice">{input}<Steady text={o.label} /></label>} />;
 /** Any number of a few. */
 export function MultiChoices({ options, value, defaultValue = [], onValue, disabled, name, className, ...rest }: GroupProps<string[]>) {
   const [now, pick] = usePick(value, defaultValue, onValue), { row: { 'aria-invalid': _, ...row } } = useGroup(rest);
   return (
-    <div role="group" {...rest} {...row} className={cx('ui-choices', className)}>
+    <div role="group" onKeyDown={press} {...rest} {...row} className={cx('ui-choices', className)}>
       {options.map((o) => choice(o, <input type="checkbox" name={name} value={o.value} checked={now.includes(o.value)} disabled={disabled || o.disabled} onChange={(e) => pick(e.currentTarget.checked ? [...now, o.value] : now.filter((v) => v !== o.value))} />))}
     </div>
   );
