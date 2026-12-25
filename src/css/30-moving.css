@@ -40,6 +40,8 @@
 .ui-top-title { min-width: 0; font: var(--ui-text-heading-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-top-middle { flex: 1; min-width: 0; }
 .ui-top-end { display: flex; align-items: center; gap: var(--ui-space-8); margin-inline-start: auto; }
+/* A phone has no room for a search beside the rest: it gets a line of its own. */
+@media (max-width: 480px) { .ui-top-bar:has(.ui-top-middle) { flex-wrap: wrap; row-gap: var(--ui-space-8); } .ui-top-middle { order: 1; flex-basis: 100%; } }
 
 /* Tabs. On links the open one has aria-current="page"; on buttons aria-selected="true". */
 .ui-tabs { display: flex; gap: var(--ui-space-4); overflow-x: auto; scrollbar-width: none; }

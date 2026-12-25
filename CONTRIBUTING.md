@@ -7,6 +7,8 @@ npm install
 | Command | What it does |
 |---|---|
 | `npm run gallery` | Opens every control in every state, with a switch for theme and accent |
+| `npm run site` | Opens the public page, where every control can be tried. A push to `main` puts it online |
+| `npm run site:check` | Type checks every code example of that page |
 | `npm test` | Types, contrast, the rules below, keyboard use and accessibility |
 | `npm run dist` | Rebuilds `dist/`. Run it after every change: a test fails when `dist/` is out of date |
 

@@ -1,5 +1,13 @@
 # Changes
 
+## 0.3.2
+
+New: a page to try every control, change its options and copy the code: https://abstrekt.github.io/unlined/
+
+Fixed:
+
+- On a phone, a search in a `TopBar` shrank to a few pixels. It now gets a line of its own.
+
 ## 0.3.1
 
 Fixed:

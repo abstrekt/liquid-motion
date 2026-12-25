@@ -3,5 +3,5 @@
     "target": "ES2023", "module": "ESNext", "moduleResolution": "bundler", "lib": ["ES2023", "DOM", "DOM.Iterable"], "jsx": "react-jsx",
     "strict": true, "noUncheckedIndexedAccess": true, "skipLibCheck": true, "allowImportingTsExtensions": true, "rewriteRelativeImportExtensions": true, "resolveJsonModule": true, "types": ["node", "vite/client"], "noEmit": true
   },
-  "include": ["src", "test", "gallery"]
+  "include": ["src", "test", "gallery", "site"]
 }

@@ -1,6 +1,6 @@
 {
   "name": "unlined",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "A design system whose controls have a soft background instead of an outline: plain CSS classes, and React components.",
   "keywords": [
     "design-system",
@@ -13,7 +13,7 @@
   ],
   "license": "MIT",
   "author": "abstrekt",
-  "homepage": "https://github.com/abstrekt/unlined#readme",
+  "homepage": "https://abstrekt.github.io/unlined/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/abstrekt/unlined.git"
@@ -47,6 +47,9 @@
   "scripts": {
     "dist": "node scripts/build.mjs",
     "gallery": "vite gallery --port 4600 --open",
+    "site": "vite site --port 4700 --open",
+    "site:check": "node site/check.mjs",
+    "site:build": "npm run site:check && vite build site",
     "test": "npm run typecheck && vitest run",
     "typecheck": "tsc --noEmit -p .",
     "test:values": "vitest run --project values",

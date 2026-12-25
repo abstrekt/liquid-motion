@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
-import { Breadcrumbs, pageNumbers, Pagination, SideItem, SideMenu, Steps, Tabs } from '../../src/react/index.ts';
+import { Avatar, Breadcrumbs, IconButton, pageNumbers, Pagination, Search, SideItem, SideMenu, Steps, Tabs, TopBar } from '../../src/react/index.ts';
 import { box, focused, keys, show } from './setup.tsx';
 
 it('tabs: arrow keys, Home and End open a tab and go past one that is off', async () => {
@@ -53,4 +53,14 @@ it('steps, side menu and breadcrumbs say where the reader is', async () => {
   expect(document.querySelector('[aria-current=step]')?.textContent).toBe('Payment');
   await expect.element(page.getByRole('link', { name: 'Home 3' })).toHaveAttribute('aria-current', 'page');
   expect(document.querySelector('.ui-crumbs [aria-current=page]')?.textContent).toBe('Invoice');
+});
+it('top bar: on a phone the search has its own line, wide enough to type in', async () => {
+  const wide = [innerWidth, innerHeight] as const;
+  await page.viewport(375, 700);
+  try {
+    await show(<TopBar start={<IconButton icon="menu" label="Open the menu" />} title="Invoices" end={<><IconButton icon="bell" label="News" /><Avatar name="Ada Lovelace" /></>}><Search label="Search invoices" /></TopBar>);
+    const find = box(document.querySelector('.ui-search')!), name = box(document.querySelector('.ui-top-title')!);
+    expect(find.width).toBeGreaterThan(280);
+    expect(find.y).toBeGreaterThan(name.y + name.height);
+  } finally { await page.viewport(...wide); }
 });
