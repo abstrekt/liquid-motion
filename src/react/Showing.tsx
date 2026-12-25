@@ -42,6 +42,28 @@ export function Progress({ label, value, max = 100, valueText, hideLabel, classN
 /** The shape of what is coming. Put `aria-busy` on the part of the page that is loading. */
 export const Skeleton = ({ width, height, radius, style, className, ...rest }: Props<'span', { width?: number | string; height?: number | string; radius?: number | string }>) => <span aria-hidden {...rest} style={{ width, height, borderRadius: radius, ...style }} className={cx('ui-skeleton', className)} />;
 
+const times = (n: number) => [...Array(n).keys()];
+const OUTLINES = {
+  page: () => <><Skeleton width="40%" height={32} /><Skeleton width="70%" />{times(2).map((i) => <Skeleton key={i} height={120} radius="var(--ui-radius-panel)" />)}</>,
+  list: () => times(5).map((i) => <div key={i} className="ui-outline-row"><Skeleton width={32} height={32} radius="50%" /><div className="ui-outline-lines"><Skeleton width={`${60 - i * 6}%`} height={14} /><Skeleton width={`${34 + i * 4}%`} height={12} /></div></div>),
+  cards: () => <><Skeleton width="30%" height={28} /><div className="ui-outline-grid">{times(6).map((i) => <Skeleton key={i} height={140} radius="var(--ui-radius-panel)" />)}</div></>,
+  table: () => times(6).map((row) => <div key={row} className="ui-outline-columns">{times(4).map((i) => <Skeleton key={i} width={row ? '80%' : '50%'} height={row ? 16 : 12} />)}</div>),
+  form: () => <>{times(3).map((i) => <div key={i} className="ui-outline-lines"><Skeleton width="22%" height={12} /><Skeleton height={44} radius="var(--ui-radius-field)" /></div>)}<Skeleton width={120} height={40} radius="var(--ui-radius-control)" /></>,
+};
+export type OutlineShape = keyof typeof OUTLINES;
+export const outlineShapes = Object.keys(OUTLINES) as OutlineShape[];
+/** A page that is still loading, in the shape of what will come. `label` is for screen readers. */
+export function PageOutline({ shape = 'page', label = 'Loading', className, ...rest }: Props<'div', { shape?: OutlineShape; label?: string }>) {
+  return <div role="status" {...rest} className={cx('ui-outline', className)}><span className="ui-hidden">{label}</span>{OUTLINES[shape]()}</div>;
+}
+const EIGHT = 'M32 16C26 7 21 4 15 4a12 12 0 1 0 0 24c6 0 11-3 17-12S43 4 49 4a12 12 0 1 1 0 24c-6 0-11-3-17-12Z';
+/** A small loop that keeps being drawn. It says nothing to a screen reader: put words beside it, or use `LongWait`. */
+export const Loop = ({ className, ...rest }: Props<'svg'>) => <svg viewBox="0 0 64 32" aria-hidden {...rest} className={cx('ui-loop', className)}><path className="ui-loop-track" d={EIGHT} /><path className="ui-loop-line" d={EIGHT} pathLength={100} /></svg>;
+/** For a wait of more than a few seconds: the loop, what is going on, and anything else to say about it. */
+export function LongWait({ title, className, children, ...rest }: Props<'div', { title: ReactNode }>) {
+  return <div role="status" {...rest} className={cx('ui-wait', className)}><Loop /><p className="ui-wait-title">{title}</p>{children && <div>{children}</div>}</div>;
+}
+
 export function EmptyView({ icon = 'inbox', title, actions, className, children, ...rest }: Props<'section', { icon?: IconLike; title: ReactNode; actions?: ReactNode }>) {
   return <section {...rest} className={cx('ui-view', className)}>{showIcon(icon)}<h2 className="ui-view-title">{title}</h2>{children && <div className="ui-view-text">{children}</div>}{actions && <div className="ui-view-actions">{actions}</div>}</section>;
 }

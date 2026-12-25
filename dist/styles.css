@@ -185,6 +185,690 @@
   --ui-accent-soft-pressed: light-dark(var(--ui-brand-soft-pressed), var(--ui-brand-dark-soft-pressed));
 }
 
+/* Palettes: data-palette picks a whole look, data-theme still picks light or dark, data-accent still picks another accent. */
+[data-palette=default] {
+  --ui-page: light-dark(#ffffff, #1e1e2e);
+  --ui-card: light-dark(#ffffff, #181825);
+  --ui-raised: light-dark(#f1f4fb, #252536);
+  --ui-float: light-dark(#ffffff, #252536);
+  --ui-inverse: light-dark(#0e1526, #cdd6f4);
+  --ui-on-inverse: light-dark(#ffffff, #11111b);
+  --ui-shadow-far: light-dark(rgb(14 21 38 / 16%), rgb(0 0 0 / 45%));
+  --ui-shadow-near: light-dark(rgb(14 21 38 / 8%), rgb(0 0 0 / 30%));
+  --ui-ink: light-dark(#0e1526, #cdd6f4);
+  --ui-muted: light-dark(#56607a, #a6adc8);
+  --ui-control: light-dark(rgb(59 74 117 / 9%), rgb(205 214 244 / 8%));
+  --ui-control-hover: light-dark(rgb(59 74 117 / 15%), rgb(205 214 244 / 13%));
+  --ui-control-pressed: light-dark(rgb(59 74 117 / 21%), rgb(205 214 244 / 18%));
+  --ui-line: light-dark(#e3e7f0, #313244);
+  --ui-line-strong: light-dark(#c3c9d2, #45475a);
+  --ui-line-control: light-dark(#7b86a0, #9399b2);
+  --ui-green: light-dark(#166534, #a6e3a1);
+  --ui-green-tint: light-dark(#ecf8f1, #293034);
+  --ui-yellow: light-dark(#92400e, #f9e2af);
+  --ui-yellow-tint: light-dark(#fef5e7, #333036);
+  --ui-red: light-dark(#b91c1c, #f38ba8);
+  --ui-red-tint: light-dark(#fbf1f1, #35283a);
+  --ui-red-hover: light-dark(#f6dfdf, #453145);
+  --ui-red-pressed: light-dark(#f1d3d3, #4d364b);
+  --ui-purple: light-dark(#7c3aed, #cba6f7);
+  --ui-purple-tint: light-dark(#f5effe, #2e2a45);
+}
+
+[data-palette=default]:where(:not([data-accent])) {
+  --ui-brand-main: #2457ff;
+  --ui-brand-hover: #1a45db;
+  --ui-brand-pressed: #1436ad;
+  --ui-brand-tint: #e3eaff;
+  --ui-brand-dark: #5f8bff;
+  --ui-brand-dark-text: #779cff;
+  --ui-brand-dark-tint: #262b47;
+  --ui-brand-dark-hover: #779cff;
+  --ui-brand-dark-pressed: #94b1ff;
+}
+
+[data-palette=ink-paper] {
+  --ui-page: light-dark(#f6f0e1, #1d1a16);
+  --ui-card: light-dark(#fbf7ec, #171511);
+  --ui-raised: light-dark(#ede4d0, #27231d);
+  --ui-float: light-dark(#fbf7ec, #29241e);
+  --ui-inverse: light-dark(#1f1b16, #ede5d3);
+  --ui-on-inverse: light-dark(#f6f0e1, #1d1a16);
+  --ui-shadow-far: light-dark(rgb(58 44 20 / 16%), rgb(0 0 0 / 45%));
+  --ui-shadow-near: light-dark(rgb(58 44 20 / 8%), rgb(0 0 0 / 30%));
+  --ui-ink: light-dark(#1f1b16, #ede5d3);
+  --ui-muted: light-dark(#564d3e, #bdb29c);
+  --ui-control: light-dark(rgb(107 85 50 / 10%), rgb(232 217 184 / 9%));
+  --ui-control-hover: light-dark(rgb(107 85 50 / 16%), rgb(232 217 184 / 14%));
+  --ui-control-pressed: light-dark(rgb(107 85 50 / 22%), rgb(232 217 184 / 19%));
+  --ui-line: light-dark(#e0d5bd, #38322a);
+  --ui-line-strong: light-dark(#c6b79a, #4d453a);
+  --ui-line-control: light-dark(#80735a, #958a74);
+  --ui-green: light-dark(#2c5431, #b5d39f);
+  --ui-green-tint: light-dark(#c4d9b6, #2e3b27);
+  --ui-yellow: light-dark(#684208, #ecc870);
+  --ui-yellow-tint: light-dark(#efd695, #45371a);
+  --ui-red: light-dark(#8a2119, #f2a092);
+  --ui-red-tint: light-dark(#efc7bd, #48271f);
+  --ui-red-hover: light-dark(#e9b9ad, #532d24);
+  --ui-red-pressed: light-dark(#e5b0a2, #5c3329);
+  --ui-purple: light-dark(#523774, #c9b4e6);
+  --ui-purple-tint: light-dark(#d9cbe6, #372c48);
+}
+
+[data-palette=ink-paper]:where(:not([data-accent])) {
+  --ui-brand-main: #ab3620;
+  --ui-brand-hover: #932d1a;
+  --ui-brand-pressed: #762313;
+  --ui-brand-tint: #f0c9bb;
+  --ui-brand-dark: #ee8469;
+  --ui-brand-dark-text: #f29a83;
+  --ui-brand-dark-tint: #4a2a24;
+  --ui-brand-dark-hover: #f29a83;
+  --ui-brand-dark-pressed: #f6b1a0;
+}
+
+[data-palette=graphite] {
+  --ui-page: light-dark(#f4f4f3, #212224);
+  --ui-card: light-dark(#fbfbfa, #1a1b1d);
+  --ui-raised: light-dark(#e9e9e7, #27282b);
+  --ui-float: light-dark(#fbfbfa, #28292c);
+  --ui-inverse: light-dark(#27282b, #e6e6e4);
+  --ui-on-inverse: light-dark(#f4f4f3, #1a1b1d);
+  --ui-shadow-far: light-dark(rgb(24 25 27 / 16%), rgb(0 0 0 / 45%));
+  --ui-shadow-near: light-dark(rgb(24 25 27 / 8%), rgb(0 0 0 / 30%));
+  --ui-ink: light-dark(#222325, #e6e6e4);
+  --ui-muted: light-dark(#4e5055, #b4b5b2);
+  --ui-control: light-dark(rgb(58 60 66 / 9%), rgb(230 230 228 / 7%));
+  --ui-control-hover: light-dark(rgb(58 60 66 / 15%), rgb(230 230 228 / 11%));
+  --ui-control-pressed: light-dark(rgb(58 60 66 / 21%), rgb(230 230 228 / 18%));
+  --ui-line: light-dark(#e0e0dd, #37383c);
+  --ui-line-strong: light-dark(#c2c3c0, #4b4d52);
+  --ui-line-control: light-dark(#777a80, #94969b);
+  --ui-green: light-dark(#27563a, #a9d3ae);
+  --ui-green-tint: light-dark(#c3dbc8, #283a2e);
+  --ui-yellow: light-dark(#684208, #ebcb7a);
+  --ui-yellow-tint: light-dark(#eed99c, #43381b);
+  --ui-red: light-dark(#8c2222, #f0a49c);
+  --ui-red-tint: light-dark(#efc9c5, #452829);
+  --ui-red-hover: light-dark(#e9bcb7, #502e2f);
+  --ui-red-pressed: light-dark(#e5b3ae, #593334);
+  --ui-purple: light-dark(#4d3a80, #c3b6ea);
+  --ui-purple-tint: light-dark(#d5cdea, #332f49);
+}
+
+[data-palette=graphite]:where(:not([data-accent])) {
+  --ui-brand-main: #9d6900;
+  --ui-brand-hover: #724700;
+  --ui-brand-pressed: #5b3900;
+  --ui-brand-tint: #f2d9a0;
+  --ui-brand-dark: #f0b44c;
+  --ui-brand-dark-text: #f4c270;
+  --ui-brand-dark-tint: #453619;
+  --ui-brand-dark-hover: #f4c270;
+  --ui-brand-dark-pressed: #f7d196;
+}
+
+[data-palette=monsoon] {
+  --ui-page: light-dark(#eaf0e4, #14221a);
+  --ui-card: light-dark(#f5f8f1, #101c15);
+  --ui-raised: light-dark(#dde7d4, #192920);
+  --ui-float: light-dark(#f5f8f1, #1c2c21);
+  --ui-inverse: light-dark(#163826, #dfe9da);
+  --ui-on-inverse: light-dark(#f5f8f1, #101c15);
+  --ui-shadow-far: light-dark(rgb(20 48 31 / 16%), rgb(0 0 0 / 45%));
+  --ui-shadow-near: light-dark(rgb(20 48 31 / 8%), rgb(0 0 0 / 30%));
+  --ui-ink: light-dark(#17301f, #dfe9da);
+  --ui-muted: light-dark(#3d5443, #a9bda9);
+  --ui-control: light-dark(rgb(35 82 58 / 10%), rgb(200 230 196 / 8%));
+  --ui-control-hover: light-dark(rgb(35 82 58 / 16%), rgb(200 230 196 / 12%));
+  --ui-control-pressed: light-dark(rgb(35 82 58 / 22%), rgb(200 230 196 / 19%));
+  --ui-line: light-dark(#cfdcc5, #2a3f31);
+  --ui-line-strong: light-dark(#a9bfa0, #3d5744);
+  --ui-line-control: light-dark(#5b755e, #86a28a);
+  --ui-green: light-dark(#1d5232, #a5d8a0);
+  --ui-green-tint: light-dark(#b7d6ac, #244030);
+  --ui-yellow: light-dark(#654000, #f2c65c);
+  --ui-yellow-tint: light-dark(#f2d27c, #43391a);
+  --ui-red: light-dark(#892420, #f2a495);
+  --ui-red-tint: light-dark(#eec6b8, #452a22);
+  --ui-red-hover: light-dark(#e8b9aa, #503027);
+  --ui-red-pressed: light-dark(#e4b0a0, #59362c);
+  --ui-purple: light-dark(#4d3d70, #c6b9e4);
+  --ui-purple-tint: light-dark(#d4cbe2, #2f3044);
+}
+
+[data-palette=monsoon]:where(:not([data-accent])) {
+  --ui-brand-main: #a06600;
+  --ui-brand-hover: #6d4600;
+  --ui-brand-pressed: #573800;
+  --ui-brand-tint: #f5d488;
+  --ui-brand-dark: #f0b232;
+  --ui-brand-dark-text: #f5c157;
+  --ui-brand-dark-tint: #453813;
+  --ui-brand-dark-hover: #f5c157;
+  --ui-brand-dark-pressed: #f8d284;
+}
+
+[data-palette=lantern] {
+  --ui-page: light-dark(#f3e9da, #241828);
+  --ui-card: light-dark(#faf3e8, #1d1321);
+  --ui-raised: light-dark(#ede1cd, #2e1f33);
+  --ui-float: light-dark(#faf3e8, #302136);
+  --ui-inverse: light-dark(#43213f, #f0e4d6);
+  --ui-on-inverse: light-dark(#faf3e8, #1d1321);
+  --ui-shadow-far: light-dark(rgb(58 31 61 / 16%), rgb(0 0 0 / 45%));
+  --ui-shadow-near: light-dark(rgb(58 31 61 / 8%), rgb(0 0 0 / 30%));
+  --ui-ink: light-dark(#361c39, #f0e4d6);
+  --ui-muted: light-dark(#5a4159, #c6b3c0);
+  --ui-control: light-dark(rgb(91 42 94 / 9%), rgb(240 217 240 / 9%));
+  --ui-control-hover: light-dark(rgb(91 42 94 / 15%), rgb(240 217 240 / 14%));
+  --ui-control-pressed: light-dark(rgb(91 42 94 / 21%), rgb(240 217 240 / 19%));
+  --ui-line: light-dark(#ddcbb3, #432f4a);
+  --ui-line-strong: light-dark(#c2ab92, #5a4263);
+  --ui-line-control: light-dark(#80677c, #a38ca6);
+  --ui-green: light-dark(#31542e, #b4d3a0);
+  --ui-green-tint: light-dark(#c5d8b0, #323a30);
+  --ui-yellow: light-dark(#683f06, #efc773);
+  --ui-yellow-tint: light-dark(#efd391, #4a3724);
+  --ui-red: light-dark(#8b1f2a, #f5a0a2);
+  --ui-red-tint: light-dark(#efc3bd, #4d2632);
+  --ui-red-hover: light-dark(#e9b6b0, #572b38);
+  --ui-red-pressed: light-dark(#e5ada6, #60303e);
+  --ui-purple: light-dark(#5d2f70, #d6b3e8);
+  --ui-purple-tint: light-dark(#dcc5e0, #43294f);
+}
+
+[data-palette=lantern]:where(:not([data-accent])) {
+  --ui-brand-main: #b9500f;
+  --ui-brand-hover: #87380a;
+  --ui-brand-pressed: #6c2c07;
+  --ui-brand-tint: #f6cba4;
+  --ui-brand-dark: #f59a56;
+  --ui-brand-dark-text: #f8ac72;
+  --ui-brand-dark-tint: #4c2f1e;
+  --ui-brand-dark-hover: #f8ac72;
+  --ui-brand-dark-pressed: #fac096;
+}
+
+[data-palette=signal] {
+  --ui-page: light-dark(#ffffff, #000000);
+  --ui-card: light-dark(#ffffff, #000000);
+  --ui-raised: light-dark(#f0f0f0, #141414);
+  --ui-float: light-dark(#ffffff, #1a1a1a);
+  --ui-inverse: light-dark(#000000, #ffffff);
+  --ui-on-inverse: light-dark(#ffffff, #000000);
+  --ui-shadow-far: light-dark(rgb(0 0 0 / 22%), rgb(0 0 0 / 60%));
+  --ui-shadow-near: light-dark(rgb(0 0 0 / 14%), rgb(0 0 0 / 45%));
+  --ui-ink: light-dark(#000000, #ffffff);
+  --ui-muted: light-dark(#2e2e2e, #d4d4d4);
+  --ui-control: light-dark(rgb(0 0 0 / 8%), rgb(255 255 255 / 9%));
+  --ui-control-hover: light-dark(rgb(0 0 0 / 14%), rgb(255 255 255 / 14%));
+  --ui-control-pressed: light-dark(rgb(0 0 0 / 20%), rgb(255 255 255 / 19%));
+  --ui-line: light-dark(#b8b8b8, #4d4d4d);
+  --ui-line-strong: light-dark(#6e6e6e, #737373);
+  --ui-line-control: light-dark(#1a1a1a, #bfbfbf);
+  --ui-green: light-dark(#0b3d1c, #9fdfae);
+  --ui-green-tint: light-dark(#bfe0c5, #10351d);
+  --ui-yellow: light-dark(#462c00, #f5d170);
+  --ui-yellow-tint: light-dark(#f7d879, #3a2c00);
+  --ui-red: light-dark(#6e0a0a, #ffaaa2);
+  --ui-red-tint: light-dark(#f3c4c0, #45100e);
+  --ui-red-hover: light-dark(#edb5b0, #521512);
+  --ui-red-pressed: light-dark(#e9aba5, #5c1a16);
+  --ui-purple: light-dark(#34146b, #cdb8ff);
+  --ui-purple-tint: light-dark(#d9cbf2, #281a4d);
+}
+
+[data-palette=signal]:where(:not([data-accent])) {
+  --ui-brand-main: #000000;
+  --ui-brand-hover: #262626;
+  --ui-brand-pressed: #404040;
+  --ui-brand-tint: #e4e4e4;
+  --ui-brand-dark: #ffffff;
+  --ui-brand-dark-text: #ffffff;
+  --ui-brand-dark-tint: #303030;
+  --ui-brand-dark-hover: #ffffff;
+  --ui-brand-dark-pressed: #c4c4c4;
+}
+
+[data-palette=cozy] {
+  --ui-page: light-dark(#eee3d8, #2b211c);
+  --ui-card: light-dark(#f5ece3, #241b17);
+  --ui-raised: light-dark(#ece0d4, #312620);
+  --ui-float: light-dark(#f5ece3, #31261f);
+  --ui-inverse: light-dark(#43302a, #eaddd0);
+  --ui-on-inverse: light-dark(#f5ece3, #241b17);
+  --ui-shadow-far: light-dark(rgb(67 48 42 / 14%), rgb(0 0 0 / 40%));
+  --ui-shadow-near: light-dark(rgb(67 48 42 / 8%), rgb(0 0 0 / 26%));
+  --ui-ink: light-dark(#3d2c23, #eaddd0);
+  --ui-muted: light-dark(#5d4a3f, #c2afa0);
+  --ui-control: light-dark(rgb(122 79 54 / 10%), rgb(240 216 196 / 8%));
+  --ui-control-hover: light-dark(rgb(122 79 54 / 15%), rgb(240 216 196 / 12%));
+  --ui-control-pressed: light-dark(rgb(122 79 54 / 21%), rgb(240 216 196 / 17%));
+  --ui-line: light-dark(#dccbbb, #43352d);
+  --ui-line-strong: light-dark(#c0a996, #5a473c);
+  --ui-line-control: light-dark(#80695a, #a18b7b);
+  --ui-green: light-dark(#3f4f2b, #bfcb9c);
+  --ui-green-tint: light-dark(#cfd2b0, #3a3b28);
+  --ui-yellow: light-dark(#65420f, #e6c083);
+  --ui-yellow-tint: light-dark(#e9cf9f, #4a3822);
+  --ui-red: light-dark(#802820, #eea595);
+  --ui-red-tint: light-dark(#e8c3b8, #4d2c25);
+  --ui-red-hover: light-dark(#e2b6a9, #57332b);
+  --ui-red-pressed: light-dark(#e0b2a5, #603a31);
+  --ui-purple: light-dark(#5a3d5c, #d0b5d0);
+  --ui-purple-tint: light-dark(#d9c6d5, #41303f);
+}
+
+[data-palette=cozy]:where(:not([data-accent])) {
+  --ui-brand-main: #9a4f3a;
+  --ui-brand-hover: #84422f;
+  --ui-brand-pressed: #6b3426;
+  --ui-brand-tint: #e8c6b6;
+  --ui-brand-dark: #dd9a7e;
+  --ui-brand-dark-text: #e7ab92;
+  --ui-brand-dark-tint: #4d3128;
+  --ui-brand-dark-hover: #e7ab92;
+  --ui-brand-dark-pressed: #eebca8;
+}
+
+[data-palette=clean] {
+  --ui-page: light-dark(#fbfcfc, #121516);
+  --ui-card: light-dark(#ffffff, #0e1011);
+  --ui-raised: light-dark(#f1f4f5, #1a1e20);
+  --ui-float: light-dark(#ffffff, #1e2325);
+  --ui-inverse: light-dark(#1d262a, #e4e9eb);
+  --ui-on-inverse: light-dark(#ffffff, #0e1011);
+  --ui-shadow-far: light-dark(rgb(29 38 42 / 12%), rgb(0 0 0 / 45%));
+  --ui-shadow-near: light-dark(rgb(29 38 42 / 6%), rgb(0 0 0 / 30%));
+  --ui-ink: light-dark(#1b2326, #e4e9eb);
+  --ui-muted: light-dark(#4d595f, #a9b4b9);
+  --ui-control: light-dark(rgb(74 98 108 / 8%), rgb(207 221 226 / 8%));
+  --ui-control-hover: light-dark(rgb(74 98 108 / 13%), rgb(207 221 226 / 12%));
+  --ui-control-pressed: light-dark(rgb(74 98 108 / 19%), rgb(207 221 226 / 17%));
+  --ui-line: light-dark(#e5e9eb, #282e31);
+  --ui-line-strong: light-dark(#c6ced2, #3c4448);
+  --ui-line-control: light-dark(#76848b, #8b989e);
+  --ui-green: light-dark(#245c43, #9fd3b9);
+  --ui-green-tint: light-dark(#dcece4, #1c3229);
+  --ui-yellow: light-dark(#6d4a10, #e4c98c);
+  --ui-yellow-tint: light-dark(#f1e8d1, #35301f);
+  --ui-red: light-dark(#94282f, #efa3a8);
+  --ui-red-tint: light-dark(#f3e0e1, #3a2427);
+  --ui-red-hover: light-dark(#eed3d5, #44292d);
+  --ui-red-pressed: light-dark(#eac9cc, #4d2e32);
+  --ui-purple: light-dark(#4b4680, #bdb8ea);
+  --ui-purple-tint: light-dark(#e6e5f3, #2a2942);
+}
+
+[data-palette=clean]:where(:not([data-accent])) {
+  --ui-brand-main: #0f6e70;
+  --ui-brand-hover: #0b5c5e;
+  --ui-brand-pressed: #08494b;
+  --ui-brand-tint: #d9ecec;
+  --ui-brand-dark: #63c3c2;
+  --ui-brand-dark-text: #7ecfce;
+  --ui-brand-dark-tint: #1b3638;
+  --ui-brand-dark-hover: #7ecfce;
+  --ui-brand-dark-pressed: #9edbda;
+}
+
+[data-palette=clay] {
+  color-scheme: light;
+  --ui-page: #bfab98;
+  --ui-card: #c8b7a6;
+  --ui-raised: #b7a390;
+  --ui-float: #cbbbab;
+  --ui-inverse: #2b1e17;
+  --ui-on-inverse: #f5ece3;
+  --ui-shadow-far: rgb(43 30 23 / 20%);
+  --ui-shadow-near: rgb(43 30 23 / 12%);
+  --ui-ink: #1c130e;
+  --ui-muted: #35271e;
+  --ui-control: rgb(255 255 255 / 22%);
+  --ui-control-hover: rgb(255 255 255 / 32%);
+  --ui-control-pressed: rgb(255 255 255 / 42%);
+  --ui-line: #a58f7b;
+  --ui-line-strong: #8a7462;
+  --ui-line-control: #4f3d30;
+  --ui-green: #17300f;
+  --ui-green-tint: #cbd3ac;
+  --ui-yellow: #3d2600;
+  --ui-yellow-tint: #e8c985;
+  --ui-red: #540f08;
+  --ui-red-tint: #e6b8aa;
+  --ui-red-hover: #e1ad9e;
+  --ui-red-pressed: #dca493;
+  --ui-purple: #301a45;
+  --ui-purple-tint: #d6c2d6;
+}
+
+[data-palette=clay] {
+  --ui-brand-main: #6b2410;
+  --ui-brand-hover: #4d1808;
+  --ui-brand-pressed: #391105;
+  --ui-brand-tint: #e6c0ae;
+  --ui-brand-dark: #ffd2c2;
+  --ui-brand-dark-text: #ffe0d5;
+  --ui-brand-dark-tint: #5a3024;
+  --ui-brand-dark-hover: #ffe0d5;
+  --ui-brand-dark-pressed: #ffece5;
+}
+
+[data-palette=fog] {
+  color-scheme: light;
+  --ui-page: #a9b7c0;
+  --ui-card: #b5c1c9;
+  --ui-raised: #9fadb7;
+  --ui-float: #bac6cd;
+  --ui-inverse: #16222a;
+  --ui-on-inverse: #eef3f6;
+  --ui-shadow-far: rgb(15 28 36 / 20%);
+  --ui-shadow-near: rgb(15 28 36 / 12%);
+  --ui-ink: #0d151a;
+  --ui-muted: #24323b;
+  --ui-control: rgb(255 255 255 / 22%);
+  --ui-control-hover: rgb(255 255 255 / 32%);
+  --ui-control-pressed: rgb(255 255 255 / 42%);
+  --ui-line: #8d9ca6;
+  --ui-line-strong: #70818c;
+  --ui-line-control: #34444f;
+  --ui-green: #0c3020;
+  --ui-green-tint: #b6d6c4;
+  --ui-yellow: #3a2800;
+  --ui-yellow-tint: #dccf9c;
+  --ui-red: #560c14;
+  --ui-red-tint: #dfbcc0;
+  --ui-red-hover: #dab2b7;
+  --ui-red-pressed: #d5a8ae;
+  --ui-purple: #23195a;
+  --ui-purple-tint: #c6c4e6;
+}
+
+[data-palette=fog] {
+  --ui-brand-main: #1f3a7a;
+  --ui-brand-hover: #152b60;
+  --ui-brand-pressed: #0e1f49;
+  --ui-brand-tint: #c3d0ee;
+  --ui-brand-dark: #c5d5ff;
+  --ui-brand-dark-text: #dae4ff;
+  --ui-brand-dark-tint: #2a3c66;
+  --ui-brand-dark-hover: #dae4ff;
+  --ui-brand-dark-pressed: #e8eeff;
+}
+
+[data-palette=dusk] {
+  color-scheme: dark;
+  --ui-page: #4f475c;
+  --ui-card: #474053;
+  --ui-raised: #554d63;
+  --ui-float: #574f65;
+  --ui-inverse: #efe9f7;
+  --ui-on-inverse: #2a2433;
+  --ui-shadow-far: rgb(0 0 0 / 34%);
+  --ui-shadow-near: rgb(0 0 0 / 22%);
+  --ui-ink: #fdfaff;
+  --ui-muted: #e6deef;
+  --ui-control: rgb(0 0 0 / 14%);
+  --ui-control-hover: rgb(0 0 0 / 21%);
+  --ui-control-pressed: rgb(0 0 0 / 28%);
+  --ui-line: #6f677e;
+  --ui-line-strong: #8a8299;
+  --ui-line-control: #c9c0d8;
+  --ui-green: #d0f2bd;
+  --ui-green-tint: #3d5243;
+  --ui-yellow: #ffe3a0;
+  --ui-yellow-tint: #5c4a28;
+  --ui-red: #ffd0c8;
+  --ui-red-tint: #6c363d;
+  --ui-red-hover: #733a42;
+  --ui-red-pressed: #7a3f47;
+  --ui-purple: #e8d8ff;
+  --ui-purple-tint: #4c3d72;
+}
+
+[data-palette=dusk] {
+  --ui-brand-main: #8a4f00;
+  --ui-brand-hover: #6f3f00;
+  --ui-brand-pressed: #573100;
+  --ui-brand-tint: #f5dcb0;
+  --ui-brand-dark: #ffd08a;
+  --ui-brand-dark-text: #ffdda8;
+  --ui-brand-dark-tint: #5d492f;
+  --ui-brand-dark-hover: #ffdda8;
+  --ui-brand-dark-pressed: #ffe8c4;
+}
+
+[data-palette=pine] {
+  color-scheme: dark;
+  --ui-page: #37524d;
+  --ui-card: #304944;
+  --ui-raised: #3c5853;
+  --ui-float: #3e5a55;
+  --ui-inverse: #e8f2ee;
+  --ui-on-inverse: #17302b;
+  --ui-shadow-far: rgb(0 0 0 / 32%);
+  --ui-shadow-near: rgb(0 0 0 / 20%);
+  --ui-ink: #fbfffd;
+  --ui-muted: #dcece6;
+  --ui-control: rgb(0 0 0 / 14%);
+  --ui-control-hover: rgb(0 0 0 / 21%);
+  --ui-control-pressed: rgb(0 0 0 / 28%);
+  --ui-line: #56736d;
+  --ui-line-strong: #749089;
+  --ui-line-control: #bcd4cd;
+  --ui-green: #d2f5b8;
+  --ui-green-tint: #3a5a3a;
+  --ui-yellow: #ffe29c;
+  --ui-yellow-tint: #5a4d24;
+  --ui-red: #ffd2ca;
+  --ui-red-tint: #6b3b39;
+  --ui-red-hover: #73403e;
+  --ui-red-pressed: #7a4543;
+  --ui-purple: #e6dbff;
+  --ui-purple-tint: #464574;
+}
+
+[data-palette=pine] {
+  --ui-brand-main: #8f3d1f;
+  --ui-brand-hover: #75311a;
+  --ui-brand-pressed: #5c2613;
+  --ui-brand-tint: #f7cfbf;
+  --ui-brand-dark: #ffc2a6;
+  --ui-brand-dark-text: #ffd1bb;
+  --ui-brand-dark-tint: #66453a;
+  --ui-brand-dark-hover: #ffd1bb;
+  --ui-brand-dark-pressed: #ffdfd0;
+}
+
+[data-palette=porcelain] {
+  color-scheme: light;
+  --ui-page: #fdfdfe;
+  --ui-card: #ffffff;
+  --ui-raised: #f3f4f8;
+  --ui-float: #ffffff;
+  --ui-inverse: #20232e;
+  --ui-on-inverse: #fdfdfe;
+  --ui-shadow-far: rgb(32 35 46 / 12%);
+  --ui-shadow-near: rgb(32 35 46 / 6%);
+  --ui-ink: #1d202b;
+  --ui-muted: #50556a;
+  --ui-control: rgb(52 60 102 / 6%);
+  --ui-control-hover: rgb(52 60 102 / 11%);
+  --ui-control-pressed: rgb(52 60 102 / 17%);
+  --ui-line: #e7e9f0;
+  --ui-line-strong: #c9cdda;
+  --ui-line-control: #737a93;
+  --ui-green: #1f5c3d;
+  --ui-green-tint: #dff1e6;
+  --ui-yellow: #6e4a08;
+  --ui-yellow-tint: #f8eccd;
+  --ui-red: #99242c;
+  --ui-red-tint: #fae3e4;
+  --ui-red-hover: #f4d5d7;
+  --ui-red-pressed: #efcacd;
+  --ui-purple: #53399a;
+  --ui-purple-tint: #ece6fa;
+}
+
+[data-palette=porcelain] {
+  --ui-brand-main: #2b4fb3;
+  --ui-brand-hover: #22408f;
+  --ui-brand-pressed: #1a316e;
+  --ui-brand-tint: #dde5fb;
+  --ui-brand-dark: #8fa8ff;
+  --ui-brand-dark-text: #a9bcff;
+  --ui-brand-dark-tint: #232c4d;
+  --ui-brand-dark-hover: #a9bcff;
+  --ui-brand-dark-pressed: #c3d1ff;
+}
+
+[data-palette=blossom] {
+  color-scheme: light;
+  --ui-page: #fdf4f7;
+  --ui-card: #fffafc;
+  --ui-raised: #f8e8ee;
+  --ui-float: #fffafc;
+  --ui-inverse: #3a1f2c;
+  --ui-on-inverse: #fdf4f7;
+  --ui-shadow-far: rgb(58 31 44 / 13%);
+  --ui-shadow-near: rgb(58 31 44 / 7%);
+  --ui-ink: #331a27;
+  --ui-muted: #654757;
+  --ui-control: rgb(138 47 92 / 7%);
+  --ui-control-hover: rgb(138 47 92 / 12%);
+  --ui-control-pressed: rgb(138 47 92 / 18%);
+  --ui-line: #efdbe3;
+  --ui-line-strong: #d9bac8;
+  --ui-line-control: #85606f;
+  --ui-green: #2b5a36;
+  --ui-green-tint: #dcefd9;
+  --ui-yellow: #6e470a;
+  --ui-yellow-tint: #f8e8c4;
+  --ui-red: #98242a;
+  --ui-red-tint: #f8dcda;
+  --ui-red-hover: #f2cecb;
+  --ui-red-pressed: #edc3c0;
+  --ui-purple: #5b3791;
+  --ui-purple-tint: #ecdff6;
+}
+
+[data-palette=blossom] {
+  --ui-brand-main: #a12c66;
+  --ui-brand-hover: #862353;
+  --ui-brand-pressed: #6a1a41;
+  --ui-brand-tint: #f8d9e8;
+  --ui-brand-dark: #f59ac4;
+  --ui-brand-dark-text: #f8b1d1;
+  --ui-brand-dark-tint: #4a2338;
+  --ui-brand-dark-hover: #f8b1d1;
+  --ui-brand-dark-pressed: #fbc8de;
+}
+
+[data-palette=midnight] {
+  color-scheme: dark;
+  --ui-page: #0b1020;
+  --ui-card: #070b17;
+  --ui-raised: #131a2e;
+  --ui-float: #182038;
+  --ui-inverse: #dfe6fa;
+  --ui-on-inverse: #0b1020;
+  --ui-shadow-far: rgb(0 0 0 / 55%);
+  --ui-shadow-near: rgb(0 0 0 / 40%);
+  --ui-ink: #dfe6fa;
+  --ui-muted: #a3aecb;
+  --ui-control: rgb(185 198 255 / 8%);
+  --ui-control-hover: rgb(185 198 255 / 12%);
+  --ui-control-pressed: rgb(185 198 255 / 17%);
+  --ui-line: #222b44;
+  --ui-line-strong: #36415f;
+  --ui-line-control: #7d89ab;
+  --ui-green: #9fd8b0;
+  --ui-green-tint: #12291f;
+  --ui-yellow: #eccf85;
+  --ui-yellow-tint: #2c2614;
+  --ui-red: #f3a3ab;
+  --ui-red-tint: #321a24;
+  --ui-red-hover: #3c1f2b;
+  --ui-red-pressed: #452331;
+  --ui-purple: #c3b4f3;
+  --ui-purple-tint: #221d42;
+}
+
+[data-palette=midnight] {
+  --ui-brand-main: #2a5d8f;
+  --ui-brand-hover: #224c76;
+  --ui-brand-pressed: #1a3b5c;
+  --ui-brand-tint: #d6e8f8;
+  --ui-brand-dark: #7cc4f0;
+  --ui-brand-dark-text: #99d1f4;
+  --ui-brand-dark-tint: #16314a;
+  --ui-brand-dark-hover: #99d1f4;
+  --ui-brand-dark-pressed: #b6def7;
+}
+
+[data-palette=espresso] {
+  color-scheme: dark;
+  --ui-page: #15100d;
+  --ui-card: #0f0b09;
+  --ui-raised: #1f1814;
+  --ui-float: #261e19;
+  --ui-inverse: #ece2d8;
+  --ui-on-inverse: #15100d;
+  --ui-shadow-far: rgb(0 0 0 / 55%);
+  --ui-shadow-near: rgb(0 0 0 / 40%);
+  --ui-ink: #ece2d8;
+  --ui-muted: #b7a697;
+  --ui-control: rgb(240 214 189 / 8%);
+  --ui-control-hover: rgb(240 214 189 / 12%);
+  --ui-control-pressed: rgb(240 214 189 / 17%);
+  --ui-line: #30261f;
+  --ui-line-strong: #473930;
+  --ui-line-control: #8f7d6f;
+  --ui-green: #bccf98;
+  --ui-green-tint: #222817;
+  --ui-yellow: #e8c27c;
+  --ui-yellow-tint: #312410;
+  --ui-red: #efa192;
+  --ui-red-tint: #351b15;
+  --ui-red-hover: #40211a;
+  --ui-red-pressed: #49261e;
+  --ui-purple: #d4b6da;
+  --ui-purple-tint: #2b1e31;
+}
+
+[data-palette=espresso] {
+  --ui-brand-main: #8a5a2b;
+  --ui-brand-hover: #734a22;
+  --ui-brand-pressed: #5c3a1a;
+  --ui-brand-tint: #f3dfc8;
+  --ui-brand-dark: #d9a066;
+  --ui-brand-dark-text: #e5b381;
+  --ui-brand-dark-tint: #35240f;
+  --ui-brand-dark-hover: #e5b381;
+  --ui-brand-dark-pressed: #efc99f;
+}
+
+:where([data-palette]) {
+  --ui-brand-soft: color-mix(in srgb, var(--ui-brand-main) 18%, transparent);
+  --ui-brand-soft-hover: color-mix(in srgb, var(--ui-brand-main) 24%, transparent);
+  --ui-brand-soft-pressed: color-mix(in srgb, var(--ui-brand-main) 30%, transparent);
+  --ui-brand-dark-soft: color-mix(in srgb, var(--ui-brand-dark) 20%, transparent);
+  --ui-brand-dark-soft-hover: color-mix(in srgb, var(--ui-brand-dark) 25%, transparent);
+  --ui-brand-dark-soft-pressed: color-mix(in srgb, var(--ui-brand-dark) 15%, transparent);
+  --ui-accent-text: light-dark(var(--ui-brand-hover), var(--ui-brand-dark-text));
+  --ui-inverse-accent: light-dark(var(--ui-brand-dark-text), var(--ui-brand-hover));
+  --ui-accent-fill: light-dark(var(--ui-brand-main), var(--ui-brand-dark));
+  --ui-accent-hover: light-dark(var(--ui-brand-hover), var(--ui-brand-dark-hover));
+  --ui-accent-pressed: light-dark(var(--ui-brand-pressed), var(--ui-brand-dark-pressed));
+  --ui-accent-tint: light-dark(var(--ui-brand-tint), var(--ui-brand-dark-tint));
+  --ui-accent-soft: light-dark(var(--ui-brand-soft), var(--ui-brand-dark-soft));
+  --ui-accent-soft-hover: light-dark(var(--ui-brand-soft-hover), var(--ui-brand-dark-soft-hover));
+  --ui-accent-soft-pressed: light-dark(var(--ui-brand-soft-pressed), var(--ui-brand-dark-soft-pressed));
+  --ui-shadow-float: 0 12px 32px var(--ui-shadow-far), 0 2px 6px var(--ui-shadow-near);
+}
+
 .ui-text-display { margin: 0; color: var(--ui-ink); font: var(--ui-text-display); letter-spacing: -0.03em; }
 .ui-text-title { margin: 0; color: var(--ui-ink); font: var(--ui-text-title); letter-spacing: normal; }
 .ui-text-heading-1 { margin: 0; color: var(--ui-ink); font: var(--ui-text-heading-1); letter-spacing: normal; }
@@ -289,7 +973,7 @@ span.ui-icon { background: currentColor; mask: var(--ui-icon) center / contain n
 :is([class^="ui-"], [class*=" ui-"]):not([class*="ui-text-"]) { letter-spacing: normal; }
 .ui-field, .ui-check, .ui-side-menu, .ui-tabs, .ui-steps, .ui-crumbs, .ui-pages, .ui-list, .ui-table-box, .ui-chip, .ui-view, .ui-notice, .ui-keyvalue, .ui-dialog, .ui-menu, .ui-popover, .ui-options, .ui-tooltip, .ui-toast, .ui-slider-row, .ui-progress-head { text-align: start; }
 :where(ul, ol):where([class^="ui-"], [class*=" ui-"]) { list-style: none; }
-:where([class^="ui-"], [class*=" ui-"]):focus-visible { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
+:where([class^="ui-"], [class*=" ui-"]):focus-visible { outline: 2px solid transparent; outline-offset: -2px; }
 
 /* Where a rule asks for [aria-current] it leaves out "" and "false": both mean that this is not the open page. */
 
@@ -402,7 +1086,6 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
   &::before { content: ""; position: absolute; inset-inline-start: 14px; width: 18px; height: 18px; background: var(--ui-muted); mask: var(--ui-icon-shape-search) center / contain no-repeat; pointer-events: none; }
   &:is(:hover, :active):not(:has(:disabled)) { background: var(--ui-control-hover); }
   &:has(:disabled) { opacity: .5; }
-  &:has(input:focus-visible) { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
   > input { flex: 1; min-width: 0; height: var(--ui-height-control); margin: 0; padding: 0 var(--ui-space-16) 0 var(--ui-space-40); border: 0; outline: 0; border-radius: inherit; background: none; color: var(--ui-ink); font: var(--ui-text-body); appearance: none; text-overflow: ellipsis; }
   > input::placeholder { color: var(--ui-muted); opacity: 1; }
   > input::-webkit-search-cancel-button { display: none; }
@@ -418,7 +1101,6 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
   &:has([aria-invalid=true]) { background: var(--ui-red-tint); }
   &:has([aria-invalid=true]):hover { background: var(--ui-red-hover); }
   &:has(input:disabled) { opacity: .5; .ui-button { opacity: 1; } }
-  &:has(input:focus-visible) { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
   > input { flex: 1; min-width: 0; height: var(--ui-height-field); margin: 0; padding: 0 var(--ui-space-12); border: 0; outline: 0; background: none; color: var(--ui-ink); font: var(--ui-text-body); font-variant-numeric: tabular-nums; appearance: textfield; }
   > input::placeholder { color: var(--ui-muted); opacity: 1; }
   > input::-webkit-inner-spin-button { appearance: none; margin: 0; }
@@ -436,7 +1118,6 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
     background: var(--ui-control); color: var(--ui-ink); font: var(--ui-text-body); text-overflow: ellipsis; white-space: nowrap; overflow: hidden; appearance: none; cursor: pointer; opacity: 1;
     transition: background-color var(--ui-duration-fast) var(--ui-ease);
   }
-  > select:focus-visible { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
   > select:hover:not(:disabled) { background: var(--ui-control-hover); }
   > select:active:not(:disabled) { background: var(--ui-control-pressed); }
   > select[aria-invalid=true] { background: var(--ui-red-tint); }
@@ -455,7 +1136,7 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
   .ui-select option { gap: var(--ui-space-8); min-height: var(--ui-height-control); padding: var(--ui-space-8) var(--ui-space-12); border-radius: 14px; font: var(--ui-text-body); cursor: pointer; }
   .ui-select option::checkmark { content: ""; order: 1; margin-inline-start: auto; width: 18px; height: 18px; background: var(--ui-accent-text); mask: var(--ui-icon-shape-check) center / contain no-repeat; }
   .ui-select option:is(:hover, :focus-visible) { background: var(--ui-control); }
-  .ui-select option:focus-visible { outline-offset: -2px; }
+  .ui-select option:focus-visible { outline: 2px solid transparent; outline-offset: -2px; }
   .ui-select option:checked { background: var(--ui-accent-soft); font: var(--ui-text-body-strong); }
   .ui-select option:disabled { opacity: .5; cursor: default; }
 }
@@ -499,7 +1180,6 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
   &:has(:checked):active:not(:has(:disabled)) { background: var(--ui-accent-soft-pressed); }
   &:has(:checked)::before { content: ""; flex: none; width: 16px; height: 16px; background: var(--ui-accent-text); mask: var(--ui-icon-shape-check) center / contain no-repeat; }
   &:has(:disabled) { opacity: .5; cursor: default; }
-  &:has(:focus-visible) { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
   > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
 }
 
@@ -523,20 +1203,20 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 .ui-check-text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
 .ui-checks { display: flex; flex-direction: column; gap: var(--ui-space-12); min-width: 0; }
 .ui-checkbox, .ui-radio, .ui-switch { appearance: none; position: relative; flex: none; display: grid; place-items: center; margin: 2px 0; cursor: inherit; transition: background-color var(--ui-duration-fast) var(--ui-ease), border-color var(--ui-duration-fast) var(--ui-ease); }
-.ui-checkbox, .ui-radio { width: 20px; height: 20px; border: 1.5px solid var(--ui-line-control); background: none; }
+.ui-checkbox, .ui-radio { width: 20px; height: 20px; border: 0; background: var(--ui-line-control); }
 .ui-checkbox { border-radius: var(--ui-radius-check); }
 .ui-radio { border-radius: 50%; }
 .ui-checkbox::before { content: ""; width: 14px; height: 14px; }
 .ui-radio::before { content: ""; width: 8px; height: 8px; border-radius: 50%; }
-:is(.ui-checkbox, .ui-radio):is(:checked, :indeterminate[type=checkbox]) { border-color: var(--ui-accent-fill); background: var(--ui-accent-fill); }
+:is(.ui-checkbox, .ui-radio):is(:checked, :indeterminate[type=checkbox]) { background: var(--ui-accent-fill); }
 .ui-checkbox:checked::before { background: var(--ui-on-accent); mask: var(--ui-icon-shape-check) center / contain no-repeat; }
 .ui-checkbox:indeterminate::before { background: var(--ui-on-accent); mask: var(--ui-icon-shape-minus) center / contain no-repeat; }
 .ui-radio:checked::before { background: var(--ui-on-accent); }
-:is(.ui-checkbox, .ui-radio)[aria-invalid=true]:not(:checked) { border-color: var(--ui-red); }
-.ui-check:hover > :is(.ui-checkbox, .ui-radio):not(:disabled, :checked, :indeterminate[type=checkbox], [aria-invalid=true]) { border-color: var(--ui-ink); background: var(--ui-control); }
-.ui-check:active > :is(.ui-checkbox, .ui-radio):not(:disabled, :checked, :indeterminate[type=checkbox], [aria-invalid=true]) { border-color: var(--ui-ink); background: var(--ui-control-hover); }
-.ui-check:hover > :is(.ui-checkbox, .ui-radio, .ui-switch):is(:checked, :indeterminate[type=checkbox]):not(:disabled) { border-color: var(--ui-accent-hover); background: var(--ui-accent-hover); }
-.ui-check:active > :is(.ui-checkbox, .ui-radio, .ui-switch):is(:checked, :indeterminate[type=checkbox]):not(:disabled) { border-color: var(--ui-accent-pressed); background: var(--ui-accent-pressed); }
+:is(.ui-checkbox, .ui-radio)[aria-invalid=true]:not(:checked) { background: var(--ui-red); }
+.ui-check:hover > :is(.ui-checkbox, .ui-radio):not(:disabled, :checked, :indeterminate[type=checkbox], [aria-invalid=true]) { background: var(--ui-muted); }
+.ui-check:active > :is(.ui-checkbox, .ui-radio):not(:disabled, :checked, :indeterminate[type=checkbox], [aria-invalid=true]) { background: var(--ui-ink); }
+.ui-check:hover > :is(.ui-checkbox, .ui-radio, .ui-switch):is(:checked, :indeterminate[type=checkbox]):not(:disabled) { background: var(--ui-accent-hover); }
+.ui-check:active > :is(.ui-checkbox, .ui-radio, .ui-switch):is(:checked, :indeterminate[type=checkbox]):not(:disabled) { background: var(--ui-accent-pressed); }
 .ui-switch { width: 40px; height: 24px; margin: 0; border: 0; border-radius: var(--ui-radius-control); background: var(--ui-line-control); }
 .ui-switch::before { content: ""; position: absolute; inset-inline-start: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--ui-card); transition: inset-inline-start var(--ui-duration-fast) var(--ui-ease); }
 .ui-switch:checked { background: var(--ui-accent-fill); }
@@ -574,7 +1254,6 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
   &[data-over] { background: var(--ui-accent-soft); .ui-hint { color: var(--ui-ink); } }
   &:has([aria-invalid=true]) { background: var(--ui-red-tint); }
   &:has(:disabled) { opacity: .5; cursor: default; }
-  &:has(:focus-visible) { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
 }
 .ui-drop-title { font: var(--ui-text-body-strong); }
 
@@ -634,7 +1313,6 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
   &:active:not(:disabled) { background: var(--ui-control-hover); color: var(--ui-ink); }
   &:disabled { opacity: .5; cursor: default; }
   /* Inside the edge: the strip scrolls, so it would cut a ring outside */
-  &:focus-visible { outline-offset: -2px; }
   &:is([aria-selected=true], [aria-current]:where(:not([aria-current=""], [aria-current=false]))) { color: var(--ui-ink); font: var(--ui-text-body-strong); }
   &:is([aria-selected=true], [aria-current]:where(:not([aria-current=""], [aria-current=false])))::after { content: ""; position: absolute; inset-inline: var(--ui-space-12); bottom: 0; height: 3px; border-radius: 2px; background: var(--ui-accent-fill); }
 }
@@ -644,17 +1322,16 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 /* Steps: data-state is done, now, again, wrong or nothing. data-open="true" is the one the reader looks at, when that is not the one the work is at. */
 .ui-steps { display: flex; flex-wrap: wrap; gap: var(--ui-space-8) var(--ui-space-24); counter-reset: ui-step; }
 .ui-step { display: flex; align-items: center; gap: var(--ui-space-8); min-height: 24px; color: var(--ui-muted); font: var(--ui-text-body); counter-increment: ui-step; }
-.ui-step::before { content: counter(ui-step); display: grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1.5px solid var(--ui-line-control); border-radius: 50%; font: var(--ui-text-caption); }
+.ui-step::before { content: counter(ui-step); display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--ui-control-pressed); font: var(--ui-text-caption); }
 .ui-step:is([data-state], [data-open=true]) { color: var(--ui-ink); }
 .ui-step[data-state=now]:not([data-open=false]), .ui-step[data-open=true] { font: var(--ui-text-body-strong); }
 .ui-step[data-open=true] { position: relative; }
 .ui-step[data-open=true]::after { content: ""; position: absolute; inset-inline: var(--ui-space-32) 0; bottom: calc(var(--ui-space-6) * -1); height: 3px; border-radius: 2px; background: var(--ui-accent-fill); }
-.ui-step[data-state=now]::before { border-color: var(--ui-accent-fill); background: var(--ui-accent-fill); color: var(--ui-on-accent); }
-.ui-step:is([data-state=done], [data-state=again], [data-state=wrong])::before { content: ""; border: 0; background: var(--ui-accent-text); mask: var(--ui-icon-shape-circle-check) center / contain no-repeat; border-radius: 0; }
+.ui-step[data-state=now]::before { background: var(--ui-accent-fill); color: var(--ui-on-accent); }
+.ui-step:is([data-state=done], [data-state=again], [data-state=wrong])::before { content: ""; background: var(--ui-accent-text); mask: var(--ui-icon-shape-circle-check) center / contain no-repeat; border-radius: 0; }
 .ui-step[data-state=again]::before { background: var(--ui-yellow); mask-image: var(--ui-icon-shape-rotate-ccw); }
 .ui-step[data-state=wrong]::before { background: var(--ui-red); mask-image: var(--ui-icon-shape-circle-alert); }
 .ui-step > a { color: inherit; text-decoration: none; border-radius: var(--ui-space-4); }
-:is(.ui-step > a, .ui-crumbs a):focus-visible { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
 .ui-step > a:hover { color: var(--ui-accent-text); }
 .ui-step > a:active { color: var(--ui-ink); }
 
@@ -778,9 +1455,30 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 @keyframes ui-slide { from { background-position: -45% 0; } to { background-position: 145% 0; } }
 
 /* The shape of something that is still loading */
-.ui-skeleton { display: block; width: 100%; height: 16px; border-radius: var(--ui-radius-check); background: var(--ui-control-hover); animation: ui-breathe 1.6s ease-in-out infinite; }
-@keyframes ui-breathe { 50% { opacity: .5; } }
-@media (prefers-reduced-motion: reduce) { .ui-skeleton, .ui-progress:indeterminate { animation: none; } }
+.ui-skeleton {
+  --ui-sweep: light-dark(var(--ui-page), var(--ui-control-pressed));
+  display: block; width: 100%; height: 16px; border-radius: var(--ui-radius-check);
+  background: linear-gradient(100deg, transparent 35%, var(--ui-sweep) 50%, transparent 65%) 100% 0 / 300% 100% no-repeat var(--ui-control-hover);
+  animation: ui-sweep 1.8s ease-in-out infinite;
+}
+@keyframes ui-sweep { to { background-position: 0 0; } }
+
+/* A whole page that is still loading, drawn in the shape of what will come */
+.ui-outline { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ui-space-16); align-content: start; width: 100%; }
+.ui-outline-row { display: flex; align-items: center; gap: var(--ui-space-12); }
+.ui-outline-row > .ui-outline-lines { display: grid; flex: 1; gap: var(--ui-space-8); }
+.ui-outline-row > .ui-skeleton { flex: none; }
+.ui-outline-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); gap: var(--ui-space-16); }
+.ui-outline-columns { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--ui-space-16); }
+
+/* A long wait: a loop that keeps being drawn, with words about what is going on */
+.ui-loop { flex: none; width: 64px; height: 32px; fill: none; stroke-width: 5; stroke-linecap: round; }
+.ui-loop-track { stroke: var(--ui-control-hover); }
+.ui-loop-line { stroke: var(--ui-accent-fill); stroke-dasharray: 32 68; animation: ui-draw 1.8s linear infinite; }
+@keyframes ui-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.ui-wait { display: grid; justify-items: center; gap: var(--ui-space-12); padding: var(--ui-space-32); text-align: center; color: var(--ui-muted); font: var(--ui-text-meta); }
+.ui-wait-title { margin: 0; color: var(--ui-ink); font: var(--ui-text-heading-2); }
+@media (prefers-reduced-motion: reduce) { .ui-skeleton, .ui-progress:indeterminate, .ui-loop-line { animation: none; } .ui-loop-line { stroke-dasharray: none; } }
 
 /* Nothing here yet, or it didn't load */
 .ui-view { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ui-space-12); padding: var(--ui-space-32); border-radius: var(--ui-radius-panel); background: var(--ui-raised); color: var(--ui-ink); font: var(--ui-text-body); overflow-wrap: anywhere; }
@@ -849,7 +1547,6 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
   > .ui-icon { color: var(--ui-muted); }
   &:is(:hover, :focus-visible, [data-active]):not(:disabled, [aria-disabled=true]) { background: var(--ui-control); }
   &:active:not(:disabled, [aria-disabled=true]) { background: var(--ui-control-hover); }
-  &:focus-visible { outline-offset: -2px; }
   &:is(:disabled, [aria-disabled=true]) { opacity: .5; cursor: default; }
   &[aria-selected=true] { background: var(--ui-accent-soft); font: var(--ui-text-body-strong); .ui-hint { color: var(--ui-ink); } }
   &[aria-selected=true]:is(:hover, [data-active]) { background: var(--ui-accent-soft-hover); }
@@ -884,7 +1581,6 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
   > .ui-icon { color: var(--ui-on-inverse); }
   &:hover { background: color-mix(in srgb, var(--ui-on-inverse) 12%, transparent); color: var(--ui-on-inverse); }
   &:active { background: color-mix(in srgb, var(--ui-on-inverse) 20%, transparent); color: var(--ui-on-inverse); }
-  &:focus-visible { outline-color: var(--ui-inverse-accent); }
 }
 @keyframes ui-appear { from { opacity: 0; } }
 
@@ -898,4 +1594,38 @@ svg.ui-icon > g, svg.ui-icon > g > * { transform-box: view-box; }
   :root[data-motion] .ui-dialog:not(.ui-sheet):modal { animation: ui-open 240ms cubic-bezier(.2, .8, .2, 1); }
   /* A list that has just come: put it on the list, and its first ten rows rise one after another */
   .ui-arrive > :nth-child(-n+10) { animation: ui-rise 320ms cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(40ms * (sibling-index() - 1)); }
+}
+
+/* Where the keyboard is: a tint laid over the control, never a ring or a border. Last, so it wins over hover.
+   --ui-focus is the tint; change it here and every control follows. */
+:where([class^="ui-"], [class*=" ui-"]):focus-visible { --ui-focus: var(--ui-accent-soft-pressed); background-image: linear-gradient(var(--ui-focus) 0 0) !important; }
+/* The plain elements inside a control, which would otherwise get the browser's own ring. */
+:is(.ui-select > select, .ui-step > a, .ui-crumbs a, .ui-choice > input, .ui-drop > input, .ui-table-box a:not([class])):focus-visible { outline: 2px solid transparent; outline-offset: -2px; }
+:is(.ui-step > a, .ui-crumbs a, .ui-table-box a:not([class])):focus-visible { background-image: linear-gradient(var(--ui-accent-soft-pressed) 0 0); color: var(--ui-ink); }
+/* These hide their own input, so the wrapper carries the unseen outline that forced colours show. */
+.ui-search:has(input:focus-visible), .ui-number:has(input:focus-visible), .ui-choice:has(:focus-visible), .ui-drop:has(:focus-visible), .ui-check:has(> :focus-visible) { outline: 2px solid transparent; }
+/* A box you type in shows this on a click too, so its tint is lighter. */
+.ui-input:focus-visible, .ui-select > select:focus-visible, .ui-search:has(input:focus-visible), .ui-number:has(input:focus-visible) { --ui-focus: var(--ui-accent-soft); background-image: linear-gradient(var(--ui-focus) 0 0) !important; }
+.ui-choice:has(:focus-visible), .ui-drop:has(:focus-visible) { --ui-focus: var(--ui-accent-soft-pressed); background-image: linear-gradient(var(--ui-focus) 0 0) !important; }
+/* Muted words are too faint on that tint, so the prompt in an empty box turns ink. */
+:is(.ui-input, .ui-search > input, .ui-number > input):focus-visible::placeholder { color: var(--ui-ink); }
+/* A filled accent or red control keeps its colour and takes a shade of the ink. */
+.ui-button:is(.ui-button-primary):focus-visible, .ui-choice:has(:checked):has(:focus-visible) { --ui-focus: color-mix(in srgb, var(--ui-ink) 30%, transparent); }
+.ui-button-danger:focus-visible, .ui-input[aria-invalid=true]:focus-visible { --ui-focus: var(--ui-red-pressed); }
+.ui-toast .ui-button:focus-visible, .ui-toast :where([class^="ui-"]):focus-visible { --ui-focus: color-mix(in srgb, var(--ui-on-inverse) 24%, transparent); }
+/* A date box takes the keyboard into its parts, where the browser doesn't call it focus-visible. */
+input.ui-input:is([type=date], [type=time], [type=datetime-local], [type=month], [type=week]):focus-within { --ui-focus: var(--ui-accent-soft); outline: 2px solid transparent; background-image: linear-gradient(var(--ui-focus) 0 0) !important; }
+/* What is wrong stays red under the keyboard. */
+.ui-select > select[aria-invalid=true]:focus-visible, .ui-number:has([aria-invalid=true]):has(input:focus-visible), .ui-dropdown-button[aria-invalid=true]:focus-visible, .ui-drop:has([aria-invalid=true]):has(:focus-visible), input.ui-input[aria-invalid=true][type=date]:focus-within { --ui-focus: var(--ui-red-pressed); }
+/* Words on the tint are ink, which is checked against it. */
+.ui-button-quiet:focus-visible { --ui-button-ink: var(--ui-ink); color: var(--ui-ink); }
+:is(.ui-tab, .ui-side-item, .ui-page, .ui-step > a, .ui-crumbs a):focus-visible, .ui-link:focus-visible, .ui-row:focus-visible .ui-row-detail, .ui-check:has(> :focus-visible) .ui-hint, .ui-drop:has(:focus-visible) .ui-hint { color: var(--ui-ink); }
+/* A small mark has no room for a tint of its own, so its whole line is lit. */
+.ui-check:has(> :focus-visible) { border-radius: var(--ui-radius-check); background: var(--ui-accent-soft-pressed); box-shadow: 0 0 0 var(--ui-space-6) var(--ui-accent-soft-pressed); }
+.ui-check > :is(.ui-checkbox, .ui-radio, .ui-switch):focus-visible { background-image: none !important; }
+:not(.ui-check) > :is(.ui-checkbox, .ui-radio, .ui-switch):focus-visible { --ui-focus: color-mix(in srgb, var(--ui-ink) 30%, transparent); }
+/* Where the computer forces its own colours, fills are taken away, so an empty box needs its edge back. */
+@media (forced-colors: active) {
+  .ui-checkbox, .ui-radio, .ui-switch { border: 1px solid ButtonText; }
+  :is(.ui-checkbox, .ui-radio, .ui-switch):checked { background: Highlight; }
 }

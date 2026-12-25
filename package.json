@@ -1,6 +1,6 @@
 {
   "name": "unlined",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "A design system whose controls have a soft background instead of an outline: plain CSS classes, and React components.",
   "keywords": [
     "design-system",

@@ -2,6 +2,8 @@ import { afterEach, expect, it } from 'vitest';
 import '../../dist/base.css';
 import '../../dist/styles.css';
 // @ts-expect-error plain JavaScript, no types
+import { palettes } from '../../tokens/palettes.mjs';
+// @ts-expect-error plain JavaScript, no types
 import { accents, colors, sizes, text } from '../../tokens/tokens.mjs';
 // @ts-expect-error plain JavaScript, no types
 import { parse, resolve } from '../../scripts/color.mjs';
@@ -19,19 +21,28 @@ function painted(css: string, box: HTMLElement) {
   canvas.fillStyle = shown;
   return [shown];
 }
-for (const theme of ['light', 'dark']) it(`${theme}: the browser shows every colour of every accent as it is written in the values`, () => {
+for (const theme of ['light', 'dark']) it(`${theme}: the browser shows every colour of every accent and palette as it is written in the values`, () => {
   const wrong: string[] = [];
-  for (const accent of Object.keys(accents)) {
-    // On a part of the page, so this also proves that a part can have its own theme and accent.
+  for (const palette of [undefined, 'default', ...Object.keys(palettes)]) for (const accent of palettes[palette!]?.only ? ['own'] : ['own', ...Object.keys(accents)]) {
+    // On a part of the page, so this also proves that a part can have its own theme, accent and palette.
     const part = document.createElement('div'), box = document.createElement('i');
-    part.dataset.theme = theme; part.dataset.accent = accent; part.append(box); document.body.append(part);
+    part.dataset.theme = theme; if (palette) part.dataset.palette = palette; if (accent !== 'own') part.dataset.accent = accent; part.append(box); document.body.append(part);
     for (const name of Object.keys(colors)) {
-      const { rgb, a } = parse(resolve(name, theme, accent)), want = [...rgb, Math.round(a * 100)], got = painted(`var(--ui-${name})`, box);
-      if (want.join() !== got.join()) wrong.push(`${accent} ${name}: ${got}, should be ${want}`);
+      const { rgb, a } = parse(resolve(name, theme, accent, palette)), want = [...rgb, Math.round(a * 100)], got = painted(`var(--ui-${name})`, box);
+      if (want.join() !== got.join()) wrong.push(`${palette} ${accent} ${name}: ${got}, should be ${want}`);
     }
   }
   expect(wrong).toEqual([]);
 });
+
+it('a dark part inside a page with a palette keeps the palette, and an accent wins over the palette’s own', () => {
+  document.body.innerHTML = '<div data-palette="lantern" data-theme="light"><div data-theme="dark"><button class="ui-button ui-button-primary">Save</button><span class="ui-chip ui-chip-green">Done</span></div><div data-accent="rose"><i></i></div></div>';
+  const box = document.querySelector('i')!, hex = (value: string) => [...parse(value).rgb, 100];
+  expect(painted(getComputedStyle(document.querySelector('button')!).backgroundColor, box)).toEqual(hex(resolve('accent-fill', 'dark', 'own', 'lantern')));
+  expect(painted(getComputedStyle(document.querySelector('.ui-chip')!).backgroundColor, box)).toEqual(hex(resolve('green-tint', 'dark', 'own', 'lantern')));
+  expect(painted('var(--ui-accent-fill)', box)).toEqual(hex(resolve('accent-fill', 'light', 'rose', 'lantern')));
+});
+
 it('a project changes the accent, the corners and the font in one place', () => {
   const style = document.createElement('style');
   style.textContent = ':root { --ui-brand-main: #0f766e; --ui-radius-control: 8px; --ui-font: Georgia; }';

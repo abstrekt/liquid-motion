@@ -37,6 +37,26 @@ export function Progress({ label, value, max = 100, valueText, hideLabel, classN
 }
 /** The shape of what is coming. Put `aria-busy` on the part of the page that is loading. */
 export const Skeleton = ({ width, height, radius, style, className, ...rest }) => _jsx("span", { "aria-hidden": true, ...rest, style: { width, height, borderRadius: radius, ...style }, className: cx('ui-skeleton', className) });
+const times = (n) => [...Array(n).keys()];
+const OUTLINES = {
+    page: () => _jsxs(_Fragment, { children: [_jsx(Skeleton, { width: "40%", height: 32 }), _jsx(Skeleton, { width: "70%" }), times(2).map((i) => _jsx(Skeleton, { height: 120, radius: "var(--ui-radius-panel)" }, i))] }),
+    list: () => times(5).map((i) => _jsxs("div", { className: "ui-outline-row", children: [_jsx(Skeleton, { width: 32, height: 32, radius: "50%" }), _jsxs("div", { className: "ui-outline-lines", children: [_jsx(Skeleton, { width: `${60 - i * 6}%`, height: 14 }), _jsx(Skeleton, { width: `${34 + i * 4}%`, height: 12 })] })] }, i)),
+    cards: () => _jsxs(_Fragment, { children: [_jsx(Skeleton, { width: "30%", height: 28 }), _jsx("div", { className: "ui-outline-grid", children: times(6).map((i) => _jsx(Skeleton, { height: 140, radius: "var(--ui-radius-panel)" }, i)) })] }),
+    table: () => times(6).map((row) => _jsx("div", { className: "ui-outline-columns", children: times(4).map((i) => _jsx(Skeleton, { width: row ? '80%' : '50%', height: row ? 16 : 12 }, i)) }, row)),
+    form: () => _jsxs(_Fragment, { children: [times(3).map((i) => _jsxs("div", { className: "ui-outline-lines", children: [_jsx(Skeleton, { width: "22%", height: 12 }), _jsx(Skeleton, { height: 44, radius: "var(--ui-radius-field)" })] }, i)), _jsx(Skeleton, { width: 120, height: 40, radius: "var(--ui-radius-control)" })] }),
+};
+export const outlineShapes = Object.keys(OUTLINES);
+/** A page that is still loading, in the shape of what will come. `label` is for screen readers. */
+export function PageOutline({ shape = 'page', label = 'Loading', className, ...rest }) {
+    return _jsxs("div", { role: "status", ...rest, className: cx('ui-outline', className), children: [_jsx("span", { className: "ui-hidden", children: label }), OUTLINES[shape]()] });
+}
+const EIGHT = 'M32 16C26 7 21 4 15 4a12 12 0 1 0 0 24c6 0 11-3 17-12S43 4 49 4a12 12 0 1 1 0 24c-6 0-11-3-17-12Z';
+/** A small loop that keeps being drawn. It says nothing to a screen reader: put words beside it, or use `LongWait`. */
+export const Loop = ({ className, ...rest }) => _jsxs("svg", { viewBox: "0 0 64 32", "aria-hidden": true, ...rest, className: cx('ui-loop', className), children: [_jsx("path", { className: "ui-loop-track", d: EIGHT }), _jsx("path", { className: "ui-loop-line", d: EIGHT, pathLength: 100 })] });
+/** For a wait of more than a few seconds: the loop, what is going on, and anything else to say about it. */
+export function LongWait({ title, className, children, ...rest }) {
+    return _jsxs("div", { role: "status", ...rest, className: cx('ui-wait', className), children: [_jsx(Loop, {}), _jsx("p", { className: "ui-wait-title", children: title }), children && _jsx("div", { children: children })] });
+}
 export function EmptyView({ icon = 'inbox', title, actions, className, children, ...rest }) {
     return _jsxs("section", { ...rest, className: cx('ui-view', className), children: [showIcon(icon), _jsx("h2", { className: "ui-view-title", children: title }), children && _jsx("div", { className: "ui-view-text", children: children }), actions && _jsx("div", { className: "ui-view-actions", children: actions })] });
 }

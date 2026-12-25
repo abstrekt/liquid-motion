@@ -6,7 +6,7 @@
 :is([class^="ui-"], [class*=" ui-"]):not([class*="ui-text-"]) { letter-spacing: normal; }
 .ui-field, .ui-check, .ui-side-menu, .ui-tabs, .ui-steps, .ui-crumbs, .ui-pages, .ui-list, .ui-table-box, .ui-chip, .ui-view, .ui-notice, .ui-keyvalue, .ui-dialog, .ui-menu, .ui-popover, .ui-options, .ui-tooltip, .ui-toast, .ui-slider-row, .ui-progress-head { text-align: start; }
 :where(ul, ol):where([class^="ui-"], [class*=" ui-"]) { list-style: none; }
-:where([class^="ui-"], [class*=" ui-"]):focus-visible { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
+:where([class^="ui-"], [class*=" ui-"]):focus-visible { outline: 2px solid transparent; outline-offset: -2px; }
 
 /* Where a rule asks for [aria-current] it leaves out "" and "false": both mean that this is not the open page. */
 

@@ -64,6 +64,8 @@ Each one in React and in plain HTML. `npm run gallery` in this repository shows 
 | Avatar | `<Avatar name src size="large">` | `<span class="ui-avatar">AL</span>` |
 | Progress | `<Progress label value max valueText>`. Without `value` the bar keeps moving | `<progress class="ui-progress" value="4" max="10" aria-label="…">` |
 | Loading shape | `<Skeleton width height>` | `<span class="ui-skeleton">` |
+| Page outline | `<PageOutline shape label>`, shaped `page`, `list`, `cards`, `table` or `form` | `<div class="ui-outline" role="status">` of `ui-skeleton` shapes |
+| Long wait | `<LongWait title>`, or `<Loop />` for the loop alone | `<div class="ui-wait">` with an `<svg class="ui-loop">` |
 | Empty view | `<EmptyView title actions icon>` | `<section class="ui-view">` |
 | Error view | `<ErrorView title onRetry>` | `<section class="ui-view ui-view-error" role="alert">` |
 | Notice | `<Notice tone="yellow" title actions onClose>` | `<div class="ui-notice ui-notice-yellow" role="status">` |

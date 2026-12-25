@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   Avatar, Breadcrumbs, CountUp, Dropdown, SideEnd, Button, ButtonLink, Card, CardLink, Checkbox, Chip, Choices, Combobox, CopyButton, DateBox, Dialog, EmptyView, ErrorView, Field, FileDrop, Icon, IconButton, KeyValueList, Link, List, ListRow,
-  Menu, MultiChoices, Notice, NumberBox, Pagination, Popover, Progress, RadioGroup, Search, Segmented, Select, SideHeading, SideItem, SideMenu, SideSheet, Skeleton, Slider, Steps, Switch, Table, Tabs, TextArea, TextBox, Tooltip, TopBar, useToast,
+  Menu, MultiChoices, Notice, NumberBox, Pagination, Popover, Progress, RadioGroup, LongWait, outlineShapes, PageOutline, Search, Segmented, Select, SideHeading, SideItem, SideMenu, SideSheet, Skeleton, Slider, Steps, Switch, Table, Tabs, TextArea, TextBox, Tooltip, TopBar, useToast,
 } from '../src/react/index.ts';
 import { icons, type IconName } from '../src/react/icons.generated.ts';
 // @ts-expect-error plain JavaScript, no types
@@ -106,6 +106,8 @@ export function Showing() {
       <Control id="avatar" name="Avatar" more={<><State name="Small"><Avatar name="Ada Lovelace" size="small" /></State><State name="Rest"><Avatar name="Ada Lovelace" /></State><State name="Large"><Avatar name="Ada Lovelace" size="large" /></State></>} />
       <Control id="progress" name="Progress" more={<><State name="Known" width={240}><Progress label="Uploading" value={40} valueText="4 of 10" /></State><State name="Not known" width={240}><Progress label="Getting ready" /></State></>} />
       <Control id="skeleton" name="Loading shape" more={<State name="Loading" width={240}><div style={{ display: 'grid', gap: 10 }}><Skeleton width="70%" /><Skeleton /><Skeleton width="40%" /></div></State>} />
+      <Control id="page-outline" name="Page outline" more={outlineShapes.map((shape) => <State key={shape} name={shape} width={480}><PageOutline shape={shape} label={`Loading a ${shape}`} /></State>)} />
+      <Control id="long-wait" name="Long wait" more={<State name="Loading" width={480}><LongWait title="Making your video">This usually takes about two minutes.</LongWait></State>} />
       <Control id="empty-view" name="Empty view" more={<State name="Rest" width={480}><EmptyView title="No invoices yet" actions={<Button kind="primary" icon="plus">New invoice</Button>}>Invoices you send show up here.</EmptyView></State>} />
       <Control id="error-view" name="Error view" more={<State name="Rest" width={480}><ErrorView title="Invoices didn't load" onRetry={nothing}>The server didn't answer. Check your connection.</ErrorView></State>} />
       <Control id="notice" name="Notice" more={([['accent', 'A new version is ready', 'Reload the page to use it.'], ['green', 'Payment received', 'The invoice is closed.'], ['yellow', 'The trial ends in 3 days', 'Pick a plan to keep your files.'], ['red', 'The card was refused', 'Try another card.']] as const).map(([tone, title, body]) => <State key={tone} name={tone} width={480}><Notice tone={tone} title={title} onClose={tone === 'accent' ? nothing : undefined} actions={tone === 'red' ? <Button size="small">Change card</Button> : undefined}>{body}</Notice></State>)} />

@@ -10,27 +10,83 @@ import {
 import { icons } from '../src/react/icons.generated.ts';
 // @ts-expect-error plain JavaScript, no types
 import { accents, colors } from '../tokens/tokens.mjs';
+// @ts-expect-error plain JavaScript, no types
+import { palettes } from '../tokens/palettes.mjs';
 import { demos, wholeCode, wholeHtml, type Demo, type Knob, type Values } from './demos.tsx';
 
 const REPO = 'https://github.com/abstrekt/unlined';
 const INSTALL = __ON_NPM__ ? 'npm install unlined' : 'npm install --allow-git=root git+https://github.com/abstrekt/unlined.git';
 const groups = [...new Set(demos.map((d) => d.group))];
+const PALETTES: [string, string][] = [['default', 'Default'], ...Object.entries(palettes as Record<string, { name: string }>).map(([id, p]) => [id, p.name] as [string, string])];
 
 // ---- the look of the whole page ----
-type Look = { theme: 'light' | 'dark' | 'auto'; accent: string; corners: string; motion: boolean };
+// An accent of '' is the palette's own.
+type Look = { theme: 'light' | 'dark' | 'auto'; palette: string; accent: string; corners: string; motion: boolean };
 const CORNERS: Record<string, [number, number, number]> = { Round: [99, 12, 20], Soft: [12, 10, 14], Square: [2, 2, 2] };
-const lookCode = ({ theme, accent, corners }: Look) => {
-  const attrs = [theme !== 'auto' && `data-theme="${theme}"`, accent !== 'electric' && `data-accent="${accent}"`].filter(Boolean).join(' '), [c, f, p] = CORNERS[corners]!;
+const lookCode = ({ theme, palette, accent, corners }: Look) => {
+  const attrs = [theme !== 'auto' && `data-theme="${theme}"`, palette !== 'default' && `data-palette="${palette}"`, accent && `data-accent="${accent}"`].filter(Boolean).join(' '), [c, f, p] = CORNERS[corners]!;
   return [`<html${attrs && ` ${attrs}`}>`, corners !== 'Round' && `:root {\n  --ui-radius-control: ${c}px;\n  --ui-radius-field: ${f}px;\n  --ui-radius-panel: ${p}px;\n}`].filter(Boolean).join('\n\n');
 };
 function LookKnobs({ look, set }: { look: Look; set: (change: Partial<Look>) => void }) {
   return (
     <div className="s-look">
-      <Field label="Accent"><Choices options={Object.keys(accents).map((a) => ({ value: a, label: a[0]!.toUpperCase() + a.slice(1) }))} value={look.accent} onValue={(accent) => set({ accent })} className="s-accents" /></Field>
+      <Field label="Palette"><Choices options={PALETTES.map(([value, label]) => ({ value, label }))} value={look.palette} onValue={(palette) => set({ palette, accent: '' })} /></Field>
+      <Field label="Accent"><Choices options={[...(look.palette === 'default' ? [] : [{ value: '', label: 'Its own' }]), ...((palettes as Record<string, { only?: string }>)[look.palette]?.only ? [] : Object.keys(accents).map((a) => ({ value: a, label: a[0]!.toUpperCase() + a.slice(1) })))]} value={look.accent || (look.palette === 'default' ? 'electric' : '')} onValue={(a) => set({ accent: look.palette === 'default' && a === 'electric' ? '' : a })} className="s-accents" /></Field>
       <Field label="Theme"><Segmented options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }, { value: 'auto', label: 'Auto' }]} value={look.theme} onValue={(theme) => set({ theme: theme as Look['theme'] })} /></Field>
       <Field label="Corners"><Segmented options={Object.keys(CORNERS).map((c) => ({ value: c, label: c }))} value={look.corners} onValue={(corners) => set({ corners })} /></Field>
       <Switch label="Movement" hint="Icons play when you point at them." checked={look.motion} onValue={(motion) => set({ motion })} />
     </div>
+  );
+}
+
+// ---- every palette side by side ----
+const SWATCHES = ['page', 'raised', 'ink', 'accent-fill', 'line-strong', 'green-tint', 'yellow-tint', 'red-tint', 'purple-tint'];
+function Palettes({ look, set }: { look: Look; set: (change: Partial<Look>) => void }) {
+  return (
+    <section className="s-palettes" aria-labelledby="palettes">
+      <h2 className="ui-text-heading-1" id="palettes">Palettes</h2>
+      <p className="ui-muted">A whole look: page, cards, text, lines and accent. The first ones have a light and a dark side; the rest have one look each, from very light to very dark.</p>
+      <div className="s-palette-list">{PALETTES.map(([id, name]) => (
+        <article key={id} className="s-palette" data-palette={id} data-theme={look.theme === 'auto' ? undefined : look.theme} aria-label={name}>
+          <h3 className="ui-text-heading-2">{name}</h3>
+          <ul className="s-swatches">{SWATCHES.map((c) => <li key={c} title={c} style={{ background: `var(--ui-${c})` }}><span className="s-hidden">{c}</span></li>)}</ul>
+          <div className="s-palette-card">
+            <p>Text on a card. <span className="ui-muted">Second text.</span></p>
+            <div className="s-chips"><Chip tone="accent">Accent</Chip><Chip tone="green">Done</Chip><Chip tone="yellow">Waiting</Chip><Chip tone="red">Failed</Chip><Chip tone="purple">Draft</Chip><Chip>Plain</Chip></div>
+          </div>
+          <Button kind="primary" onClick={() => set({ palette: id, accent: '' })}>{look.palette === id ? 'In use' : 'Use this one'}<span className="s-hidden">: {name}</span></Button>
+        </article>
+      ))}</div>
+    </section>
+  );
+}
+
+// ---- light and dark in one screen ----
+// The side menu takes one theme and the rest the other: data-theme on a part is all it needs.
+const MIXES: { palette: string; side: 'light' | 'dark' }[] = [
+  { palette: 'ink-paper', side: 'dark' }, { palette: 'monsoon', side: 'dark' }, { palette: 'lantern', side: 'dark' },
+  { palette: 'graphite', side: 'light' }, { palette: 'signal', side: 'dark' },
+  { palette: 'cozy', side: 'dark' }, { palette: 'clean', side: 'dark' },
+];
+function Mixes() {
+  return (
+    <section className="s-palettes" aria-labelledby="mixes">
+      <h2 className="ui-text-heading-1" id="mixes">Light and dark together</h2>
+      <p className="ui-muted">A side menu in one, the page in the other. Put <code>data-theme</code> on the menu and set its text colour.</p>
+      <div className="s-palette-list">{MIXES.map(({ palette, side }) => {
+        const main = side === 'dark' ? 'light' : 'dark', name = PALETTES.find(([id]) => id === palette)![1], label = `${name}, ${side} menu`;
+        return (
+          <article key={palette} className="s-mix" data-palette={palette} data-theme={main} data-mix={palette} aria-label={label}>
+            <SideMenu aria-label={label} data-theme={side}><SideHeading>{name}</SideHeading><SideItem href="#mixes" current>Home</SideItem><SideItem href="#mixes">Files</SideItem><SideItem href="#mixes">Team</SideItem></SideMenu>
+            <div className="s-mix-page">
+              <h3 className="ui-text-heading-2">Invoices</h3>
+              <div className="s-palette-card"><p>Text on a card. <span className="ui-muted">Second text.</span></p><div className="s-chips"><Chip tone="green">Done</Chip><Chip tone="yellow">Waiting</Chip><Chip tone="red">Failed</Chip></div></div>
+              <Button kind="primary">New invoice</Button>
+            </div>
+          </article>
+        );
+      })}</div>
+    </section>
   );
 }
 
@@ -119,12 +175,13 @@ function Head({ children }: { children: ReactNode }) {
 }
 
 function Page() {
-  const [look, setLook] = useState<Look>({ theme: 'auto', accent: 'electric', corners: 'Round', motion: true }), set = (change: Partial<Look>) => setLook((old) => ({ ...old, ...change }));
+  const [look, setLook] = useState<Look>({ theme: 'auto', palette: 'default', accent: '', corners: 'Round', motion: true }), set = (change: Partial<Look>) => setLook((old) => ({ ...old, ...change }));
   const [at, setAt] = useState('');
   useEffect(() => {
     const root = document.documentElement, [c, f, p] = CORNERS[look.corners]!;
     if (look.theme === 'auto') delete root.dataset.theme; else root.dataset.theme = look.theme;
-    root.dataset.accent = look.accent;
+    if (look.accent) root.dataset.accent = look.accent; else delete root.dataset.accent;
+    if (look.palette === 'default') delete root.dataset.palette; else root.dataset.palette = look.palette;
     for (const [k, v] of [['control', c], ['field', f], ['panel', p]] as const) root.style.setProperty(`--ui-radius-${k}`, `${v}px`);
   }, [look]);
   useEffect(() => (look.motion ? startMotion() : undefined), [look.motion]);
@@ -150,6 +207,8 @@ function Page() {
       <TopBar start={<a className="s-logo" href="#top" aria-label="Unlined, to the top"><svg viewBox="0 0 32 16" width="36" height="18" aria-hidden><rect width="32" height="16" rx="8" fill="var(--ui-accent-fill)" /><circle cx="24" cy="8" r="5" fill="var(--ui-on-accent)" /></svg><span>Unlined</span></a>} end={<><Popover side="end" title="Make it yours" width={360} trigger={<Button icon="settings">Look</Button>}><LookKnobs look={look} set={set} /></Popover><ButtonLink href={REPO} kind="quiet">GitHub</ButtonLink></>} />
       <main id="top">
         <Head><Sample /></Head>
+        <Palettes look={look} set={set} />
+        <Mixes />
         <section className="s-yours" aria-labelledby="yours">
           <div><h2 className="ui-text-heading-1" id="yours">Make it yours</h2><p className="ui-muted">Change something: this whole page follows. These lines do the same in your project.</p><Code text={lookCode(look)} /><CopyButton text={lookCode(look)} /></div>
           <LookKnobs look={look} set={set} />

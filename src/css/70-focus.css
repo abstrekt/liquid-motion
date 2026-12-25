@@ -1,0 +1,33 @@
+/* Where the keyboard is: a tint laid over the control, never a ring or a border. Last, so it wins over hover.
+   --ui-focus is the tint; change it here and every control follows. */
+:where([class^="ui-"], [class*=" ui-"]):focus-visible { --ui-focus: var(--ui-accent-soft-pressed); background-image: linear-gradient(var(--ui-focus) 0 0) !important; }
+/* The plain elements inside a control, which would otherwise get the browser's own ring. */
+:is(.ui-select > select, .ui-step > a, .ui-crumbs a, .ui-choice > input, .ui-drop > input, .ui-table-box a:not([class])):focus-visible { outline: 2px solid transparent; outline-offset: -2px; }
+:is(.ui-step > a, .ui-crumbs a, .ui-table-box a:not([class])):focus-visible { background-image: linear-gradient(var(--ui-accent-soft-pressed) 0 0); color: var(--ui-ink); }
+/* These hide their own input, so the wrapper carries the unseen outline that forced colours show. */
+.ui-search:has(input:focus-visible), .ui-number:has(input:focus-visible), .ui-choice:has(:focus-visible), .ui-drop:has(:focus-visible), .ui-check:has(> :focus-visible) { outline: 2px solid transparent; }
+/* A box you type in shows this on a click too, so its tint is lighter. */
+.ui-input:focus-visible, .ui-select > select:focus-visible, .ui-search:has(input:focus-visible), .ui-number:has(input:focus-visible) { --ui-focus: var(--ui-accent-soft); background-image: linear-gradient(var(--ui-focus) 0 0) !important; }
+.ui-choice:has(:focus-visible), .ui-drop:has(:focus-visible) { --ui-focus: var(--ui-accent-soft-pressed); background-image: linear-gradient(var(--ui-focus) 0 0) !important; }
+/* Muted words are too faint on that tint, so the prompt in an empty box turns ink. */
+:is(.ui-input, .ui-search > input, .ui-number > input):focus-visible::placeholder { color: var(--ui-ink); }
+/* A filled accent or red control keeps its colour and takes a shade of the ink. */
+.ui-button:is(.ui-button-primary):focus-visible, .ui-choice:has(:checked):has(:focus-visible) { --ui-focus: color-mix(in srgb, var(--ui-ink) 30%, transparent); }
+.ui-button-danger:focus-visible, .ui-input[aria-invalid=true]:focus-visible { --ui-focus: var(--ui-red-pressed); }
+.ui-toast .ui-button:focus-visible, .ui-toast :where([class^="ui-"]):focus-visible { --ui-focus: color-mix(in srgb, var(--ui-on-inverse) 24%, transparent); }
+/* A date box takes the keyboard into its parts, where the browser doesn't call it focus-visible. */
+input.ui-input:is([type=date], [type=time], [type=datetime-local], [type=month], [type=week]):focus-within { --ui-focus: var(--ui-accent-soft); outline: 2px solid transparent; background-image: linear-gradient(var(--ui-focus) 0 0) !important; }
+/* What is wrong stays red under the keyboard. */
+.ui-select > select[aria-invalid=true]:focus-visible, .ui-number:has([aria-invalid=true]):has(input:focus-visible), .ui-dropdown-button[aria-invalid=true]:focus-visible, .ui-drop:has([aria-invalid=true]):has(:focus-visible), input.ui-input[aria-invalid=true][type=date]:focus-within { --ui-focus: var(--ui-red-pressed); }
+/* Words on the tint are ink, which is checked against it. */
+.ui-button-quiet:focus-visible { --ui-button-ink: var(--ui-ink); color: var(--ui-ink); }
+:is(.ui-tab, .ui-side-item, .ui-page, .ui-step > a, .ui-crumbs a):focus-visible, .ui-link:focus-visible, .ui-row:focus-visible .ui-row-detail, .ui-check:has(> :focus-visible) .ui-hint, .ui-drop:has(:focus-visible) .ui-hint { color: var(--ui-ink); }
+/* A small mark has no room for a tint of its own, so its whole line is lit. */
+.ui-check:has(> :focus-visible) { border-radius: var(--ui-radius-check); background: var(--ui-accent-soft-pressed); box-shadow: 0 0 0 var(--ui-space-6) var(--ui-accent-soft-pressed); }
+.ui-check > :is(.ui-checkbox, .ui-radio, .ui-switch):focus-visible { background-image: none !important; }
+:not(.ui-check) > :is(.ui-checkbox, .ui-radio, .ui-switch):focus-visible { --ui-focus: color-mix(in srgb, var(--ui-ink) 30%, transparent); }
+/* Where the computer forces its own colours, fills are taken away, so an empty box needs its edge back. */
+@media (forced-colors: active) {
+  .ui-checkbox, .ui-radio, .ui-switch { border: 1px solid ButtonText; }
+  :is(.ui-checkbox, .ui-radio, .ui-switch):checked { background: Highlight; }
+}

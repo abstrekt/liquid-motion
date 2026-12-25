@@ -50,7 +50,7 @@ export const colors = {
 
   line: ['#e3e7f0', '#313244', 'Thin lines between rows'],
   'line-strong': ['#c3c9d2', '#45475a', 'A stronger thin line, a scroll bar'],
-  'line-control': ['#7b86a0', '#9399b2', 'The edge of an empty checkbox, radio, switch or step'],
+  'line-control': ['#7b86a0', '#9399b2', 'An empty checkbox, radio or switch'],
 
   green: ['#166534', '#a6e3a1', 'Good, in words or an icon'],
   'green-tint': ['#ecf8f1', '#293034', 'Its background'],
@@ -134,7 +134,7 @@ export const pairs = [
   ['yellow', ['page', 'card', 'raised', 'float', 'yellow-tint'], 4.5],
   ['red', ['page', 'card', 'raised', 'float', 'red-tint', 'red-hover', 'red-pressed'], 4.5],
   ['purple', ['page', 'card', 'raised', 'float', 'purple-tint'], 4.5],
-  // Not text: the edge of an empty checkbox, the tick on a picked choice, the focus ring, a switch that is on.
+  // Not text: an empty checkbox, the tick on a picked choice, a switch that is on.
   ['line-control', ['page', 'card', 'raised', 'float'], 3],
   ['accent-text', ['control+accent-soft', 'accent-soft', 'accent-soft-hover', 'accent-soft-pressed'], 3],
   ['accent-fill', ['page', 'card', 'raised', 'float'], 3],

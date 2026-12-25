@@ -92,9 +92,30 @@
 @keyframes ui-slide { from { background-position: -45% 0; } to { background-position: 145% 0; } }
 
 /* The shape of something that is still loading */
-.ui-skeleton { display: block; width: 100%; height: 16px; border-radius: var(--ui-radius-check); background: var(--ui-control-hover); animation: ui-breathe 1.6s ease-in-out infinite; }
-@keyframes ui-breathe { 50% { opacity: .5; } }
-@media (prefers-reduced-motion: reduce) { .ui-skeleton, .ui-progress:indeterminate { animation: none; } }
+.ui-skeleton {
+  --ui-sweep: light-dark(var(--ui-page), var(--ui-control-pressed));
+  display: block; width: 100%; height: 16px; border-radius: var(--ui-radius-check);
+  background: linear-gradient(100deg, transparent 35%, var(--ui-sweep) 50%, transparent 65%) 100% 0 / 300% 100% no-repeat var(--ui-control-hover);
+  animation: ui-sweep 1.8s ease-in-out infinite;
+}
+@keyframes ui-sweep { to { background-position: 0 0; } }
+
+/* A whole page that is still loading, drawn in the shape of what will come */
+.ui-outline { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ui-space-16); align-content: start; width: 100%; }
+.ui-outline-row { display: flex; align-items: center; gap: var(--ui-space-12); }
+.ui-outline-row > .ui-outline-lines { display: grid; flex: 1; gap: var(--ui-space-8); }
+.ui-outline-row > .ui-skeleton { flex: none; }
+.ui-outline-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); gap: var(--ui-space-16); }
+.ui-outline-columns { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--ui-space-16); }
+
+/* A long wait: a loop that keeps being drawn, with words about what is going on */
+.ui-loop { flex: none; width: 64px; height: 32px; fill: none; stroke-width: 5; stroke-linecap: round; }
+.ui-loop-track { stroke: var(--ui-control-hover); }
+.ui-loop-line { stroke: var(--ui-accent-fill); stroke-dasharray: 32 68; animation: ui-draw 1.8s linear infinite; }
+@keyframes ui-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.ui-wait { display: grid; justify-items: center; gap: var(--ui-space-12); padding: var(--ui-space-32); text-align: center; color: var(--ui-muted); font: var(--ui-text-meta); }
+.ui-wait-title { margin: 0; color: var(--ui-ink); font: var(--ui-text-heading-2); }
+@media (prefers-reduced-motion: reduce) { .ui-skeleton, .ui-progress:indeterminate, .ui-loop-line { animation: none; } .ui-loop-line { stroke-dasharray: none; } }
 
 /* Nothing here yet, or it didn't load */
 .ui-view { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ui-space-12); padding: var(--ui-space-32); border-radius: var(--ui-radius-panel); background: var(--ui-raised); color: var(--ui-ink); font: var(--ui-text-body); overflow-wrap: anywhere; }

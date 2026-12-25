@@ -1,6 +1,6 @@
 # Unlined
 
-A design system whose controls have a soft background instead of an outline. 43 controls, as plain CSS classes and as React components, in light, dark and six accent colours.
+A design system whose controls have a soft background instead of an outline. 45 controls, as plain CSS classes and as React components, in light and dark, with 15 themes and six accent colours.
 
 **[Try every control](https://abstrekt.github.io/unlined/)**: change its options, colours and corners, and copy the code.
 
@@ -29,7 +29,7 @@ npm install --allow-git=root git+https://github.com/abstrekt/unlined.git
 | | |
 |---|---|
 | npm | [unlined](https://www.npmjs.com/package/unlined) |
-| Version | 0.3.2, see [what changed](CHANGELOG.md) |
+| Version | 0.4.0, see [what changed](CHANGELOG.md) |
 | Needs | Nothing for the CSS. React 19 for the React controls |
 | Types | Included |
 | Download | About 140 kB, fonts and icons included |

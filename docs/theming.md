@@ -10,6 +10,47 @@ The page follows the computer's setting. To set it yourself:
 
 `data-theme` also works on a part of a page, such as a dark panel on a light page.
 
+## Palettes
+
+A palette changes the whole look: page, cards, text, lines and accent. Each one has a light and a dark side.
+
+```html
+<html data-palette="monsoon">
+```
+
+| Name | Look |
+|---|---|
+| `ink-paper` | Cream and vermilion |
+| `graphite` | Neutral charcoal and amber |
+| `monsoon` | Sage, forest green and marigold |
+| `lantern` | Sand, plum and orange |
+| `signal` | White and true black, high contrast |
+| `cozy` | Soft browns and terracotta |
+| `clean` | Near-white, cool greys and teal |
+| `clay` | Mid-tone tan with dark text |
+| `fog` | Mid-tone blue grey with dark text |
+| `dusk` | Mid-tone mauve with light text |
+| `pine` | Mid-tone green with light text |
+| `porcelain` | Very light, cool white and cobalt |
+| `blossom` | Very light, pale pink and berry |
+| `midnight` | Very dark navy and sky blue |
+| `espresso` | Very dark brown and caramel |
+
+From `clay` down, each has one look only: they look the same whatever `data-theme` says, and keep their own accent.
+
+- Light or dark is still `data-theme`, on the page or on a part of it.
+- A palette brings its own accent. Add `data-accent` to use one of the six instead.
+- `data-palette` also works on a part of a page. `data-palette="default"` puts that part back to the look without a palette.
+
+### Light and dark together
+
+Give one part the other theme, and set its text colour:
+
+```html
+<html data-palette="monsoon" data-theme="light">
+  <nav class="ui-side-menu" data-theme="dark" style="color: var(--ui-ink)">…</nav>
+```
+
 ## Six accents
 
 ```html
@@ -32,7 +73,7 @@ Set these after the two CSS files. Leave out what you don't want to change.
   --ui-font: "Inter", system-ui, sans-serif;
 
   /* Light */
-  --ui-brand-main: #0f766e;         /* main button, focus ring */
+  --ui-brand-main: #0f766e;         /* main button */
   --ui-brand-hover: #0d5f59;        /* the same under the pointer, links */
   --ui-brand-pressed: #0a4a45;
   --ui-brand-tint: #ddf3f0;         /* messages, avatars */
@@ -87,7 +128,7 @@ Keep the words readable: white on `main`, `hover` and `pressed`, and near-black 
 | `--ui-accent-soft-pressed` | A picked choice while it is pressed |
 | `--ui-line` | Thin lines between rows |
 | `--ui-line-strong` | A stronger thin line, a scroll bar |
-| `--ui-line-control` | The edge of an empty checkbox, radio, switch or step |
+| `--ui-line-control` | An empty checkbox, radio or switch |
 | `--ui-green` | Good, in words or an icon |
 | `--ui-green-tint` | Its background |
 | `--ui-yellow` | Careful, in words or an icon |

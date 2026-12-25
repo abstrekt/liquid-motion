@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve as path } from 'node:path';
 import { iconNames } from '../tokens/icons.mjs';
+import { palettes } from '../tokens/palettes.mjs';
 import * as t from '../tokens/tokens.mjs';
 import { parse } from './color.mjs';
 
@@ -14,6 +15,26 @@ const color = (value) => { const { rgb, a } = parse(value); return a === 1 ? val
 const themed = (light, dark) => (light === dark ? light : `light-dark(${light}, ${dark})`);
 const block = (selector, lines) => `${selector} {\n${lines.map((l) => `  ${l};\n`).join('')}}\n`;
 
+/**
+ * A palette changes colours on the page or on a part of it. Its accent steps back where data-accent is set,
+ * and what is worked out from the accent and the shadow colours is worked out again on that part.
+ */
+function paletteRules(line, workedOut) {
+  return [
+    '/* Palettes: data-palette picks a whole look, data-theme still picks light or dark, data-accent still picks another accent. */',
+    // 'default' puts a part of a palette's page back to the look without one.
+    ...Object.entries({ default: { colors: Object.fromEntries(Object.keys(Object.values(palettes)[0].colors).map((c) => [c, t.colors[c]])), accent: Object.values(t.accents)[0] }, ...palettes }).flatMap(([name, p]) => {
+      const wrong = Object.keys(p.colors).filter((c) => !t.colors[c] || t.colors[c][0].startsWith('{'));
+      if (wrong.length) throw new Error(`Palette ${name} can't set ${wrong.join(', ')}`);
+      return [
+        block(`[data-palette=${name}]`, [...(p.only ? [`color-scheme: ${p.only}`] : []), ...Object.entries(p.colors).map(line)]),
+        block(`[data-palette=${name}]${p.only ? '' : ':where(:not([data-accent]))'}`, Object.entries(p.accent).map(([k, v]) => `--ui-brand-${k}: ${v}`)),
+      ];
+    }),
+    block(':where([data-palette])', [...Object.entries(t.accentSoft).map(([k, [from, strength]]) => `--ui-brand-${k}: color-mix(in srgb, var(--ui-brand-${from}) ${strength}%, transparent)`), ...workedOut]),
+  ];
+}
+
 export function tokensCss() {
   const [first] = Object.keys(t.accents);
   const own = (name) => Object.entries(t.accents[name]).map(([k, v]) => `--ui-brand-${k}: ${v}`);
@@ -21,6 +42,7 @@ export function tokensCss() {
   const line = ([name, [light, dark]]) => `--ui-${name}: ${themed(value(light), value(dark))}`;
   const usesAccent = ([, [light]]) => light.startsWith('{');
   const all = Object.entries(t.colors);
+  const shadows = Object.entries(t.shadows).map(([k, s]) => `--ui-shadow-${k}: ${s.map(([x, y, blur, name]) => `${x} ${y}px ${blur}px var(--ui-${name})`).join(', ')}`);
   return [
     '/* Light or dark follows the computer, unless data-theme="light" or data-theme="dark" is set on the page or on a part of it. */',
     ':root { color-scheme: light dark; }\n[data-theme=light] { color-scheme: light; }\n[data-theme=dark] { color-scheme: dark; }\n',
@@ -28,7 +50,7 @@ export function tokensCss() {
       ...Object.entries(t.fonts).map(([k, [name, rest]]) => `--ui-${k}: "${name}", ${rest}`),
       ...Object.entries(t.sizes).map(([k, [v]]) => `--ui-${k}: ${v}px`),
       ...all.filter((c) => !usesAccent(c)).map(line),
-      ...Object.entries(t.shadows).map(([k, s]) => `--ui-shadow-${k}: ${s.map(([x, y, blur, name]) => `${x} ${y}px ${blur}px var(--ui-${name})`).join(', ')}`),
+      ...shadows,
       ...Object.entries(t.layers).map(([k, v]) => `--ui-layer-${k}: ${v}`),
       ...Object.entries(t.movement).map(([k, v]) => `--ui-${k}: ${v}`),
       ...Object.entries(t.text).map(([k, [, weight, size, height, , font]]) => `--ui-text-${k}: ${weight} ${size}px/${height}px var(--ui-${font})`),
@@ -40,6 +62,7 @@ export function tokensCss() {
       ...Object.entries(t.accentSoft).map(([k, [from, strength]]) => `--ui-brand-${k}: color-mix(in srgb, var(--ui-brand-${from}) ${strength}%, transparent)`),
       ...all.filter(usesAccent).map(line),
     ]),
+    ...paletteRules(line, [...all.filter(usesAccent).map(line), ...shadows]),
     ...Object.entries(t.text).map(([k, [, , , , spacing]]) => `.ui-text-${k} { margin: 0; color: var(--ui-ink); font: var(--ui-text-${k}); letter-spacing: ${spacing ? `${spacing / 100}em` : 'normal'}; }`),
     '.ui-muted { color: var(--ui-muted); }\n',
   ].join('\n');
@@ -88,7 +111,7 @@ export function build(out) {
   const tokens = tokensCss(), icons = iconsCss(), fonts = fontsCss();
   const files = { 'tokens.css': tokens, 'icons.css': icons, 'fonts.css': fonts, 'base.css': readFileSync(join(root, 'src/css/base.css'), 'utf8'), 'styles.css': [fonts, tokens, icons, ...controls].join('\n') };
   for (const [name, css] of Object.entries(files)) writeFileSync(join(out, name), say + css);
-  writeFileSync(join(out, 'tokens.json'), JSON.stringify({ accents: t.accents, colors: t.colors, sizes: t.sizes, text: t.text }, null, 2) + '\n');
+  writeFileSync(join(out, 'tokens.json'), JSON.stringify({ accents: t.accents, palettes, colors: t.colors, sizes: t.sizes, text: t.text }, null, 2) + '\n');
 
   writeFileSync(join(root, 'src/react/icons.generated.ts'), iconsTs());
   execFileSync(process.execPath, [join(modules, 'typescript/bin/tsc'), '-p', join(root, 'tsconfig.build.json'), '--outDir', join(out, 'react')], { stdio: 'inherit' });

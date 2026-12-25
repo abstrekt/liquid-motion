@@ -24,7 +24,8 @@ startMotion();
 
 | What | When |
 |---|---|
-| Icons | Each of the 61 has a movement of its own. It plays once when the pointer or the keyboard reaches the control the icon is in. Ticks and warnings also play when they appear |
+| Icons | Each of the 61 has a movement of its own. It plays once when the pointer or the keyboard reaches the control the icon is in. Ticks and warnings also play when they appear, and when another icon turns into one. An icon the package does not draw moves too: give `<Icon svg>` its drawing, or put `data-icon="name"` on your own `<svg>` |
+| Your own icons | `ownMoves` has moves for common extra names; add yours there. Any other name beats as a whole |
 | Markers | The line under a tab, and the pill behind the open page of a slim side menu, slide to the new place |
 | Panels | Menus, dropdowns, popovers and dialogs grow open a little |
 

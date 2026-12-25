@@ -6,7 +6,7 @@ export { TextArea, TextBox } from './TextBox.tsx';
 export { Checkbox, Choices, MultiChoices, RadioGroup, Segmented, Switch } from './Choices.tsx';
 export { Dropdown, type DropdownOption } from './Dropdown.tsx';
 export { CountUp, Motion, useGlide } from './Motion.tsx';
-export { playIcon, startMotion } from './movement.ts';
+export { ownMoves, playIcon, startMotion } from './movement.ts';
 export { Combobox } from './Combobox.tsx';
 export { DateBox, FileDrop, NumberBox, Search, Select, Slider, type Option } from './Fields.tsx';
 export { CopyButton, IconButton, Link } from './IconButton.tsx';

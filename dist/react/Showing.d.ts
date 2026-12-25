@@ -51,6 +51,26 @@ export declare const Skeleton: ({ width, height, radius, style, className, ...re
     height?: number | string;
     radius?: number | string;
 }>) => import("react").JSX.Element;
+declare const OUTLINES: {
+    page: () => import("react").JSX.Element;
+    list: () => import("react").JSX.Element[];
+    cards: () => import("react").JSX.Element;
+    table: () => import("react").JSX.Element[];
+    form: () => import("react").JSX.Element;
+};
+export type OutlineShape = keyof typeof OUTLINES;
+export declare const outlineShapes: OutlineShape[];
+/** A page that is still loading, in the shape of what will come. `label` is for screen readers. */
+export declare function PageOutline({ shape, label, className, ...rest }: Props<'div', {
+    shape?: OutlineShape;
+    label?: string;
+}>): import("react").JSX.Element;
+/** A small loop that keeps being drawn. It says nothing to a screen reader: put words beside it, or use `LongWait`. */
+export declare const Loop: ({ className, ...rest }: Props<'svg'>) => import("react").JSX.Element;
+/** For a wait of more than a few seconds: the loop, what is going on, and anything else to say about it. */
+export declare function LongWait({ title, className, children, ...rest }: Props<'div', {
+    title: ReactNode;
+}>): import("react").JSX.Element;
 export declare function EmptyView({ icon, title, actions, className, children, ...rest }: Props<'section', {
     icon?: IconLike;
     title: ReactNode;

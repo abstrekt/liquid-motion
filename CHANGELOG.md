@@ -1,5 +1,19 @@
 # Changes
 
+## 0.4.0
+
+The default look changes: keyboard focus is a tint in place of a ring, an empty checkbox, radio, switch or step is a solid shape, and the loading shape has a sweep of light.
+
+New:
+
+- **15 themes**, set with `data-palette` on the page or a part of it. See [theming](docs/theming.md). Their names and colours are also in `unlined/tokens.json`.
+- **Icon motion** for icons you draw yourself (`data-icon`, or `<Icon svg>`), and `ownMoves` for their movements.
+- **Loading:** `PageOutline`, `Loop` and `LongWait`.
+
+Changed:
+
+- No control has a border or a focus ring. Where the computer forces its own colours, they come back.
+
 ## 0.3.2
 
 New: a page to try every control, change its options and copy the code: https://abstrekt.github.io/unlined/

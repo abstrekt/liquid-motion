@@ -6,7 +6,7 @@ export { TextArea, TextBox } from './TextBox.js';
 export { Checkbox, Choices, MultiChoices, RadioGroup, Segmented, Switch } from './Choices.js';
 export { Dropdown } from './Dropdown.js';
 export { CountUp, Motion, useGlide } from './Motion.js';
-export { playIcon, startMotion } from './movement.js';
+export { ownMoves, playIcon, startMotion } from './movement.js';
 export { Combobox } from './Combobox.js';
 export { DateBox, FileDrop, NumberBox, Search, Select, Slider } from './Fields.js';
 export { CopyButton, IconButton, Link } from './IconButton.js';

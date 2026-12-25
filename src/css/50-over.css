@@ -39,7 +39,6 @@
   > .ui-icon { color: var(--ui-muted); }
   &:is(:hover, :focus-visible, [data-active]):not(:disabled, [aria-disabled=true]) { background: var(--ui-control); }
   &:active:not(:disabled, [aria-disabled=true]) { background: var(--ui-control-hover); }
-  &:focus-visible { outline-offset: -2px; }
   &:is(:disabled, [aria-disabled=true]) { opacity: .5; cursor: default; }
   &[aria-selected=true] { background: var(--ui-accent-soft); font: var(--ui-text-body-strong); .ui-hint { color: var(--ui-ink); } }
   &[aria-selected=true]:is(:hover, [data-active]) { background: var(--ui-accent-soft-hover); }
@@ -74,6 +73,5 @@
   > .ui-icon { color: var(--ui-on-inverse); }
   &:hover { background: color-mix(in srgb, var(--ui-on-inverse) 12%, transparent); color: var(--ui-on-inverse); }
   &:active { background: color-mix(in srgb, var(--ui-on-inverse) 20%, transparent); color: var(--ui-on-inverse); }
-  &:focus-visible { outline-color: var(--ui-inverse-accent); }
 }
 @keyframes ui-appear { from { opacity: 0; } }

@@ -35,15 +35,33 @@ export const iconMoves = {
     layers: [[[0], nudge(0, -2.6), 440], [[2], nudge(0, 2.6), 440]], link: [[[0], nudge(1.8, -1.8), 460], [[1], nudge(-1.8, 1.8), 460]], mail: [[[0], from('scaleY(-1)'), 460, 0, '50% 29%']],
     moon: [['*', swing(-22, 8), 540]], sun: [[[0], beat, 480], [[1, 2, 3, 4, 5, 6, 7, 8], spin(45), 520]], user: [[[0, 1], nudge(0, 1.8), 440]], users: [[[0, 3], nudge(-1.4, 0), 460], [[1, 2], nudge(1.4, 0), 460]],
 };
+/**
+ * Moves for icons the package doesn't draw, under the names projects give them. Add your own here at run time
+ * (`ownMoves.mine = […]`). A drawing with no entry still moves: it beats as a whole.
+ */
+export const ownMoves = {
+    play: [['*', nudge(3, 0), 420]], pause: [[[0], nudge(0, -2.4), 420], [[1], nudge(0, -2.4), 420, 90]], 'volume-2': [[[1, 2], pop, 300, 0, '30% 50%']],
+    captions: [[[1], 'draw', 420]], maximize: [['*', through('scale(1.2)'), 420]], minimize: [['*', through('scale(.8)'), 420]], studio: [['*', through('scaleX(1.12)'), 420]],
+    'pop-out': [[[1], nudge(2, 2), 440]], timeline: inTurn([1, 2, 3], 'draw', 240, 100), library: [[[0], swing(-12, 4), 480, 0, '75% 80%']],
+    music: [['*', swing(-10, 8, -4), 560, 0, '40% 80%']], lightbulb: [[[0], beat, 440], [[1, 2], nudge(0, 1.4), 360, 80]], clapperboard: [[[0, 1, 2], swing(-10, 3), 500, 0, '12% 45%']],
+    palette: [['*', swing(-14, 9, -4), 560]], brain: [['*', beat, 480]], waypoints: [['*', spin(90), 520]], compass: [[[1], spin(360), 620]], shuffle: [['*', nudge(3, 0), 420]],
+    database: [[[0], nudge(0, -2.4), 440]], ticket: [['*', swing(-10, 7, -3), 520]],
+};
 /** Icons that tell the reader something, so they also play when they appear. */
 const TELLS = ['check', 'circle-check', 'circle-alert', 'circle-x', 'triangle-alert'];
-const ICON = '.ui-icon';
-const nameOf = (icon) => (icon.getAttribute('data-icon') ?? [...icon.classList].map((c) => c.replace(/^ui-icon-?/, '')).find((n) => n in iconMoves));
+// `data-icon` alone is enough, so a drawing from anywhere can move without taking the package's look.
+const ICON = '.ui-icon, [data-icon]';
+const movesOf = (name) => (name ? iconMoves[name] ?? ownMoves[name] : undefined);
+const nameOf = (icon) => icon.getAttribute('data-icon') ?? [...icon.classList].map((c) => c.replace(/^ui-icon-?/, '')).find((n) => movesOf(n));
 /** Plays an icon once. While it moves, another call changes nothing. A CSS icon (a <span>) has no lines, so it moves as a whole. */
 export function playIcon(icon) {
-    const moves = iconMoves[nameOf(icon)], lines = icon.querySelector('g');
-    if (!moves || reducedMotion() || icon.getAnimations({ subtree: true }).length)
+    if (reducedMotion() || icon.getAnimations({ subtree: true }).length)
         return;
+    // A drawing's lines sit in a <g>, or straight in the <svg>. A move naming a line it doesn't have moves the whole instead.
+    const lines = icon.querySelector(':scope > g') ?? (icon.querySelector(':scope > path, :scope > circle, :scope > rect, :scope > line') ? icon : null);
+    let moves = movesOf(nameOf(icon)) ?? [['*', beat, 440]];
+    if (lines && moves.some(([parts]) => parts !== '*' && parts.some((i) => i >= lines.children.length)))
+        moves = [['*', beat, 440]];
     const whole = moves.filter(([parts]) => parts === '*');
     for (const [parts, frames, duration, delay = 0, transformOrigin = MIDDLE] of lines ? moves : whole.length ? whole : [['*', beat, 440]]) {
         for (const el of parts === '*' ? [lines ?? icon] : parts.map((i) => lines.children[i])) {
@@ -98,17 +116,24 @@ export function startMotion() {
     const focus = (e) => { const el = e.target, holder = el.matches(':focus-visible') && el.closest(HOLDER); if (holder)
         playIn(holder); };
     const watch = new MutationObserver((records) => {
-        slide(records.filter((r) => r.type === 'attributes'));
+        slide(records.filter((r) => r.type === 'attributes' && r.attributeName !== 'data-icon'));
         for (const r of records)
             for (const n of r.addedNodes)
                 if (n instanceof Element)
                     for (const icon of [n, ...n.querySelectorAll(ICON)])
                         if (icon.matches(ICON) && TELLS.includes(nameOf(icon) ?? ''))
                             playIcon(icon);
+        // The same icon turned into another one, such as a waiting clock into a tick, is news too.
+        for (const r of records)
+            if (r.attributeName === 'data-icon' && TELLS.includes(nameOf(r.target) ?? '')) {
+                for (const a of r.target.getAnimations({ subtree: true }))
+                    a.cancel();
+                playIcon(r.target);
+            }
     });
     document.documentElement.dataset.motion = '';
     document.addEventListener('pointerover', over, { passive: true });
     document.addEventListener('focusin', focus);
-    watch.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-selected', 'aria-current'] });
+    watch.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-selected', 'aria-current', 'data-icon'] });
     return (stop = () => { document.removeEventListener('pointerover', over); document.removeEventListener('focusin', focus); watch.disconnect(); delete document.documentElement.dataset.motion; stop = undefined; });
 }

@@ -6,15 +6,19 @@ export type { IconName };
 /** An icon's name, or an element of your own (another icon library, a picture). */
 export type IconLike = IconName | Exclude<ReactNode, string>;
 
-/** Hidden from screen readers unless it has a `label`. */
-export function Icon({ name, size, label, className, ...rest }: Props<'svg', { name: IconName; size?: 'small' | 'large'; label?: string }>) {
+const inside = (svg: string) => svg.slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.lastIndexOf('</svg>'));
+/**
+ * Hidden from screen readers unless it has a `label`. For an icon the package doesn't draw, give the whole `<svg>…</svg>`
+ * as `svg` (a 24 by 24 line drawing) and any `name`: it then looks and moves like the others. Only give drawings you trust.
+ */
+export function Icon({ name, svg, size, label, className, ...rest }: Props<'svg', ({ name: IconName; svg?: undefined } | { name: string; svg: string }) & { size?: 'small' | 'large'; label?: string }>) {
   return (
     <svg
       viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"
       role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}
       {...rest} data-icon={name} className={cx('ui-icon', size && `ui-icon-${size}`, className)}
     >
-      <g dangerouslySetInnerHTML={{ __html: icons[name] }} />
+      <g dangerouslySetInnerHTML={{ __html: svg === undefined ? icons[name as IconName] : inside(svg) }} />
     </svg>
   );
 }

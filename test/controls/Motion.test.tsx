@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { Button, CountUp, Icon, Motion, SideEnd, SideItem, SideMenu, startMotion, Tabs, useGlide } from '../../src/react/index.ts';
 import { icons, type IconName } from '../../src/react/icons.generated.ts';
-import { iconMoves, LONGEST, playIcon } from '../../src/react/movement.ts';
+import { iconMoves, LONGEST, ownMoves, playIcon } from '../../src/react/movement.ts';
 import { countText } from '../../src/react/Motion.tsx';
 import { box, keys, show } from './setup.tsx';
 
@@ -78,4 +78,20 @@ it('rows glide to their new places', async () => {
   await show(<Rows />);
   await page.getByRole('button').click();
   expect(document.querySelector('ul')!.getAnimations({ subtree: true }).length).toBe(2);
+});
+
+it('a drawing of your own moves too, by its name’s own move or as a whole', async () => {
+  const svg = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+  await show(<div><Icon name="pause" svg={svg} /><Icon name="something-else" svg={svg} /><svg data-icon="music"><path d="M1 1h2" /></svg></div>);
+  for (const icon of document.querySelectorAll('[data-icon]')) { playIcon(icon); expect([icon.getAttribute('data-icon'), moving(icon).length > 0]).toEqual([icon.getAttribute('data-icon'), true]); }
+});
+it('every move for an own drawing is short', () => {
+  for (const [name, moves] of Object.entries(ownMoves)) for (const [, , ms, wait = 0] of moves) expect([name, ms + wait <= LONGEST]).toEqual([name, true]);
+});
+it('an icon that turns into news plays', async () => {
+  startMotion();
+  function Job() { const [done, setDone] = useState(false); return <><Icon name={done ? 'check' : 'clock'} /><Button onClick={() => setDone(true)}>Finish</Button></>; }
+  await show(<Job />);
+  await userEvent.click(page.getByRole('button'));
+  await expect.poll(() => moving(document.querySelector('[data-icon="check"]')!).length).toBeGreaterThan(0);
 });

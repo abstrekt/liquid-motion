@@ -22,8 +22,13 @@ describe('the CSS keeps the rules', () => {
     expect(bad).toEqual([]);
   });
   it('a line is drawn only where the rules allow one', () => {
-    const allowed = /ui-(checkbox|radio|step|switch|picture|table|list|row|keyvalue|divider|busy|spinner|button\[aria-busy=true\]::after)/;
-    const bad = rules().flatMap(({ rule, selector }) => rule.nodes.filter((n) => n.type === 'decl' && /^border(-(top|bottom|left|right|block|inline)(-(start|end))?)?$/.test(n.prop) && n.value !== '0' && !allowed.test(selector)).map((n) => `${selector}: ${n}`));
+    const allowed = /ui-(picture|table|list|row|keyvalue|divider|busy|spinner|button\[aria-busy=true\]::after)/;
+    const bad = rules().flatMap(({ rule, selector }) => rule.nodes.filter((n) => n.type === 'decl' && /^border(-(top|bottom|left|right|block|inline)(-(start|end))?)?$/.test(n.prop) && n.value !== '0' && !allowed.test(selector) && !(rule.parent && 'params' in rule.parent && String(rule.parent.params).includes('forced-colors'))).map((n) => `${selector}: ${n}`));
+    expect(bad).toEqual([]);
+  });
+  // The transparent one is kept: it shows where the computer forces its own colours.
+  it('no rule draws a ring round a control', () => {
+    const bad = [...rules()].flatMap(({ rule, selector }) => rule.nodes.filter((n) => n.type === 'decl' && /^outline(-color)?$/.test(n.prop) && !/^(0|none)$|transparent/.test(n.value)).map((n) => `${selector}: ${n}`));
     expect(bad).toEqual([]);
   });
   it('every class and variable starts with ui-, and every variable exists', () => {
