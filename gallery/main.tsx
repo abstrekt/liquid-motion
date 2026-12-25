@@ -3,7 +3,7 @@ import '../dist/styles.css?force';
 import './gallery.css';
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Segmented, Select, SideItem, SideMenu, Toasts, TopBar } from '../src/react/index.ts';
+import { Motion, Segmented, Select, SideItem, SideMenu, Toasts, TopBar } from '../src/react/index.ts';
 // @ts-expect-error plain JavaScript, no types
 import { accents } from '../tokens/tokens.mjs';
 import { groups, icon } from './Controls.tsx';
@@ -22,4 +22,4 @@ function Gallery() {
     </div>
   );
 }
-createRoot(document.getElementById('root')!).render(<Toasts><Gallery /></Toasts>);
+createRoot(document.getElementById('root')!).render(<Toasts>{asked.get('still') === null && <Motion />}<Gallery /></Toasts>);

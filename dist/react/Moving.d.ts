@@ -1,9 +1,13 @@
 import { type ReactNode } from 'react';
 import { type IconLike } from './Icon.tsx';
 import { type Props } from './shared.ts';
-export declare const SideMenu: ({ className, ...rest }: Props<'nav', {
+/** `slim` is 96 wide, with the icon above its word. */
+export declare const SideMenu: ({ slim, className, ...rest }: Props<'nav', {
     'aria-label': string;
+    slim?: boolean;
 }>) => import("react").JSX.Element;
+/** Items at the foot of the menu. */
+export declare const SideEnd: ({ className, ...rest }: Props<'div'>) => import("react").JSX.Element;
 export declare const SideHeading: ({ className, ...rest }: Props<'div'>) => import("react").JSX.Element;
 /** With a router's own link, put the class `ui-side-item` on that link instead. */
 export declare function SideItem({ icon, current, count, className, children, ...rest }: Props<'a', {

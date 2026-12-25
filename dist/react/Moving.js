@@ -3,11 +3,14 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useId, useState } from 'react';
 import { Icon, showIcon, Steady } from './Icon.js';
 import { cx } from './shared.js';
-export const SideMenu = ({ className, ...rest }) => _jsx("nav", { ...rest, className: cx('ui-side-menu', className) });
+/** `slim` is 96 wide, with the icon above its word. */
+export const SideMenu = ({ slim, className, ...rest }) => _jsx("nav", { ...rest, className: cx('ui-side-menu', slim && 'ui-side-menu-slim', className) });
+/** Items at the foot of the menu. */
+export const SideEnd = ({ className, ...rest }) => _jsx("div", { ...rest, className: cx('ui-side-end', className) });
 export const SideHeading = ({ className, ...rest }) => _jsx("div", { ...rest, className: cx('ui-side-heading', className) });
 /** With a router's own link, put the class `ui-side-item` on that link instead. */
 export function SideItem({ icon, current, count, className, children, ...rest }) {
-    return _jsxs("a", { ...rest, "aria-current": current ? 'page' : undefined, className: cx('ui-side-item', className), children: [showIcon(icon), _jsx("span", { className: "ui-side-label", children: children }), count !== undefined && _jsx("span", { className: "ui-count", children: count })] });
+    return _jsxs("a", { ...rest, "aria-current": current ? 'page' : undefined, className: cx('ui-side-item', className), children: [showIcon(icon), _jsx("span", { className: "ui-side-label", children: children }), count !== undefined && _jsx("span", { className: "ui-count", children: count > 99 ? '99+' : count })] });
 }
 export function TopBar({ start, title, end, className, children, ...rest }) {
     return _jsxs("header", { ...rest, className: cx('ui-top-bar', className), children: [start, title && _jsx("div", { className: "ui-top-title", children: title }), children && _jsx("div", { className: "ui-top-middle", children: children }), end && _jsx("div", { className: "ui-top-end", children: end })] });

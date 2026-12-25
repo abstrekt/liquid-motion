@@ -35,13 +35,17 @@ const draw: Record<string, (state: string) => string> = {
   'Table row': box((r) => `<table class="ui-table"><tbody><tr data-look data-picks aria-selected="${r.on}" ${r.f}><td class="ui-table-pick"><label class="ui-check"><input type="checkbox" class="ui-checkbox"></label></td><td>Ada</td></tr></tbody></table>`),
   Notice: (s) => `<div class="ui-notice ${s === 'Accent' ? '' : `ui-notice-${s.toLowerCase()}`}"><div class="ui-notice-text"><div class="ui-notice-title">Title</div>Words</div></div>`,
   'Menu item': (s) => box((r) => `<button class="ui-option ${s.startsWith('Delete') ? 'ui-option-danger' : ''}" ${s === 'Picked' ? 'aria-selected="true"' : ''} ${r.off} ${r.f}>Rename</button>`)(s),
+  Dropdown: box((r) => `<span class="ui-dropdown"><button data-look class="ui-dropdown-button" ${r.off} ${r.f}><span class="ui-picture"><span class="ui-avatar ui-avatar-small">OM</span></span><span class="ui-dropdown-value">Old maps</span><span class="ui-icon ui-icon-chevron-down"></span></button></span>`),
+  'Dropdown wide': box((r) => `<span class="ui-dropdown ui-dropdown-wide"><button data-look class="ui-dropdown-button" ${r.off} ${r.wrong} ${r.f}><span class="ui-dropdown-value">Old maps</span></button></span>`),
+  'Dropdown row': (s) => box((r) => `<div class="ui-dropdown-panel"><div data-look class="ui-option" ${s === 'Picked' ? 'aria-selected="true"' : ''} ${s === 'Marked' ? 'data-active' : ''} ${r.off && 'aria-disabled="true"'} ${r.f}><span class="ui-option-text"><span class="ui-dropdown-value">Old maps</span><span class="ui-hint">12 lessons</span></span></div></div>`)(s),
+  'Slim menu item': box((r) => `<nav class="ui-side-menu ui-side-menu-slim"><a data-look class="ui-side-item" ${r.on ? 'aria-current="page"' : ''} ${r.off && 'aria-disabled="true"'} ${r.f}><span class="ui-icon ui-icon-inbox"></span><span class="ui-side-label">Inbox</span></a></nav>`),
   Dialog: () => '<dialog open class="ui-dialog" style="position:static;transition:none"><h2 class="ui-dialog-title">Delete invoice?</h2><div class="ui-dialog-body">Invoice 2026-012 and its files are deleted. This can\'t be undone.</div><div class="ui-dialog-actions"><button class="ui-button">Cancel</button></div></dialog>',
   'Top bar': () => '<header class="ui-top-bar"></header>',
   Tooltip: () => '<span class="ui-tooltip" style="display:inline-block">Only you can see this file</span>',
   Toast: () => '<div class="ui-toast" style="animation:none">Invoice sent<button class="ui-toast-action">Undo</button></div>',
 };
 /** Drawn with the same words as here, so the width must agree too. That also proves the font is the same. */
-const sameWords = new Set(['Button', 'Button small', 'Icon button', 'Choice', 'Chip', 'Avatar', 'Tab', 'Page number', 'Breadcrumb', 'Tooltip']);
+const sameWords = new Set(['Button', 'Button small', 'Icon button', 'Choice', 'Chip', 'Avatar', 'Tab', 'Page number', 'Breadcrumb', 'Tooltip', 'Dropdown', 'Slim menu item']);
 afterEach(() => { document.body.innerHTML = ''; document.head.querySelector('#forced')?.remove(); });
 
 for (const theme of ['light', 'dark']) it(`${theme}: size, corner, background and strength of every drawn variant`, async () => {
@@ -57,13 +61,13 @@ for (const theme of ['light', 'dark']) it(`${theme}: size, corner, background an
     if (!draw[c.name]) continue;
     seen++;
     here.innerHTML = draw[c.name]!(c.state);
-    const el = here.querySelector('[data-look]') ?? here.firstElementChild!, look = getComputedStyle(el), at = `${c.name}, ${c.state}`;
+    const el = here.querySelector('[data-look]') ?? here.firstElementChild!, look = getComputedStyle(el), pill = c.name === 'Slim menu item' && el.matches('[aria-current]') ? getComputedStyle(el, '::before') : look, at = `${c.name}, ${c.state}`;
     const say = (what: string, code: unknown, design: unknown) => { if (code !== design) wrong.push(`${at}: ${what} is ${code} in the CSS, ${design} in the design`); };
     if (Math.abs(el.getBoundingClientRect().height - c.height) > 1) say('height', el.getBoundingClientRect().height, c.height);
     if (sameWords.has(c.name) && Math.abs(el.getBoundingClientRect().width - c.width) > 1.5) say('width', el.getBoundingClientRect().width, c.width);
     // A card under the pointer is one colour over another: the lower one is the background colour.
     want.style.backgroundColor = c.fill === 'none' ? 'transparent' : `var(--ui-${c.fill.split('+')[0]})`;
-    say('background', look.backgroundColor, getComputedStyle(want).backgroundColor);
+    say('background', pill.backgroundColor, getComputedStyle(want).backgroundColor);
     if (c.radius !== '0') say('corner', look.borderTopLeftRadius, c.radius.startsWith('radius') ? getComputedStyle(document.documentElement).getPropertyValue(`--ui-${c.radius}`).trim() : `${c.radius}px`);
     const faded = [...here.querySelectorAll('*')].map((e) => Number(getComputedStyle(e).opacity)).filter((o) => o > 0 && o < 1);
     say('strength', faded[0] ?? 1, c.opacity);

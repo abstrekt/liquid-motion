@@ -1,12 +1,13 @@
 # Unlined
 
-A design system whose controls have a soft background instead of an outline. 42 controls, as plain CSS classes and as React components, in light, dark and six accent colours.
+A design system whose controls have a soft background instead of an outline. 43 controls, as plain CSS classes and as React components, in light, dark and six accent colours.
 
 ![The same page in light and dark: a side menu, a search box, a table with a picked row, and page numbers](docs/images/hero.png)
 
 - **Works anywhere.** One CSS file, no build step needed. Use it from plain HTML, Vue or anything else that makes HTML.
 - **React when you want it.** Typed components with keyboard support, no dependencies besides React.
 - **Yours in a few lines.** Accent, corners and font are CSS variables.
+- **Alive if you want it.** Every icon has its own small movement, off until you turn it on.
 - **Checked by tests.** Contrast in every theme and accent, keyboard use, target sizes, and accessibility rules (axe).
 
 ## Install
@@ -67,6 +68,7 @@ export default function App() {
 | [Getting started](docs/getting-started.md) | Vite, Next.js, Vue, plain HTML, and use beside Tailwind or Bootstrap |
 | [Controls](docs/controls.md) | Every control, in React and in HTML |
 | [Theming](docs/theming.md) | Light and dark, accents, your own colours, corners and font |
+| [Movement](docs/movement.md) | Icons that play, markers that slide, and how to turn it on |
 | [Accessibility and browsers](docs/accessibility.md) | What is tested, what is not, and what is left to you |
 | [Contributing](CONTRIBUTING.md) | Run the gallery, the tests and the build |
 

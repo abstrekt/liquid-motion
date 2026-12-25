@@ -95,6 +95,25 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 .ui-combobox::after { content: ""; position: absolute; inset-inline-end: 14px; top: 13px; width: 18px; height: 18px; background: var(--ui-muted); mask: var(--ui-icon-shape-chevrons-up-down) center / contain no-repeat; pointer-events: none; }
 .ui-combobox:has(:disabled)::after { opacity: .5; }
 
+/* Dropdown: a select whose rows have a picture and a hint */
+.ui-dropdown { display: inline-flex; max-width: 100%; min-width: 0; }
+.ui-dropdown-wide { display: flex; width: 100%; }
+.ui-dropdown-button {
+  display: inline-flex; align-items: center; gap: var(--ui-space-10); min-width: 0; max-width: 100%; min-height: var(--ui-height-control); margin: 0; padding: var(--ui-space-6) 14px var(--ui-space-6) var(--ui-space-16); border: 0; border-radius: var(--ui-radius-control);
+  background: var(--ui-control); color: var(--ui-ink); font: var(--ui-text-body); text-align: start; cursor: pointer;
+  transition: background-color var(--ui-duration-fast) var(--ui-ease);
+
+  > .ui-icon { width: 18px; height: 18px; margin-inline-start: auto; color: var(--ui-muted); }
+  &:is(:hover, [aria-expanded=true]):not(:disabled) { background: var(--ui-control-hover); }
+  &:active:not(:disabled) { background: var(--ui-control-pressed); }
+  &[aria-invalid=true] { background: var(--ui-red-tint); }
+  &[aria-invalid=true]:hover:not(:disabled) { background: var(--ui-red-hover); }
+  &:disabled { opacity: .5; cursor: default; }
+}
+.ui-dropdown-wide > .ui-dropdown-button { width: 100%; min-height: var(--ui-height-field); padding-inline-start: var(--ui-space-12); border-radius: var(--ui-radius-field); }
+.ui-dropdown-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-picture { display: grid; place-items: center; flex: none; color: var(--ui-muted); }
+
 /* A few to pick from: <fieldset class="ui-choices"><label class="ui-choice"><input type="radio"> … */
 .ui-choices { display: flex; flex-wrap: wrap; gap: var(--ui-space-8); min-width: 0; }
 .ui-choice {

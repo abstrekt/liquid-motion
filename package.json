@@ -1,6 +1,6 @@
 {
   "name": "unlined",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A design system whose controls have a soft background instead of an outline: plain CSS classes, and React components.",
   "keywords": [
     "design-system",
@@ -31,6 +31,10 @@
     ".": {
       "types": "./dist/react/index.d.ts",
       "default": "./dist/react/index.js"
+    },
+    "./motion": {
+      "types": "./dist/react/movement.d.ts",
+      "default": "./dist/react/movement.js"
     },
     "./styles.css": "./dist/styles.css",
     "./base.css": "./dist/base.css",

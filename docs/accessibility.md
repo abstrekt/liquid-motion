@@ -9,8 +9,8 @@
 | Everything works with the keyboard | Real key presses in a browser: Tab, arrows, Home, End, Enter, Space, Escape |
 | Everything to press is at least 24 by 24 pixels | Measured in a browser. Links in running text are the exception |
 | Names, roles and states | [axe](https://github.com/dequelabs/axe-core) on every control in every state, light and dark |
-| Hover and press move nothing | Those rules may only change colours |
-| Less movement | Animations stop or slow down when the reader asks the computer for it |
+| Hover and press never move a control | Those rules may only change colours |
+| Less movement | Icon movements, sliding markers, growing panels and counting numbers don't play when the reader asks the computer for less. The loading bar and shape stand still |
 
 ## What is not tested
 

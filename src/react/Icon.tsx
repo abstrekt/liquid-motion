@@ -12,8 +12,10 @@ export function Icon({ name, size, label, className, ...rest }: Props<'svg', { n
     <svg
       viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"
       role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}
-      {...rest} className={cx('ui-icon', size && `ui-icon-${size}`, className)} dangerouslySetInnerHTML={{ __html: icons[name] }}
-    />
+      {...rest} data-icon={name} className={cx('ui-icon', size && `ui-icon-${size}`, className)}
+    >
+      <g dangerouslySetInnerHTML={{ __html: icons[name] }} />
+    </svg>
   );
 }
 export const showIcon = (icon: IconLike | undefined, size?: 'small' | 'large') => (typeof icon === 'string' ? <Icon name={icon as IconName} size={size} /> : icon);

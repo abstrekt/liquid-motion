@@ -25,7 +25,7 @@ The browser tests use a small Chromium that Playwright has already downloaded, i
 ## The rules
 
 1. A control has a background, not an outline. It gets stronger under the pointer and when pressed.
-2. Hover and press only change colours. Nothing moves.
+2. Hover and press only change a control's colours. The control itself never moves or changes size, also with movement turned on: then only the icon inside may play.
 3. Picked means tinted, ticked and bold, never a colour alone.
 4. A line is for keyboard focus, checkboxes, radios, step circles, and thin lines between rows.
 5. Text has a contrast of at least 4.5 to 1. Add a new pair of colours to `pairs` in `tokens/tokens.mjs`, so the test covers it.

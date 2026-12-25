@@ -3,11 +3,14 @@ import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Icon, showIcon, Steady, type IconLike } from './Icon.tsx';
 import { cx, type Props } from './shared.ts';
 
-export const SideMenu = ({ className, ...rest }: Props<'nav', { 'aria-label': string }>) => <nav {...rest} className={cx('ui-side-menu', className)} />;
+/** `slim` is 96 wide, with the icon above its word. */
+export const SideMenu = ({ slim, className, ...rest }: Props<'nav', { 'aria-label': string; slim?: boolean }>) => <nav {...rest} className={cx('ui-side-menu', slim && 'ui-side-menu-slim', className)} />;
+/** Items at the foot of the menu. */
+export const SideEnd = ({ className, ...rest }: Props<'div'>) => <div {...rest} className={cx('ui-side-end', className)} />;
 export const SideHeading = ({ className, ...rest }: Props<'div'>) => <div {...rest} className={cx('ui-side-heading', className)} />;
 /** With a router's own link, put the class `ui-side-item` on that link instead. */
 export function SideItem({ icon, current, count, className, children, ...rest }: Props<'a', { icon?: IconLike; current?: boolean; count?: number }>) {
-  return <a {...rest} aria-current={current ? 'page' : undefined} className={cx('ui-side-item', className)}>{showIcon(icon)}<span className="ui-side-label">{children}</span>{count !== undefined && <span className="ui-count">{count}</span>}</a>;
+  return <a {...rest} aria-current={current ? 'page' : undefined} className={cx('ui-side-item', className)}>{showIcon(icon)}<span className="ui-side-label">{children}</span>{count !== undefined && <span className="ui-count">{count > 99 ? '99+' : count}</span>}</a>;
 }
 
 export function TopBar({ start, title, end, className, children, ...rest }: Props<'header', { start?: ReactNode; title?: ReactNode; end?: ReactNode }>) {

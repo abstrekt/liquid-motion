@@ -462,6 +462,25 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 .ui-combobox::after { content: ""; position: absolute; inset-inline-end: 14px; top: 13px; width: 18px; height: 18px; background: var(--ui-muted); mask: var(--ui-icon-shape-chevrons-up-down) center / contain no-repeat; pointer-events: none; }
 .ui-combobox:has(:disabled)::after { opacity: .5; }
 
+/* Dropdown: a select whose rows have a picture and a hint */
+.ui-dropdown { display: inline-flex; max-width: 100%; min-width: 0; }
+.ui-dropdown-wide { display: flex; width: 100%; }
+.ui-dropdown-button {
+  display: inline-flex; align-items: center; gap: var(--ui-space-10); min-width: 0; max-width: 100%; min-height: var(--ui-height-control); margin: 0; padding: var(--ui-space-6) 14px var(--ui-space-6) var(--ui-space-16); border: 0; border-radius: var(--ui-radius-control);
+  background: var(--ui-control); color: var(--ui-ink); font: var(--ui-text-body); text-align: start; cursor: pointer;
+  transition: background-color var(--ui-duration-fast) var(--ui-ease);
+
+  > .ui-icon { width: 18px; height: 18px; margin-inline-start: auto; color: var(--ui-muted); }
+  &:is(:hover, [aria-expanded=true]):not(:disabled) { background: var(--ui-control-hover); }
+  &:active:not(:disabled) { background: var(--ui-control-pressed); }
+  &[aria-invalid=true] { background: var(--ui-red-tint); }
+  &[aria-invalid=true]:hover:not(:disabled) { background: var(--ui-red-hover); }
+  &:disabled { opacity: .5; cursor: default; }
+}
+.ui-dropdown-wide > .ui-dropdown-button { width: 100%; min-height: var(--ui-height-field); padding-inline-start: var(--ui-space-12); border-radius: var(--ui-radius-field); }
+.ui-dropdown-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-picture { display: grid; place-items: center; flex: none; color: var(--ui-muted); }
+
 /* A few to pick from: <fieldset class="ui-choices"><label class="ui-choice"><input type="radio"> … */
 .ui-choices { display: flex; flex-wrap: wrap; gap: var(--ui-space-8); min-width: 0; }
 .ui-choice {
@@ -573,6 +592,24 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
   &[aria-disabled=true] { opacity: .5; cursor: default; background: none; }
 }
 .ui-side-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+.ui-side-end { display: flex; flex-direction: column; gap: inherit; margin-top: auto; }
+
+/* Slim side menu: 96 wide, the icon above its word */
+.ui-side-menu-slim { gap: var(--ui-space-8); width: 96px; padding: var(--ui-space-24) var(--ui-space-8); scrollbar-width: none; }
+.ui-side-menu-slim .ui-side-item {
+  position: relative; isolation: isolate; flex: none; flex-direction: column; gap: var(--ui-space-6); padding: var(--ui-space-8) var(--ui-space-4); border-radius: 16px; color: var(--ui-muted); font: var(--ui-text-small); text-align: center;
+
+  &:hover { color: var(--ui-ink); }
+  &:active { color: var(--ui-ink); }
+  /* The pill is a layer of its own, so it can slide from page to page when movement is on. */
+  &[aria-current] { background: none; color: var(--ui-ink); font: var(--ui-text-small-strong); }
+  &[aria-current]::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--ui-accent-soft); }
+  &[aria-current]:hover::before { background: var(--ui-accent-soft-hover); }
+  &[aria-current]:active::before { background: var(--ui-accent-soft-pressed); }
+  > .ui-side-label { flex: none; max-width: 100%; }
+  > .ui-count { position: absolute; top: var(--ui-space-4); left: calc(50% + 4px); min-width: 18px; padding: 1px var(--ui-space-4); background: var(--ui-accent-fill); color: var(--ui-on-accent); }
+}
 
 /* Top bar */
 .ui-top-bar { position: sticky; top: 0; z-index: var(--ui-layer-sticky); display: flex; align-items: center; gap: var(--ui-space-16); min-height: 64px; padding: var(--ui-space-12) var(--ui-space-24); background: var(--ui-page); color: var(--ui-ink); font: var(--ui-text-body); }
@@ -816,6 +853,11 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 .ui-divider { height: 1px; margin: var(--ui-space-6) var(--ui-space-12); border: 0; background: var(--ui-line); }
 .ui-options-none { padding: var(--ui-space-10) var(--ui-space-12); color: var(--ui-muted); }
 
+.ui-dropdown-panel { width: max(320px, anchor-size(width)); }
+.ui-dropdown-panel .ui-option { min-height: var(--ui-height-field); padding-block: var(--ui-space-4); }
+.ui-dropdown-panel .ui-hint { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
+.ui-dropdown-search { position: sticky; top: calc(var(--ui-space-6) * -1); z-index: 1; margin: calc(var(--ui-space-6) * -1) 0 0; padding: var(--ui-space-6) 0; background: var(--ui-float); }
+
 /* Tooltip. On plain HTML: <span class="ui-tooltip-spot"><button aria-describedby="t">…</button><span class="ui-tooltip" role="tooltip" id="t">…</span></span> */
 .ui-tooltip { max-width: 280px; padding: var(--ui-space-6) var(--ui-space-10); border: 0; border-radius: var(--ui-space-10); background: var(--ui-inverse); color: var(--ui-on-inverse); font: var(--ui-text-small); overflow-wrap: anywhere; }
 .ui-tooltip[popover] { inset: auto; margin: var(--ui-space-6); position-area: block-start; position-try-fallbacks: flip-block; }
@@ -836,3 +878,15 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
   &:focus-visible { outline-color: var(--ui-inverse-accent); }
 }
 @keyframes ui-appear { from { opacity: 0; } }
+
+/* Movement. Panels grow open only when a project turned it on (startMotion), and nothing here plays for a reader who asked for less. */
+svg.ui-icon { overflow: visible; }
+svg.ui-icon > g, svg.ui-icon > g > * { transform-box: view-box; }
+@keyframes ui-open { from { opacity: 0; transform: scale(.94); } }
+@keyframes ui-rise { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion] :is(.ui-menu, .ui-popover, .ui-options):popover-open { transform-origin: 24px 0; animation: ui-open 180ms cubic-bezier(.2, .8, .2, 1); }
+  :root[data-motion] .ui-dialog:not(.ui-sheet):modal { animation: ui-open 240ms cubic-bezier(.2, .8, .2, 1); }
+  /* A list that has just come: put it on the list, and its first ten rows rise one after another */
+  .ui-arrive > :nth-child(-n+10) { animation: ui-rise 320ms cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(40ms * (sibling-index() - 1)); }
+}

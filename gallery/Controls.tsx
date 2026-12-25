@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  Avatar, Breadcrumbs, Button, ButtonLink, Card, CardLink, Checkbox, Chip, Choices, Combobox, CopyButton, DateBox, Dialog, EmptyView, ErrorView, Field, FileDrop, Icon, IconButton, KeyValueList, Link, List, ListRow,
+  Avatar, Breadcrumbs, CountUp, Dropdown, SideEnd, Button, ButtonLink, Card, CardLink, Checkbox, Chip, Choices, Combobox, CopyButton, DateBox, Dialog, EmptyView, ErrorView, Field, FileDrop, Icon, IconButton, KeyValueList, Link, List, ListRow,
   Menu, MultiChoices, Notice, NumberBox, Pagination, Popover, Progress, RadioGroup, Search, Segmented, Select, SideHeading, SideItem, SideMenu, SideSheet, Skeleton, Slider, Steps, Switch, Table, Tabs, TextArea, TextBox, Tooltip, TopBar, useToast,
 } from '../src/react/index.ts';
 import { icons, type IconName } from '../src/react/icons.generated.ts';
@@ -12,6 +12,8 @@ const long = 'A very long text that has to fit in a small place without breaking
 const fruit = [{ value: 'apple', label: 'Apple' }, { value: 'pear', label: 'Pear' }, { value: 'plum', label: 'Plum' }, { value: 'quince', label: 'Quince', disabled: true }];
 const span = ['Day', 'Week', 'Month'].map((l) => ({ value: l.toLowerCase(), label: l }));
 const nothing = () => {};
+const courses = [{ value: 'maps', label: 'Old maps', hint: '12 lessons' }, { value: 'birds', label: 'Birds of the coast', hint: '8 lessons' }, { value: 'clay', label: 'Clay and glaze', hint: 'Starts in May', disabled: true }].map((c) => ({ ...c, picture: <Avatar name={c.label} size="small" /> }));
+const lessons = Array.from({ length: 24 }, (_, i) => ({ value: `${i + 1}`, label: `Lesson ${i + 1}`, hint: i % 3 ? 'Reading' : 'Practice' }));
 
 export function Basics() {
   const names = Object.keys(colors);
@@ -51,6 +53,8 @@ export function Actions() {
       <Control id="search" name="Search" on=".ui-search" focusOn="input" width={220} draw={() => <Search label="Search files" />} more={<><State name="With text" width={220}><Search label="Search files" defaultValue="Invoice" /></State><State name="Off" width={220}><Search label="Search files" disabled /></State></>} />
       <Control id="date-box" name="Date box" on=".ui-input" width={180} draw={() => <Field label="Starts on"><DateBox defaultValue="2027-03-14" /></Field>} more={<><State name="Wrong" width={180}><Field label="Starts on" error="Pick a day in the future."><DateBox defaultValue="2020-03-14" /></Field></State><State name="Off" width={180}><Field label="Starts on"><DateBox defaultValue="2027-03-14" disabled /></Field></State></>} />
       <Control id="select" name="Select" on="select" draw={() => <Select aria-label="Fruit" options={fruit} defaultValue="pear" />} more={<><State name="Off"><Select aria-label="Fruit" options={fruit} disabled /></State><State name="In a form row" width={220}><Field label="Fruit"><Select options={fruit} placeholder="Pick one" /></Field></State><State name="Wrong" width={220}><Field label="Fruit" error="Pick a fruit."><Select options={fruit} placeholder="Pick one" /></Field></State></>} />
+      <Control id="dropdown" name="Dropdown" on=".ui-dropdown-button" draw={(k) => <Dropdown aria-label={`Course, ${k}`} options={courses} defaultValue="maps" />} more={<><State name="Off"><Dropdown aria-label="Course, off" options={courses} defaultValue="maps" disabled /></State><State name="In a form row" width={260}><Field label="Course"><Dropdown options={courses} placeholder="Pick a course" /></Field></State><State name="Wrong" width={260}><Field label="Course" error="Pick a course."><Dropdown options={courses} /></Field></State><State name="A long list, with a search" width={260}><Field label="Lesson"><Dropdown options={lessons} defaultValue="3" /></Field></State>
+        <State name="The open list" width={320}><div className="ui-options ui-dropdown-panel" style={{ width: 320 }}><div role="listbox" aria-label="Course, open">{courses.map((c, i) => <div key={c.value} className="ui-option" role="option" aria-selected={i === 0} aria-disabled={c.disabled} data-active={i === 1 || undefined}><span className="ui-picture" aria-hidden>{c.picture}</span><span className="ui-option-text"><span className="ui-dropdown-value">{c.label}</span><span className="ui-hint">{c.hint}</span></span></div>)}</div></div></State></>} />
       <Control id="combobox" name="Combobox" on=".ui-input" width={220} draw={() => <Field label="Fruit"><Combobox options={fruit} defaultValue="plum" /></Field>} more={<><State name="Wrong" width={220}><Field label="Fruit" error="Pick a fruit from the list."><Combobox options={fruit} /></Field></State><State name="Off" width={220}><Field label="Fruit"><Combobox options={fruit} defaultValue="plum" disabled /></Field></State>
         <State name="The open list" width={220}><div className="ui-options" role="listbox" aria-label="Fruit"><div className="ui-option" role="option" aria-selected="false" data-active>Apple</div><div className="ui-option" role="option" aria-selected="true">Pear</div><div className="ui-option" role="option" aria-selected="false">Plum</div><div className="ui-option" role="option" aria-selected="false" aria-disabled="true">Quince</div></div></State></>} />
       <Control id="choice" name="Choice" on=".ui-choice" focusOn="input" draw={(k) => <Choices aria-label={`Choice, ${k}`} options={[{ value: 'a', label: 'Choice' }]} />} more={<>
@@ -74,6 +78,7 @@ export function Moving() {
   return (
     <>
       <Control id="side-menu" name="Side menu" on=".ui-side-item:nth-child(2)" width={240} draw={(k) => <SideMenu aria-label={`Side menu, ${k}`}><SideItem href="#side-menu" icon="house" current>Home</SideItem><SideItem href="#side-menu" icon="inbox" count={3}>Inbox</SideItem><SideHeading>Team</SideHeading><SideItem href="#side-menu" icon="users">People</SideItem></SideMenu>} />
+      <Control id="slim-menu" name="Slim side menu" on=".ui-side-item:nth-child(2)" width={96} draw={(k) => <SideMenu slim aria-label={`Slim side menu, ${k}`} style={{ height: 340 }}><SideItem href="#slim-menu" icon="house" current>Home</SideItem><SideItem href="#slim-menu" icon="inbox" count={3}>Inbox</SideItem><SideItem href="#slim-menu" icon="image">Pictures</SideItem><SideEnd><SideItem href="#slim-menu" icon="user">Me</SideItem></SideEnd></SideMenu>} />
       <Control id="top-bar" name="Top bar" more={<State name="Rest" width="100%"><TopBar style={{ position: 'static' }} start={<IconButton icon="menu" label="Open the menu" />} title="Invoices" end={<><IconButton icon="bell" label="News" /><Avatar name="Ada Lovelace" /></>}><Search label="Search invoices" /></TopBar></State>} />
       <Control id="tabs" name="Tabs" on=".ui-tab:nth-child(2)" draw={(k) => <Tabs aria-label={`Tabs, ${k}`} tabs={tabs} />} more={<State name="With content" width={360}><Tabs aria-label="Tabs with content" tabs={[{ value: 'a', label: 'Details', content: 'The details.' }, { value: 'b', label: 'History', content: 'The history.' }]} /></State>} />
       <Control id="steps" name="Steps" on="a" draw={() => <Steps current={1} steps={[{ label: 'Address', href: '#steps' }, { label: 'Payment' }, { label: 'Check' }]} />} more={<State name="Something is wrong"><Steps current={2} steps={[{ label: 'Address' }, { label: 'Payment', state: 'wrong' }, { label: 'Check' }]} /></State>} />
@@ -185,5 +190,14 @@ export function Patterns() {
     </>
   );
 }
-export const groups = [['basics', 'Basics', Basics], ['actions', 'Actions and input', Actions], ['moving', 'Moving around', Moving], ['showing', 'Showing things', Showing], ['over', 'Over the page', Over], ['patterns', 'Patterns', Patterns]] as const;
-export const icon = { basics: 'layers', actions: 'pencil-line', moving: 'menu', showing: 'chart-column', over: 'copy', patterns: 'file-text' } as const;
+export function Movement() {
+  const [again, setAgain] = useState(0);
+  return (
+    <>
+      <Control id="icon-movement" name="Icons, when their control is reached" more={<State name="Point at one, or use Tab"><div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, maxWidth: 900 }}>{(Object.keys(icons) as IconName[]).map((n) => <IconButton key={n} icon={n} label={n} />)}</div></State>} />
+      <Control id="arrive" name="A list that has just come, and a number that counts up" more={<State name="Try it" width={320}><Button onClick={() => setAgain(again + 1)}>Show it again</Button><div key={again} style={{ paddingTop: 12 }}><p className="ui-text-title"><CountUp>1,204</CountUp></p><List className="ui-arrive"><ListRow title="Ada Lovelace" detail="Owner" /><ListRow title="Grace Hopper" detail="Editor" /><ListRow title="Alan Turing" detail="Viewer" /></List></div></State>} />
+    </>
+  );
+}
+export const groups = [['basics', 'Basics', Basics], ['actions', 'Actions and input', Actions], ['moving', 'Moving around', Moving], ['showing', 'Showing things', Showing], ['over', 'Over the page', Over], ['movement', 'Movement', Movement], ['patterns', 'Patterns', Patterns]] as const;
+export const icon = { basics: 'layers', actions: 'pencil-line', moving: 'menu', showing: 'chart-column', over: 'copy', movement: 'sparkles', patterns: 'file-text' } as const;

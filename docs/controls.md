@@ -28,6 +28,7 @@ Each one in React and in plain HTML. `npm run gallery` in this repository shows 
 | Search | `<Search label="Search files">` | `<span class="ui-search"><input type="search" aria-label="Search files"></span>` |
 | Date box | `<DateBox>`, also `type="time"` | `<input type="date" class="ui-input">` |
 | Select | `<Select options={[{ value, label }]} placeholder>`. As wide as its form row; a pill outside one | `<span class="ui-select ui-select-wide"><select>…</select></span>` |
+| Dropdown | `<Dropdown options={[{ value, label, hint, picture }]}>`: a select with a picture and a second line per row. More than 8 options bring a search box | needs a script |
 | Combobox | `<Combobox options>`: type to narrow a long list | needs a script; `<input class="ui-input" list="…">` is close |
 | Choice | `<Choices options>` for one, `<MultiChoices options>` for any number | `<div class="ui-choices" role="radiogroup"><label class="ui-choice"><input type="radio" name="a">Day</label></div>` |
 | Segmented choice | `<Segmented options>` | the same, with `ui-segmented` |
@@ -43,7 +44,7 @@ Each one in React and in plain HTML. `npm run gallery` in this repository shows 
 
 | Control | React | Plain HTML |
 |---|---|---|
-| Side menu | `<SideMenu aria-label="Main"><SideItem href icon current count>`, `<SideHeading>` | `<nav class="ui-side-menu"><a class="ui-side-item" aria-current="page">` |
+| Side menu | `<SideMenu aria-label="Main"><SideItem href icon current count>`, `<SideHeading>`, `<SideEnd>` for items at its foot. `slim` makes it 96 wide, with icons above their words | `<nav class="ui-side-menu ui-side-menu-slim"><a class="ui-side-item" aria-current="page">` |
 | Top bar | `<TopBar start title end>` | `<header class="ui-top-bar">` |
 | Tabs | `<Tabs aria-label tabs={[{ value, label, content }]}>` | for pages: `<nav class="ui-tabs"><a class="ui-tab" aria-current="page">` |
 | Steps | `<Steps steps={[{ label }]} current={1}>` | `<ol class="ui-steps"><li class="ui-step" data-state="done">`. States: `done`, `now`, `wrong` |

@@ -52,6 +52,11 @@
 .ui-divider { height: 1px; margin: var(--ui-space-6) var(--ui-space-12); border: 0; background: var(--ui-line); }
 .ui-options-none { padding: var(--ui-space-10) var(--ui-space-12); color: var(--ui-muted); }
 
+.ui-dropdown-panel { width: max(320px, anchor-size(width)); }
+.ui-dropdown-panel .ui-option { min-height: var(--ui-height-field); padding-block: var(--ui-space-4); }
+.ui-dropdown-panel .ui-hint { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
+.ui-dropdown-search { position: sticky; top: calc(var(--ui-space-6) * -1); z-index: 1; margin: calc(var(--ui-space-6) * -1) 0 0; padding: var(--ui-space-6) 0; background: var(--ui-float); }
+
 /* Tooltip. On plain HTML: <span class="ui-tooltip-spot"><button aria-describedby="t">…</button><span class="ui-tooltip" role="tooltip" id="t">…</span></span> */
 .ui-tooltip { max-width: 280px; padding: var(--ui-space-6) var(--ui-space-10); border: 0; border-radius: var(--ui-space-10); background: var(--ui-inverse); color: var(--ui-on-inverse); font: var(--ui-text-small); overflow-wrap: anywhere; }
 .ui-tooltip[popover] { inset: auto; margin: var(--ui-space-6); position-area: block-start; position-try-fallbacks: flip-block; }

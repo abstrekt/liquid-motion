@@ -2411,6 +2411,240 @@
    "fill": "inverse",
    "radius": "radius-field",
    "opacity": 1
+  },
+  {
+   "name": "Dropdown",
+   "state": "Rest",
+   "width": 158,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Dropdown",
+   "state": "Hover",
+   "width": 158,
+   "height": 40,
+   "fill": "control-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Dropdown",
+   "state": "Pressed",
+   "width": 158,
+   "height": 40,
+   "fill": "control-pressed",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Dropdown",
+   "state": "Focus",
+   "width": 158,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Dropdown",
+   "state": "Off",
+   "width": 158,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Dropdown wide",
+   "state": "Rest",
+   "width": 260,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Dropdown wide",
+   "state": "Hover",
+   "width": 260,
+   "height": 44,
+   "fill": "control-hover",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Dropdown wide",
+   "state": "Pressed",
+   "width": 260,
+   "height": 44,
+   "fill": "control-pressed",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Dropdown wide",
+   "state": "Focus",
+   "width": 260,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Dropdown wide",
+   "state": "Wrong",
+   "width": 260,
+   "height": 44,
+   "fill": "red-tint",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Dropdown wide",
+   "state": "Off",
+   "width": 260,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 0.5
+  },
+  {
+   "name": "Dropdown row",
+   "state": "Rest",
+   "width": 308,
+   "height": 52,
+   "fill": "none",
+   "radius": "14",
+   "opacity": 1
+  },
+  {
+   "name": "Dropdown row",
+   "state": "Marked",
+   "width": 308,
+   "height": 52,
+   "fill": "control",
+   "radius": "14",
+   "opacity": 1
+  },
+  {
+   "name": "Dropdown row",
+   "state": "Pressed",
+   "width": 308,
+   "height": 52,
+   "fill": "control-hover",
+   "radius": "14",
+   "opacity": 1
+  },
+  {
+   "name": "Dropdown row",
+   "state": "Picked",
+   "width": 308,
+   "height": 52,
+   "fill": "accent-soft",
+   "radius": "14",
+   "opacity": 1
+  },
+  {
+   "name": "Dropdown row",
+   "state": "Off",
+   "width": 308,
+   "height": 52,
+   "fill": "none",
+   "radius": "14",
+   "opacity": 0.5
+  },
+  {
+   "name": "Dropdown list",
+   "state": "-",
+   "width": 320,
+   "height": 214,
+   "fill": "float",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "Slim menu item",
+   "state": "Rest",
+   "width": 80,
+   "height": 62,
+   "fill": "none",
+   "radius": "16",
+   "opacity": 1
+  },
+  {
+   "name": "Slim menu item",
+   "state": "Hover",
+   "width": 80,
+   "height": 62,
+   "fill": "control",
+   "radius": "16",
+   "opacity": 1
+  },
+  {
+   "name": "Slim menu item",
+   "state": "Pressed",
+   "width": 80,
+   "height": 62,
+   "fill": "control-hover",
+   "radius": "16",
+   "opacity": 1
+  },
+  {
+   "name": "Slim menu item",
+   "state": "Focus",
+   "width": 80,
+   "height": 62,
+   "fill": "none",
+   "radius": "16",
+   "opacity": 1
+  },
+  {
+   "name": "Slim menu item",
+   "state": "Current",
+   "width": 80,
+   "height": 62,
+   "fill": "accent-soft",
+   "radius": "16",
+   "opacity": 1
+  },
+  {
+   "name": "Slim menu item",
+   "state": "Current hover",
+   "width": 80,
+   "height": 62,
+   "fill": "accent-soft-hover",
+   "radius": "16",
+   "opacity": 1
+  },
+  {
+   "name": "Slim menu item",
+   "state": "Current pressed",
+   "width": 80,
+   "height": 62,
+   "fill": "accent-soft-pressed",
+   "radius": "16",
+   "opacity": 1
+  },
+  {
+   "name": "Slim menu item",
+   "state": "Off",
+   "width": 80,
+   "height": 62,
+   "fill": "none",
+   "radius": "16",
+   "opacity": 0.5
+  },
+  {
+   "name": "Slim side menu",
+   "state": "-",
+   "width": 96,
+   "height": 480,
+   "fill": "raised",
+   "radius": "0",
+   "opacity": 1
   }
  ]
 }
