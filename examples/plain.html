@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>People</title>
+    <link rel="stylesheet" href="node_modules/unlined/dist/base.css" />
+    <link rel="stylesheet" href="node_modules/unlined/dist/styles.css" />
+    <style>
+      main { display: grid; gap: var(--ui-space-32); max-width: 720px; margin: 0 auto; padding: var(--ui-space-48) var(--ui-space-24); }
+      form { display: grid; gap: var(--ui-space-20); max-width: 420px; }
+      .row { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-8); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="row">
+        <h1 class="ui-text-heading-1">People</h1>
+        <button class="ui-button ui-button-primary" command="show-modal" commandfor="invite"><span class="ui-icon ui-icon-plus"></span>Invite</button>
+      </div>
+
+      <div class="ui-table-box">
+        <table class="ui-table">
+          <caption class="ui-hidden">Everyone with access</caption>
+          <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col" data-align="end">Files</th></tr></thead>
+          <tbody>
+            <tr><td>Ada Lovelace</td><td><span class="ui-chip ui-chip-accent">Owner</span></td><td data-align="end">128</td></tr>
+            <tr><td>Grace Hopper</td><td><span class="ui-chip">Editor</span></td><td data-align="end">64</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <form onsubmit="event.preventDefault()">
+        <div class="ui-field">
+          <label class="ui-label" for="name">Name</label>
+          <input class="ui-input" id="name" autocomplete="name" />
+        </div>
+        <div class="ui-field">
+          <label class="ui-label" for="email">Email</label>
+          <input class="ui-input" id="email" type="email" value="ada.example.com" aria-invalid="true" aria-describedby="email-error" />
+          <p class="ui-error" id="email-error"><span class="ui-icon ui-icon-circle-alert"></span>Enter an address with an @.</p>
+        </div>
+        <div class="ui-field">
+          <label class="ui-label" for="role">Role</label>
+          <span class="ui-select ui-select-wide"><select id="role"><option>Viewer</option><option>Editor</option></select></span>
+        </div>
+        <label class="ui-check"><input type="checkbox" class="ui-checkbox" checked />Send me news</label>
+        <div><button class="ui-button ui-button-primary">Save changes</button></div>
+      </form>
+    </main>
+
+    <dialog class="ui-dialog" id="invite" aria-labelledby="invite-title">
+      <form method="dialog" style="display: contents">
+        <h2 class="ui-dialog-title" id="invite-title">Invite someone</h2>
+        <div class="ui-dialog-body">
+          <div class="ui-field"><label class="ui-label" for="who">Email</label><input class="ui-input" id="who" type="email" /></div>
+        </div>
+        <div class="ui-dialog-actions">
+          <button class="ui-button" value="cancel" formnovalidate>Cancel</button>
+          <button class="ui-button ui-button-primary" value="send">Send invite</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

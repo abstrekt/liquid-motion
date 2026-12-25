@@ -1,0 +1,65 @@
+/* Button: .ui-button, with -primary, -quiet or -danger, -small, -wide */
+.ui-button {
+  --ui-button-ink: var(--ui-ink);
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-8);
+  min-height: var(--ui-height-control); max-width: 100%; margin: 0; padding: var(--ui-space-8) var(--ui-space-16); border: 0; border-radius: var(--ui-radius-control);
+  background: var(--ui-control); color: var(--ui-button-ink); font: var(--ui-text-body-strong); text-align: center; text-decoration: none; cursor: pointer;
+  transition: background-color var(--ui-duration-fast) var(--ui-ease);
+
+  &:not(:disabled, [aria-disabled=true]) {
+    &:hover { background: var(--ui-control-hover); }
+    &:active { background: var(--ui-control-pressed); }
+  }
+  &:is(:disabled, [aria-disabled=true]) { cursor: default; }
+  &:is(:disabled, [aria-disabled=true]):not([aria-busy=true]) { opacity: .5; }
+}
+.ui-button-primary {
+  --ui-button-ink: var(--ui-on-accent);
+  background: var(--ui-accent-fill);
+
+  &:not(:disabled, [aria-disabled=true]) {
+    &:hover { background: var(--ui-accent-hover); }
+    &:active { background: var(--ui-accent-pressed); }
+  }
+}
+.ui-button-quiet {
+  --ui-button-ink: var(--ui-accent-text);
+  padding-inline: var(--ui-space-12); background: none;
+
+  &:not(:disabled, [aria-disabled=true]) {
+    &:hover { background: var(--ui-control); }
+    &:active { background: var(--ui-control-hover); color: var(--ui-ink); }
+  }
+}
+.ui-button-danger {
+  --ui-button-ink: var(--ui-red);
+  background: var(--ui-red-tint);
+
+  &:not(:disabled, [aria-disabled=true]) {
+    &:hover { background: var(--ui-red-hover); }
+    &:active { background: var(--ui-red-pressed); }
+  }
+}
+.ui-button-small { min-height: var(--ui-height-small); padding: var(--ui-space-6) var(--ui-space-12); font: var(--ui-text-small-strong); }
+.ui-button-wide { width: 100%; }
+/* Busy: the ring takes the place of the words, so the button keeps its size. */
+.ui-button[aria-busy=true] { color: transparent; }
+.ui-button[aria-busy=true]::after { content: ""; position: absolute; width: 18px; height: 18px; border: 2px solid var(--ui-button-ink); border-right-color: transparent; border-radius: 50%; animation: ui-turn .8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .ui-button[aria-busy=true]::after { animation-duration: 4s; } }
+/* A button that is only an icon: add .ui-button-icon, and an aria-label */
+.ui-button-icon { width: var(--ui-height-control); padding: 0; flex: none; }
+.ui-button-icon.ui-button-small { width: var(--ui-height-small); }
+.ui-button-icon.ui-button-quiet { --ui-button-ink: var(--ui-ink); }
+/* Two labels in one place, so swapping them doesn't change the width */
+.ui-swap { display: inline-grid; justify-items: start; }
+.ui-swap > * { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: var(--ui-space-6); }
+.ui-swap > [aria-hidden=true] { visibility: hidden; }
+
+/* Link */
+.ui-link {
+  color: var(--ui-accent-text); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; border-radius: var(--ui-space-4); overflow-wrap: anywhere;
+
+  &:hover { text-decoration-color: currentColor; }
+  &:active { color: var(--ui-ink); }
+  .ui-icon { width: 14px; height: 14px; margin-inline-start: var(--ui-space-4); vertical-align: -2px; }
+}

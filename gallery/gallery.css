@@ -1,0 +1,29 @@
+/* Only the gallery's own layout. Nothing here changes a control. */
+.g-shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
+.g-shell > .ui-side-menu { position: sticky; top: 0; height: 100vh; }
+.g-main { padding: 0 40px 120px; min-width: 0; }
+.g-main > .ui-top-bar { margin: 0 -40px; padding-inline: 40px; flex-wrap: wrap; }
+.g-group { padding-top: 48px; scroll-margin-top: 48px; }
+.g-control { display: grid; gap: 16px; padding: 28px 0; border-top: 1px solid var(--ui-line); scroll-margin-top: 64px; }
+.g-states { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: flex-start; }
+.g-state { display: grid; gap: 8px; min-width: 0; align-content: start; justify-items: start; }
+.g-state > .g-name { color: var(--ui-muted); font: var(--ui-text-caption); }
+.g-state > .g-what { width: 100%; min-width: 0; }
+.g-swatch { width: 132px; display: grid; gap: 6px; font: var(--ui-text-caption); }
+.g-swatch > i { height: 56px; border-radius: 12px; }
+.g-surfaces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.g-surfaces > div { padding: 20px; border-radius: 20px; display: grid; gap: 12px; justify-items: start; }
+.g-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 16px 12px; }
+.g-icons > div { display: grid; justify-items: center; gap: 6px; font: var(--ui-text-caption); color: var(--ui-muted); text-align: center; }
+.g-icons .ui-icon { color: var(--ui-ink); }
+/* Things that open over the page, shown in their place */
+.g-still [popover], .g-still dialog { display: block; position: static; inset: auto; margin: 0; }
+.g-still dialog.ui-sheet { display: flex; height: 420px; border-radius: var(--ui-radius-panel) 0 0 var(--ui-radius-panel); }
+.g-bars { display: flex; align-items: flex-end; gap: 10px; height: 160px; }
+.g-bars > div { display: grid; gap: 6px; justify-items: center; font: var(--ui-text-caption); color: var(--ui-ink); }
+.g-bars i { width: 48px; border-radius: 4px 4px 0 0; }
+.g-app { display: grid; grid-template-columns: 220px minmax(0, 1fr); border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 1px var(--ui-line); }
+.g-app > div { padding: 24px; display: grid; gap: 20px; align-content: start; min-width: 0; }
+.g-form { display: grid; gap: 20px; max-width: 480px; }
+.g-settings { display: grid; gap: 20px; max-width: 640px; }
+@media (max-width: 800px) { .g-shell, .g-app { grid-template-columns: 1fr; } .g-shell > .ui-side-menu { display: none; } .g-surfaces { grid-template-columns: 1fr 1fr; } }

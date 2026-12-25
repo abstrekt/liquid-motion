@@ -1,0 +1,30 @@
+# Accessibility and browsers
+
+## What the tests check
+
+| Check | How |
+|---|---|
+| Text has a contrast of at least 4.5 to 1 | Worked out for every text and background the controls use, in 2 themes and 6 accents, with see-through colours on every surface |
+| The edge of an empty checkbox, radio or switch has at least 3 to 1 | The same way |
+| Everything works with the keyboard | Real key presses in a browser: Tab, arrows, Home, End, Enter, Space, Escape |
+| Everything to press is at least 24 by 24 pixels | Measured in a browser. Links in running text are the exception |
+| Names, roles and states | [axe](https://github.com/dequelabs/axe-core) on every control in every state, light and dark |
+| Hover and press move nothing | Those rules may only change colours |
+| Less movement | Animations stop or slow down when the reader asks the computer for it |
+
+## What is not tested
+
+- A real screen reader. Names and descriptions are checked by tools only.
+- Safari and Firefox. Everything above runs in Chromium.
+- Languages written from right to left.
+
+## Browsers
+
+The CSS uses `light-dark()`, `:has()`, `popover` and CSS anchor positioning, so it is made for browsers of 2026. In a browser without anchor positioning, menus and tooltips may open in another place than next to their button. The list of a select looks like the menus where the browser allows it, and is the computer's own list elsewhere.
+
+## What is left to you
+
+- **A label for every box.** An empty box has no outline and stands out only faintly from the page, so its label has to show where it is. `Field` does this for you.
+- **A name for icon buttons.** `IconButton` asks for `label`; in HTML, write `aria-label`.
+- **Words beside colours.** A red chip should also say what is wrong.
+- **Chart colours with names.** Four of the eight are under 3 to 1 on white. Give every series its name or value in words.

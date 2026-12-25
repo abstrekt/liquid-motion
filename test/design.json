@@ -1,0 +1,2416 @@
+{
+ "controls": [
+  {
+   "name": "Button",
+   "state": "Primary, Rest",
+   "width": 81,
+   "height": 40,
+   "fill": "accent-fill",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Primary, Hover",
+   "width": 81,
+   "height": 40,
+   "fill": "accent-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Primary, Pressed",
+   "width": 81,
+   "height": 40,
+   "fill": "accent-pressed",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Primary, Focus",
+   "width": 81,
+   "height": 40,
+   "fill": "accent-fill",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Primary, Off",
+   "width": 81,
+   "height": 40,
+   "fill": "accent-fill",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Button",
+   "state": "Primary, Busy",
+   "width": 81,
+   "height": 40,
+   "fill": "accent-fill",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Secondary, Rest",
+   "width": 81,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Secondary, Hover",
+   "width": 81,
+   "height": 40,
+   "fill": "control-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Secondary, Pressed",
+   "width": 81,
+   "height": 40,
+   "fill": "control-pressed",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Secondary, Focus",
+   "width": 81,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Secondary, Off",
+   "width": 81,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Button",
+   "state": "Secondary, Busy",
+   "width": 81,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Quiet, Rest",
+   "width": 73,
+   "height": 40,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Quiet, Hover",
+   "width": 73,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Quiet, Pressed",
+   "width": 73,
+   "height": 40,
+   "fill": "control-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Quiet, Focus",
+   "width": 73,
+   "height": 40,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Quiet, Off",
+   "width": 73,
+   "height": 40,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Button",
+   "state": "Quiet, Busy",
+   "width": 73,
+   "height": 40,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Danger, Rest",
+   "width": 81,
+   "height": 40,
+   "fill": "red-tint",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Danger, Hover",
+   "width": 81,
+   "height": 40,
+   "fill": "red-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Danger, Pressed",
+   "width": 81,
+   "height": 40,
+   "fill": "red-pressed",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Danger, Focus",
+   "width": 81,
+   "height": 40,
+   "fill": "red-tint",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button",
+   "state": "Danger, Off",
+   "width": 81,
+   "height": 40,
+   "fill": "red-tint",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Button",
+   "state": "Danger, Busy",
+   "width": 81,
+   "height": 40,
+   "fill": "red-tint",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Primary, Rest",
+   "width": 66,
+   "height": 32,
+   "fill": "accent-fill",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Primary, Hover",
+   "width": 66,
+   "height": 32,
+   "fill": "accent-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Primary, Pressed",
+   "width": 66,
+   "height": 32,
+   "fill": "accent-pressed",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Primary, Focus",
+   "width": 66,
+   "height": 32,
+   "fill": "accent-fill",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Primary, Off",
+   "width": 66,
+   "height": 32,
+   "fill": "accent-fill",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Button small",
+   "state": "Secondary, Rest",
+   "width": 66,
+   "height": 32,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Secondary, Hover",
+   "width": 66,
+   "height": 32,
+   "fill": "control-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Secondary, Pressed",
+   "width": 66,
+   "height": 32,
+   "fill": "control-pressed",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Secondary, Focus",
+   "width": 66,
+   "height": 32,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Secondary, Off",
+   "width": 66,
+   "height": 32,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Button small",
+   "state": "Quiet, Rest",
+   "width": 66,
+   "height": 32,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Quiet, Hover",
+   "width": 66,
+   "height": 32,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Quiet, Pressed",
+   "width": 66,
+   "height": 32,
+   "fill": "control-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Quiet, Focus",
+   "width": 66,
+   "height": 32,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Quiet, Off",
+   "width": 66,
+   "height": 32,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Button small",
+   "state": "Danger, Rest",
+   "width": 66,
+   "height": 32,
+   "fill": "red-tint",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Danger, Hover",
+   "width": 66,
+   "height": 32,
+   "fill": "red-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Danger, Pressed",
+   "width": 66,
+   "height": 32,
+   "fill": "red-pressed",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Danger, Focus",
+   "width": 66,
+   "height": 32,
+   "fill": "red-tint",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Button small",
+   "state": "Danger, Off",
+   "width": 66,
+   "height": 32,
+   "fill": "red-tint",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Icon button",
+   "state": "Quiet, Rest",
+   "width": 40,
+   "height": 40,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Icon button",
+   "state": "Quiet, Hover",
+   "width": 40,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Icon button",
+   "state": "Quiet, Pressed",
+   "width": 40,
+   "height": 40,
+   "fill": "control-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Icon button",
+   "state": "Quiet, Focus",
+   "width": 40,
+   "height": 40,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Icon button",
+   "state": "Quiet, Off",
+   "width": 40,
+   "height": 40,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Icon button",
+   "state": "Secondary, Rest",
+   "width": 40,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Icon button",
+   "state": "Secondary, Hover",
+   "width": 40,
+   "height": 40,
+   "fill": "control-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Icon button",
+   "state": "Secondary, Pressed",
+   "width": 40,
+   "height": 40,
+   "fill": "control-pressed",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Icon button",
+   "state": "Secondary, Focus",
+   "width": 40,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Icon button",
+   "state": "Secondary, Off",
+   "width": 40,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Icon button",
+   "state": "Primary, Rest",
+   "width": 40,
+   "height": 40,
+   "fill": "accent-fill",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Icon button",
+   "state": "Primary, Hover",
+   "width": 40,
+   "height": 40,
+   "fill": "accent-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Icon button",
+   "state": "Primary, Pressed",
+   "width": 40,
+   "height": 40,
+   "fill": "accent-pressed",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Icon button",
+   "state": "Primary, Focus",
+   "width": 40,
+   "height": 40,
+   "fill": "accent-fill",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Icon button",
+   "state": "Primary, Off",
+   "width": 40,
+   "height": 40,
+   "fill": "accent-fill",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Copy button",
+   "state": "Rest",
+   "width": 79,
+   "height": 32,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Copy button",
+   "state": "Hover",
+   "width": 79,
+   "height": 32,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Copy button",
+   "state": "Pressed",
+   "width": 79,
+   "height": 32,
+   "fill": "control-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Copy button",
+   "state": "Focus",
+   "width": 79,
+   "height": 32,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Copy button",
+   "state": "Copied",
+   "width": 90,
+   "height": 32,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Link",
+   "state": "Rest",
+   "width": 104,
+   "height": 24,
+   "fill": "none",
+   "radius": "4",
+   "opacity": 1
+  },
+  {
+   "name": "Link",
+   "state": "Hover",
+   "width": 104,
+   "height": 24,
+   "fill": "none",
+   "radius": "4",
+   "opacity": 1
+  },
+  {
+   "name": "Link",
+   "state": "Pressed",
+   "width": 104,
+   "height": 24,
+   "fill": "none",
+   "radius": "4",
+   "opacity": 1
+  },
+  {
+   "name": "Link",
+   "state": "Focus",
+   "width": 104,
+   "height": 24,
+   "fill": "none",
+   "radius": "4",
+   "opacity": 1
+  },
+  {
+   "name": "Text box",
+   "state": "Rest",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Text box",
+   "state": "Hover",
+   "width": 240,
+   "height": 44,
+   "fill": "control-hover",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Text box",
+   "state": "Focus",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Text box",
+   "state": "Empty",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Text box",
+   "state": "Wrong",
+   "width": 240,
+   "height": 44,
+   "fill": "red-tint",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Text box",
+   "state": "Off",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 0.5
+  },
+  {
+   "name": "Long text box",
+   "state": "Rest",
+   "width": 240,
+   "height": 96,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Long text box",
+   "state": "Hover",
+   "width": 240,
+   "height": 96,
+   "fill": "control-hover",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Long text box",
+   "state": "Focus",
+   "width": 240,
+   "height": 96,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Long text box",
+   "state": "Empty",
+   "width": 240,
+   "height": 96,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Long text box",
+   "state": "Wrong",
+   "width": 240,
+   "height": 96,
+   "fill": "red-tint",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Long text box",
+   "state": "Off",
+   "width": 240,
+   "height": 96,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 0.5
+  },
+  {
+   "name": "Number box",
+   "state": "Rest",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Number box",
+   "state": "Hover",
+   "width": 240,
+   "height": 44,
+   "fill": "control-hover",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Number box",
+   "state": "Focus",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Number box",
+   "state": "Wrong",
+   "width": 240,
+   "height": 44,
+   "fill": "red-tint",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Number box",
+   "state": "Off",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 0.5
+  },
+  {
+   "name": "Date box",
+   "state": "Rest",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Date box",
+   "state": "Hover",
+   "width": 240,
+   "height": 44,
+   "fill": "control-hover",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Date box",
+   "state": "Focus",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Date box",
+   "state": "Wrong",
+   "width": 240,
+   "height": 44,
+   "fill": "red-tint",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Date box",
+   "state": "Off",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 0.5
+  },
+  {
+   "name": "Search",
+   "state": "Rest",
+   "width": 240,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Search",
+   "state": "Hover",
+   "width": 240,
+   "height": 40,
+   "fill": "control-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Search",
+   "state": "Focus",
+   "width": 240,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Search",
+   "state": "Empty",
+   "width": 240,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Search",
+   "state": "Off",
+   "width": 240,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Combobox",
+   "state": "Rest",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Combobox",
+   "state": "Hover",
+   "width": 240,
+   "height": 44,
+   "fill": "control-hover",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Combobox",
+   "state": "Focus",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Combobox",
+   "state": "Empty",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Combobox",
+   "state": "Wrong",
+   "width": 240,
+   "height": 44,
+   "fill": "red-tint",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Combobox",
+   "state": "Off",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 0.5
+  },
+  {
+   "name": "Select",
+   "state": "Rest",
+   "width": 86,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Select",
+   "state": "Hover",
+   "width": 86,
+   "height": 40,
+   "fill": "control-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Select",
+   "state": "Pressed",
+   "width": 86,
+   "height": 40,
+   "fill": "control-pressed",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Select",
+   "state": "Focus",
+   "width": 86,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Select",
+   "state": "Off",
+   "width": 86,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Select wide",
+   "state": "Rest",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Select wide",
+   "state": "Hover",
+   "width": 240,
+   "height": 44,
+   "fill": "control-hover",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Select wide",
+   "state": "Pressed",
+   "width": 240,
+   "height": 44,
+   "fill": "control-pressed",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Select wide",
+   "state": "Focus",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Select wide",
+   "state": "Wrong",
+   "width": 240,
+   "height": 44,
+   "fill": "red-tint",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Select wide",
+   "state": "Off",
+   "width": 240,
+   "height": 44,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 0.5
+  },
+  {
+   "name": "Form row",
+   "state": "Rest",
+   "width": 240,
+   "height": 96,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Form row",
+   "state": "Wrong",
+   "width": 240,
+   "height": 96,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Choice",
+   "state": "Rest",
+   "width": 76,
+   "height": 36,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Choice",
+   "state": "Hover",
+   "width": 76,
+   "height": 36,
+   "fill": "control-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Choice",
+   "state": "Pressed",
+   "width": 76,
+   "height": 36,
+   "fill": "control-pressed",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Choice",
+   "state": "Focus",
+   "width": 76,
+   "height": 36,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Choice",
+   "state": "Off",
+   "width": 76,
+   "height": 36,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Choice",
+   "state": "Picked",
+   "width": 102,
+   "height": 36,
+   "fill": "accent-soft",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Choice",
+   "state": "Picked hover",
+   "width": 102,
+   "height": 36,
+   "fill": "accent-soft-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Choice",
+   "state": "Picked pressed",
+   "width": 102,
+   "height": 36,
+   "fill": "accent-soft-pressed",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Choice",
+   "state": "Picked focus",
+   "width": 102,
+   "height": 36,
+   "fill": "accent-soft",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Choice",
+   "state": "Picked off",
+   "width": 102,
+   "height": 36,
+   "fill": "accent-soft",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Segment",
+   "state": "Rest",
+   "width": 103,
+   "height": 32,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Segment",
+   "state": "Hover",
+   "width": 103,
+   "height": 32,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Segment",
+   "state": "Pressed",
+   "width": 103,
+   "height": 32,
+   "fill": "control-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Segment",
+   "state": "Focus",
+   "width": 103,
+   "height": 32,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Segment",
+   "state": "Picked",
+   "width": 106,
+   "height": 32,
+   "fill": "accent-soft",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Segmented choice",
+   "state": "-",
+   "width": 314,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Slider",
+   "state": "Rest",
+   "width": 200,
+   "height": 24,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Slider",
+   "state": "Hover",
+   "width": 200,
+   "height": 24,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Slider",
+   "state": "Pressed",
+   "width": 200,
+   "height": 24,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Slider",
+   "state": "Focus",
+   "width": 200,
+   "height": 24,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Slider",
+   "state": "Off",
+   "width": 200,
+   "height": 24,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Switch",
+   "state": "Rest",
+   "width": 113,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Switch",
+   "state": "Hover",
+   "width": 113,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Switch",
+   "state": "Pressed",
+   "width": 113,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Switch",
+   "state": "Focus",
+   "width": 113,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Switch",
+   "state": "Off",
+   "width": 113,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 0.5
+  },
+  {
+   "name": "Switch",
+   "state": "On",
+   "width": 113,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Switch",
+   "state": "On hover",
+   "width": 113,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Switch",
+   "state": "On pressed",
+   "width": 113,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox",
+   "state": "Rest",
+   "width": 131,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox",
+   "state": "Hover",
+   "width": 131,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox",
+   "state": "Pressed",
+   "width": 131,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox",
+   "state": "Focus",
+   "width": 131,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox",
+   "state": "Wrong",
+   "width": 131,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox",
+   "state": "Off",
+   "width": 131,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 0.5
+  },
+  {
+   "name": "Checkbox",
+   "state": "On",
+   "width": 131,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox",
+   "state": "On hover",
+   "width": 131,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox",
+   "state": "On pressed",
+   "width": 131,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox",
+   "state": "Some",
+   "width": 131,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Radio",
+   "state": "Rest",
+   "width": 83,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Radio",
+   "state": "Hover",
+   "width": 83,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Radio",
+   "state": "Pressed",
+   "width": 83,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Radio",
+   "state": "Focus",
+   "width": 83,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Radio",
+   "state": "Wrong",
+   "width": 83,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Radio",
+   "state": "Off",
+   "width": 83,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 0.5
+  },
+  {
+   "name": "Radio",
+   "state": "On",
+   "width": 83,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Radio",
+   "state": "On hover",
+   "width": 83,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Radio",
+   "state": "On pressed",
+   "width": 83,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "File drop",
+   "state": "Rest",
+   "width": 300,
+   "height": 136,
+   "fill": "control",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "File drop",
+   "state": "Hover",
+   "width": 300,
+   "height": 136,
+   "fill": "control-hover",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "File drop",
+   "state": "Pressed",
+   "width": 300,
+   "height": 136,
+   "fill": "control-pressed",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "File drop",
+   "state": "Focus",
+   "width": 300,
+   "height": 136,
+   "fill": "control",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "File drop",
+   "state": "File over it",
+   "width": 300,
+   "height": 136,
+   "fill": "accent-soft",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "File drop",
+   "state": "Wrong",
+   "width": 300,
+   "height": 136,
+   "fill": "red-tint",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "File drop",
+   "state": "Off",
+   "width": 300,
+   "height": 136,
+   "fill": "control",
+   "radius": "radius-panel",
+   "opacity": 0.5
+  },
+  {
+   "name": "Checkbox alone",
+   "state": "Rest",
+   "width": 20,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox alone",
+   "state": "Hover",
+   "width": 20,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox alone",
+   "state": "Pressed",
+   "width": 20,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox alone",
+   "state": "Focus",
+   "width": 20,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox alone",
+   "state": "Wrong",
+   "width": 20,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox alone",
+   "state": "Off",
+   "width": 20,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 0.5
+  },
+  {
+   "name": "Checkbox alone",
+   "state": "On",
+   "width": 20,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox alone",
+   "state": "On hover",
+   "width": 20,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox alone",
+   "state": "On pressed",
+   "width": 20,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Checkbox alone",
+   "state": "Some",
+   "width": 20,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Side menu item",
+   "state": "Rest",
+   "width": 216,
+   "height": 40,
+   "fill": "none",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Side menu item",
+   "state": "Hover",
+   "width": 216,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Side menu item",
+   "state": "Pressed",
+   "width": 216,
+   "height": 40,
+   "fill": "control-hover",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Side menu item",
+   "state": "Focus",
+   "width": 216,
+   "height": 40,
+   "fill": "none",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Side menu item",
+   "state": "Current",
+   "width": 216,
+   "height": 40,
+   "fill": "accent-soft",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Side menu item",
+   "state": "Current hover",
+   "width": 216,
+   "height": 40,
+   "fill": "accent-soft-hover",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Side menu item",
+   "state": "Current pressed",
+   "width": 216,
+   "height": 40,
+   "fill": "accent-soft-pressed",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Side menu item",
+   "state": "Off",
+   "width": 216,
+   "height": 40,
+   "fill": "none",
+   "radius": "radius-field",
+   "opacity": 0.5
+  },
+  {
+   "name": "Side menu",
+   "state": "-",
+   "width": 240,
+   "height": 196,
+   "fill": "raised",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Top bar",
+   "state": "-",
+   "width": 880,
+   "height": 64,
+   "fill": "page",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Tab",
+   "state": "Rest",
+   "width": 72,
+   "height": 40,
+   "fill": "none",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Tab",
+   "state": "Hover",
+   "width": 72,
+   "height": 40,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Tab",
+   "state": "Pressed",
+   "width": 72,
+   "height": 40,
+   "fill": "control-hover",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Tab",
+   "state": "Focus",
+   "width": 72,
+   "height": 40,
+   "fill": "none",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Tab",
+   "state": "Current",
+   "width": 75,
+   "height": 40,
+   "fill": "none",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "Tab",
+   "state": "Off",
+   "width": 72,
+   "height": 40,
+   "fill": "none",
+   "radius": "radius-field",
+   "opacity": 0.5
+  },
+  {
+   "name": "Tabs",
+   "state": "-",
+   "width": 185,
+   "height": 40,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Step",
+   "state": "Done",
+   "width": 93,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Step",
+   "state": "Now",
+   "width": 95,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Step",
+   "state": "To do",
+   "width": 93,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Step",
+   "state": "Wrong",
+   "width": 93,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Steps",
+   "state": "-",
+   "width": 309,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Page number",
+   "state": "Rest",
+   "width": 36,
+   "height": 36,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Page number",
+   "state": "Hover",
+   "width": 36,
+   "height": 36,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Page number",
+   "state": "Pressed",
+   "width": 36,
+   "height": 36,
+   "fill": "control-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Page number",
+   "state": "Focus",
+   "width": 36,
+   "height": 36,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Page number",
+   "state": "Current",
+   "width": 36,
+   "height": 36,
+   "fill": "accent-soft",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Page number",
+   "state": "Current hover",
+   "width": 36,
+   "height": 36,
+   "fill": "accent-soft-hover",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Page number",
+   "state": "Current pressed",
+   "width": 36,
+   "height": 36,
+   "fill": "accent-soft-pressed",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Page number",
+   "state": "Off",
+   "width": 36,
+   "height": 36,
+   "fill": "none",
+   "radius": "radius-control",
+   "opacity": 0.5
+  },
+  {
+   "name": "Page numbers",
+   "state": "-",
+   "width": 332,
+   "height": 36,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Breadcrumb",
+   "state": "Rest",
+   "width": 42,
+   "height": 24,
+   "fill": "none",
+   "radius": "6",
+   "opacity": 1
+  },
+  {
+   "name": "Breadcrumb",
+   "state": "Hover",
+   "width": 42,
+   "height": 24,
+   "fill": "control",
+   "radius": "6",
+   "opacity": 1
+  },
+  {
+   "name": "Breadcrumb",
+   "state": "Pressed",
+   "width": 42,
+   "height": 24,
+   "fill": "control-hover",
+   "radius": "6",
+   "opacity": 1
+  },
+  {
+   "name": "Breadcrumb",
+   "state": "Focus",
+   "width": 42,
+   "height": 24,
+   "fill": "none",
+   "radius": "6",
+   "opacity": 1
+  },
+  {
+   "name": "Breadcrumb",
+   "state": "Current",
+   "width": 42,
+   "height": 24,
+   "fill": "none",
+   "radius": "6",
+   "opacity": 1
+  },
+  {
+   "name": "Breadcrumbs",
+   "state": "-",
+   "width": 208,
+   "height": 24,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Avatar",
+   "state": "Small",
+   "width": 24,
+   "height": 24,
+   "fill": "accent-tint",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Avatar",
+   "state": "Normal",
+   "width": 32,
+   "height": 32,
+   "fill": "accent-tint",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Avatar",
+   "state": "Large",
+   "width": 48,
+   "height": 48,
+   "fill": "accent-tint",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Chip",
+   "state": "Grey",
+   "width": 52,
+   "height": 24,
+   "fill": "control",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Chip",
+   "state": "Accent",
+   "width": 52,
+   "height": 24,
+   "fill": "accent-tint",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Chip",
+   "state": "Green",
+   "width": 52,
+   "height": 24,
+   "fill": "green-tint",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Chip",
+   "state": "Yellow",
+   "width": 52,
+   "height": 24,
+   "fill": "yellow-tint",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Chip",
+   "state": "Red",
+   "width": 52,
+   "height": 24,
+   "fill": "red-tint",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Chip",
+   "state": "Purple",
+   "width": 52,
+   "height": 24,
+   "fill": "purple-tint",
+   "radius": "radius-control",
+   "opacity": 1
+  },
+  {
+   "name": "Card link",
+   "state": "Rest",
+   "width": 260,
+   "height": 102,
+   "fill": "raised",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "Card link",
+   "state": "Hover",
+   "width": 260,
+   "height": 102,
+   "fill": "raised+control",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "Card link",
+   "state": "Pressed",
+   "width": 260,
+   "height": 102,
+   "fill": "raised+control-hover",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "Card link",
+   "state": "Focus",
+   "width": 260,
+   "height": 102,
+   "fill": "raised",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "Card",
+   "state": "-",
+   "width": 320,
+   "height": 108,
+   "fill": "raised",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "List row",
+   "state": "Rest",
+   "width": 320,
+   "height": 64,
+   "fill": "none",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "List row",
+   "state": "Hover",
+   "width": 320,
+   "height": 64,
+   "fill": "control",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "List row",
+   "state": "Pressed",
+   "width": 320,
+   "height": 64,
+   "fill": "control-hover",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "List row",
+   "state": "Focus",
+   "width": 320,
+   "height": 64,
+   "fill": "none",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "List row",
+   "state": "Picked",
+   "width": 320,
+   "height": 64,
+   "fill": "accent-soft",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "List row",
+   "state": "Picked hover",
+   "width": 320,
+   "height": 64,
+   "fill": "accent-soft-hover",
+   "radius": "radius-field",
+   "opacity": 1
+  },
+  {
+   "name": "List row",
+   "state": "Off",
+   "width": 320,
+   "height": 64,
+   "fill": "none",
+   "radius": "radius-field",
+   "opacity": 0.5
+  },
+  {
+   "name": "List",
+   "state": "-",
+   "width": 320,
+   "height": 129,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Table row",
+   "state": "Rest",
+   "width": 640,
+   "height": 49,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Table row",
+   "state": "Hover",
+   "width": 640,
+   "height": 49,
+   "fill": "control",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Table row",
+   "state": "Picked",
+   "width": 640,
+   "height": 49,
+   "fill": "accent-soft",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Table row",
+   "state": "Picked hover",
+   "width": 640,
+   "height": 49,
+   "fill": "accent-soft-hover",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Table",
+   "state": "-",
+   "width": 640,
+   "height": 187,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Progress",
+   "state": "Known",
+   "width": 240,
+   "height": 34,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Progress",
+   "state": "Not known",
+   "width": 240,
+   "height": 34,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Loading shape",
+   "state": "-",
+   "width": 240,
+   "height": 68,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Empty view",
+   "state": "-",
+   "width": 480,
+   "height": 236,
+   "fill": "raised",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "Error view",
+   "state": "-",
+   "width": 480,
+   "height": 236,
+   "fill": "raised",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "Notice",
+   "state": "Accent",
+   "width": 480,
+   "height": 80,
+   "fill": "accent-tint",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "Notice",
+   "state": "Green",
+   "width": 480,
+   "height": 80,
+   "fill": "green-tint",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "Notice",
+   "state": "Yellow",
+   "width": 480,
+   "height": 80,
+   "fill": "yellow-tint",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "Notice",
+   "state": "Red",
+   "width": 480,
+   "height": 80,
+   "fill": "red-tint",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "Names and values",
+   "state": "-",
+   "width": 480,
+   "height": 146,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Chart colours",
+   "state": "-",
+   "width": 454,
+   "height": 164,
+   "fill": "none",
+   "radius": "0",
+   "opacity": 1
+  },
+  {
+   "name": "Dialog",
+   "state": "-",
+   "width": 440,
+   "height": 198,
+   "fill": "float",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "Side sheet",
+   "state": "-",
+   "width": 420,
+   "height": 520,
+   "fill": "float",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "Menu item",
+   "state": "Rest",
+   "width": 188,
+   "height": 40,
+   "fill": "none",
+   "radius": "14",
+   "opacity": 1
+  },
+  {
+   "name": "Menu item",
+   "state": "Hover",
+   "width": 188,
+   "height": 40,
+   "fill": "control",
+   "radius": "14",
+   "opacity": 1
+  },
+  {
+   "name": "Menu item",
+   "state": "Pressed",
+   "width": 188,
+   "height": 40,
+   "fill": "control-hover",
+   "radius": "14",
+   "opacity": 1
+  },
+  {
+   "name": "Menu item",
+   "state": "Picked",
+   "width": 188,
+   "height": 40,
+   "fill": "accent-soft",
+   "radius": "14",
+   "opacity": 1
+  },
+  {
+   "name": "Menu item",
+   "state": "Off",
+   "width": 188,
+   "height": 40,
+   "fill": "none",
+   "radius": "14",
+   "opacity": 0.5
+  },
+  {
+   "name": "Menu item",
+   "state": "Delete",
+   "width": 188,
+   "height": 40,
+   "fill": "none",
+   "radius": "14",
+   "opacity": 1
+  },
+  {
+   "name": "Menu item",
+   "state": "Delete hover",
+   "width": 188,
+   "height": 40,
+   "fill": "red-tint",
+   "radius": "14",
+   "opacity": 1
+  },
+  {
+   "name": "Menu item",
+   "state": "Delete pressed",
+   "width": 188,
+   "height": 40,
+   "fill": "red-hover",
+   "radius": "14",
+   "opacity": 1
+  },
+  {
+   "name": "Menu",
+   "state": "-",
+   "width": 200,
+   "height": 185,
+   "fill": "float",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "Popover",
+   "state": "-",
+   "width": 340,
+   "height": 142,
+   "fill": "float",
+   "radius": "radius-panel",
+   "opacity": 1
+  },
+  {
+   "name": "Tooltip",
+   "state": "-",
+   "width": 169,
+   "height": 32,
+   "fill": "inverse",
+   "radius": "10",
+   "opacity": 1
+  },
+  {
+   "name": "Toast",
+   "state": "-",
+   "width": 261,
+   "height": 48,
+   "fill": "inverse",
+   "radius": "radius-field",
+   "opacity": 1
+  }
+ ]
+}

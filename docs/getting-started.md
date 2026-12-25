@@ -1,0 +1,84 @@
+# Getting started
+
+```bash
+npm install unlined
+```
+
+Load the CSS once, where your app starts. There are two files:
+
+| File | What it does | Leave it out when |
+|---|---|---|
+| `base.css` | Page background, text colour, font and box sizes for the whole page | your page has its own page styles |
+| `styles.css` | Colours, the Geist font, icons and every control | never |
+
+`tokens.css`, `icons.css` and `fonts.css` are the parts of `styles.css`, for when you want only one of them.
+
+## Vite and React
+
+```tsx
+// src/main.tsx
+import 'unlined/base.css';
+import 'unlined/styles.css';
+```
+
+A new Vite project has styles of its own in `src/index.css`. Empty that file: it centres the whole page.
+
+## Next.js
+
+```tsx
+// app/layout.tsx
+import 'unlined/base.css';
+import 'unlined/styles.css';
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <html lang="en"><body>{children}</body></html>;
+}
+```
+
+Controls can be used in server components. A page that passes a function to one, such as `onClick` or `onValue`, needs `'use client'` at its top, as always in Next.js.
+
+## Vue and other frameworks
+
+Import the same two CSS files, and use the class names:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import 'unlined/base.css'
+import 'unlined/styles.css'
+const plan = ref('team')
+</script>
+
+<template>
+  <div class="ui-choices" role="radiogroup" aria-label="Plan">
+    <label class="ui-choice"><input v-model="plan" type="radio" value="one" />One person</label>
+    <label class="ui-choice"><input v-model="plan" type="radio" value="team" />Team</label>
+  </div>
+</template>
+```
+
+React is not installed along with the package, so nothing extra comes in.
+
+## Plain HTML
+
+Link the two files. [examples/plain.html](../examples/plain.html) shows a form, a table and a dialog without a line of script.
+
+## Beside Tailwind, Bootstrap or your own CSS
+
+Every class starts with `ui-` and every variable with `--ui-`, so names don't clash. The controls keep their size, spacing and colours whether your page's reset loads before or after. That was checked with Tailwind 3 and 4, Bootstrap 5 and modern-normalize.
+
+To change one control, add your own class. Load your CSS after `styles.css`:
+
+```tsx
+<Button className="wide-on-phone">Save</Button>
+```
+
+## With a router
+
+Put the class on the router's own link:
+
+```tsx
+<NavLink to="/people" className="ui-side-item">People</NavLink>
+```
+
+Links that are the open page need `aria-current="page"`. React Router's `NavLink` sets it by itself.

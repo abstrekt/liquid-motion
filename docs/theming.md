@@ -1,0 +1,135 @@
+# Theming
+
+## Light and dark
+
+The page follows the computer's setting. To set it yourself:
+
+```html
+<html data-theme="dark">
+```
+
+`data-theme` also works on a part of a page, such as a dark panel on a light page.
+
+## Six accents
+
+```html
+<html data-accent="rose">
+```
+
+![A main button, a quiet button and a picked choice in six accents, in light and dark](images/accents.png)
+
+`electric` (the default), `azure`, `ocean`, `violet`, `rose` and `black`.
+
+## Your own accent, corners and font
+
+Set these after the two CSS files. Leave out what you don't want to change.
+
+```css
+:root {
+  --ui-radius-control: 8px;   /* buttons, choices, selects, search */
+  --ui-radius-field: 8px;     /* boxes you type in, rows */
+  --ui-radius-panel: 12px;    /* cards, dialogs, menus */
+  --ui-font: "Inter", system-ui, sans-serif;
+
+  /* Light */
+  --ui-brand-main: #0f766e;         /* main button, focus ring */
+  --ui-brand-hover: #0d5f59;        /* the same under the pointer, links */
+  --ui-brand-pressed: #0a4a45;
+  --ui-brand-tint: #ddf3f0;         /* messages, avatars */
+  /* Dark */
+  --ui-brand-dark: #3cc4b6;
+  --ui-brand-dark-text: #5fd3c7;
+  --ui-brand-dark-hover: #5fd3c7;
+  --ui-brand-dark-pressed: #86dfd6;
+  --ui-brand-dark-tint: #1f3338;
+}
+```
+
+Keep the words readable: white on `main`, `hover` and `pressed`, and near-black (`#11111b`) on `dark`, `dark-hover` and `dark-pressed`, should have a contrast of at least 4.5 to 1. The six built-in accents are tested; your own is not.
+
+## Colours and sizes in your own CSS
+
+```css
+.panel {
+  padding: var(--ui-space-24);
+  border-radius: var(--ui-radius-panel);
+  background: var(--ui-raised);
+  color: var(--ui-ink);
+  font: var(--ui-text-body);
+}
+```
+
+| Colour | What it is for |
+|---|---|
+| `--ui-page` | The page |
+| `--ui-card` | A card on a raised area |
+| `--ui-raised` | A card or side menu on the page |
+| `--ui-float` | Dialogs, menus and popovers, with a shadow |
+| `--ui-inverse` | Toasts and tooltips |
+| `--ui-scrim` | Behind a dialog |
+| `--ui-shadow-far` | The soft part of a shadow |
+| `--ui-shadow-near` | The sharp part of a shadow |
+| `--ui-ink` | Text |
+| `--ui-muted` | Second text, hints, placeholders |
+| `--ui-on-accent` | Text and icons on the accent |
+| `--ui-on-inverse` | Text on a toast or tooltip |
+| `--ui-accent-text` | Links and quiet buttons |
+| `--ui-inverse-accent` | An action in a toast |
+| `--ui-control` | A control at rest |
+| `--ui-control-hover` | A control under the pointer |
+| `--ui-control-pressed` | A control while it is pressed |
+| `--ui-accent-fill` | The main button, anything switched on |
+| `--ui-accent-hover` | The same, under the pointer |
+| `--ui-accent-pressed` | The same, while it is pressed |
+| `--ui-accent-tint` | The background of a message or chip |
+| `--ui-accent-soft` | A picked choice |
+| `--ui-accent-soft-hover` | A picked choice under the pointer |
+| `--ui-accent-soft-pressed` | A picked choice while it is pressed |
+| `--ui-line` | Thin lines between rows |
+| `--ui-line-strong` | A stronger thin line, a scroll bar |
+| `--ui-line-control` | The edge of an empty checkbox, radio, switch or step |
+| `--ui-green` | Good, in words or an icon |
+| `--ui-green-tint` | Its background |
+| `--ui-yellow` | Careful, in words or an icon |
+| `--ui-yellow-tint` | Its background |
+| `--ui-red` | Wrong or deleting, in words or an icon |
+| `--ui-red-tint` | Its background, and a delete button at rest |
+| `--ui-red-hover` | A delete button under the pointer |
+| `--ui-red-pressed` | A delete button while it is pressed |
+| `--ui-purple` | A fifth tone, for a label |
+| `--ui-purple-tint` | Its background |
+| `--ui-chart-1` | First series |
+| `--ui-chart-2` | Second series |
+| `--ui-chart-3` | Third series |
+| `--ui-chart-4` | Fourth series |
+| `--ui-chart-5` | Fifth series |
+| `--ui-chart-6` | Sixth series |
+| `--ui-chart-7` | Seventh series |
+| `--ui-chart-8` | Eighth series |
+
+| Size | Pixels |
+|---|---|
+| `--ui-radius-control` | 99 |
+| `--ui-radius-field` | 12 |
+| `--ui-radius-panel` | 20 |
+| `--ui-radius-check` | 6 |
+| `--ui-space-2` | 2 |
+| `--ui-space-4` | 4 |
+| `--ui-space-6` | 6 |
+| `--ui-space-8` | 8 |
+| `--ui-space-10` | 10 |
+| `--ui-space-12` | 12 |
+| `--ui-space-16` | 16 |
+| `--ui-space-20` | 20 |
+| `--ui-space-24` | 24 |
+| `--ui-space-32` | 32 |
+| `--ui-space-40` | 40 |
+| `--ui-space-48` | 48 |
+| `--ui-height-small` | 32 |
+| `--ui-height-choice` | 36 |
+| `--ui-height-control` | 40 |
+| `--ui-height-field` | 44 |
+
+Text styles are classes too: `ui-text-display`, `ui-text-title`, `ui-text-heading-1`, `ui-text-heading-2`, `ui-text-lead`, `ui-text-lead-strong`, `ui-text-body`, `ui-text-body-strong`, `ui-text-meta`, `ui-text-meta-strong`, `ui-text-small`, `ui-text-small-strong`, `ui-text-caption`, `ui-text-code`.
+
+The values are also in `unlined/tokens.json`, for tools that read them.

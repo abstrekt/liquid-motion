@@ -1,0 +1,5 @@
+/* Page defaults. Optional: a project that has its own can leave this file out. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--ui-page); color: var(--ui-ink); font: var(--ui-text-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+button, input, textarea, select { font: inherit; }

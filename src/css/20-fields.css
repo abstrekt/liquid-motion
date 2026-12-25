@@ -1,0 +1,189 @@
+/* A form row: a label, the control, and a hint or what is wrong */
+.ui-field { display: flex; flex-direction: column; gap: var(--ui-space-6); min-width: 0; }
+.ui-label { color: var(--ui-ink); font: var(--ui-text-small-strong); }
+.ui-optional { color: var(--ui-muted); font: var(--ui-text-small); }
+.ui-hint { color: var(--ui-muted); font: var(--ui-text-small); overflow-wrap: anywhere; }
+.ui-error { display: flex; align-items: flex-start; gap: var(--ui-space-6); color: var(--ui-red); font: var(--ui-text-small); overflow-wrap: anywhere; }
+.ui-error .ui-icon { width: 16px; height: 20px; }
+
+/* Text box. The same class goes on <input>, <textarea> and <select>. */
+.ui-input {
+  display: block; width: 100%; min-width: 0; min-height: var(--ui-height-field); margin: 0; padding: var(--ui-space-10) var(--ui-space-12); border: 0; border-radius: var(--ui-radius-field);
+  background: var(--ui-control); color: var(--ui-ink); font: var(--ui-text-body); text-align: start; text-overflow: ellipsis;
+  transition: background-color var(--ui-duration-fast) var(--ui-ease);
+
+  &::placeholder { color: var(--ui-muted); opacity: 1; }
+  /* Pressing a box you type in puts the cursor in it, so it looks the same as under the pointer. */
+  &:is(:hover, :active):not(:disabled) { background: var(--ui-control-hover); }
+  &[aria-invalid=true] { background: var(--ui-red-tint); }
+  &[aria-invalid=true]:is(:hover, :active):not(:disabled) { background: var(--ui-red-hover); }
+  &:disabled { opacity: .5; cursor: default; }
+}
+/* The browser makes a date box a little taller than a text box. */
+input.ui-input { height: var(--ui-height-field); }
+.ui-input::-webkit-datetime-edit { padding: 0; }
+textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
+
+/* Search: <span class="ui-search"><input type="search"></span> */
+.ui-search {
+  position: relative; display: flex; align-items: center; width: 100%; min-height: var(--ui-height-control); border-radius: var(--ui-radius-control); background: var(--ui-control);
+  transition: background-color var(--ui-duration-fast) var(--ui-ease);
+
+  &::before { content: ""; position: absolute; inset-inline-start: 14px; width: 18px; height: 18px; background: var(--ui-muted); mask: var(--ui-icon-shape-search) center / contain no-repeat; pointer-events: none; }
+  &:is(:hover, :active):not(:has(:disabled)) { background: var(--ui-control-hover); }
+  &:has(:disabled) { opacity: .5; }
+  &:has(input:focus-visible) { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
+  > input { flex: 1; min-width: 0; height: var(--ui-height-control); margin: 0; padding: 0 var(--ui-space-16) 0 var(--ui-space-40); border: 0; outline: 0; border-radius: inherit; background: none; color: var(--ui-ink); font: var(--ui-text-body); appearance: none; text-overflow: ellipsis; }
+  > input::placeholder { color: var(--ui-muted); opacity: 1; }
+  > input::-webkit-search-cancel-button { display: none; }
+  > .ui-button { margin-inline-end: var(--ui-space-4); }
+}
+
+/* Number box: <span class="ui-number"><input type="number"><button>…</button><button>…</button></span> */
+.ui-number {
+  display: flex; align-items: center; width: 100%; min-height: var(--ui-height-field); padding-inline-end: var(--ui-space-6); border-radius: var(--ui-radius-field); background: var(--ui-control);
+  transition: background-color var(--ui-duration-fast) var(--ui-ease);
+
+  &:is(:hover, :active):not(:has(input:disabled)) { background: var(--ui-control-hover); }
+  &:has([aria-invalid=true]) { background: var(--ui-red-tint); }
+  &:has([aria-invalid=true]):hover { background: var(--ui-red-hover); }
+  &:has(input:disabled) { opacity: .5; .ui-button { opacity: 1; } }
+  &:has(input:focus-visible) { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
+  > input { flex: 1; min-width: 0; height: var(--ui-height-field); margin: 0; padding: 0 var(--ui-space-12); border: 0; outline: 0; background: none; color: var(--ui-ink); font: var(--ui-text-body); font-variant-numeric: tabular-nums; appearance: textfield; }
+  > input::placeholder { color: var(--ui-muted); opacity: 1; }
+  > input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+}
+
+/* Select: <span class="ui-select"><select>…</select></span>. -wide is the one in a form. */
+.ui-select {
+  position: relative; display: inline-flex; max-width: 100%;
+
+  &::after { content: ""; position: absolute; inset-inline-end: 14px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; background: var(--ui-muted); mask: var(--ui-icon-shape-chevron-down) center / contain no-repeat; pointer-events: none; }
+  /* The select itself, not one of its options */
+  &:has(> select:disabled) { opacity: .5; }
+  > select {
+    width: 100%; min-height: var(--ui-height-control); margin: 0; padding: var(--ui-space-8) var(--ui-space-40) var(--ui-space-8) var(--ui-space-16); border: 0; border-radius: var(--ui-radius-control);
+    background: var(--ui-control); color: var(--ui-ink); font: var(--ui-text-body); text-overflow: ellipsis; white-space: nowrap; overflow: hidden; appearance: none; cursor: pointer; opacity: 1;
+    transition: background-color var(--ui-duration-fast) var(--ui-ease);
+  }
+  > select:focus-visible { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
+  > select:hover:not(:disabled) { background: var(--ui-control-hover); }
+  > select:active:not(:disabled) { background: var(--ui-control-pressed); }
+  > select[aria-invalid=true] { background: var(--ui-red-tint); }
+  > select[aria-invalid=true]:hover:not(:disabled) { background: var(--ui-red-hover); }
+  > select:disabled { cursor: default; }
+}
+.ui-select-wide { display: flex; width: 100%; }
+.ui-select-wide > select { min-height: var(--ui-height-field); padding-block: var(--ui-space-10); padding-inline-start: var(--ui-space-12); border-radius: var(--ui-radius-field); }
+/* Where the browser allows it, its list looks like the menu. Elsewhere it is the computer's own list. */
+@supports (appearance: base-select) {
+  .ui-select > select, .ui-select > select::picker(select) { appearance: base-select; }
+  .ui-select > select { align-items: center; }
+  .ui-select > select::picker-icon { display: none; }
+  .ui-select > select::picker(select) { max-height: 360px; margin-block: var(--ui-space-6); padding: var(--ui-space-6); border: 0; border-radius: var(--ui-radius-panel); background: var(--ui-float); color: var(--ui-ink); box-shadow: var(--ui-shadow-float); }
+  .ui-select option { gap: var(--ui-space-8); min-height: var(--ui-height-control); padding: var(--ui-space-8) var(--ui-space-12); border-radius: 14px; font: var(--ui-text-body); cursor: pointer; }
+  .ui-select option::checkmark { content: ""; order: 1; margin-inline-start: auto; width: 18px; height: 18px; background: var(--ui-accent-text); mask: var(--ui-icon-shape-check) center / contain no-repeat; }
+  .ui-select option:is(:hover, :focus-visible) { background: var(--ui-control); }
+  .ui-select option:focus-visible { outline-offset: -2px; }
+  .ui-select option:checked { background: var(--ui-accent-soft); font: var(--ui-text-body-strong); }
+  .ui-select option:disabled { opacity: .5; cursor: default; }
+}
+
+/* Combobox: a text box with a list under it */
+.ui-combobox { position: relative; display: block; }
+.ui-combobox > input { padding-inline-end: var(--ui-space-40); }
+.ui-combobox::after { content: ""; position: absolute; inset-inline-end: 14px; top: 13px; width: 18px; height: 18px; background: var(--ui-muted); mask: var(--ui-icon-shape-chevrons-up-down) center / contain no-repeat; pointer-events: none; }
+.ui-combobox:has(:disabled)::after { opacity: .5; }
+
+/* A few to pick from: <fieldset class="ui-choices"><label class="ui-choice"><input type="radio"> … */
+.ui-choices { display: flex; flex-wrap: wrap; gap: var(--ui-space-8); min-width: 0; }
+.ui-choice {
+  position: relative; display: inline-flex; align-items: center; gap: var(--ui-space-8); min-height: var(--ui-height-choice); max-width: 100%; padding: var(--ui-space-6) 14px; border-radius: var(--ui-radius-control);
+  background: var(--ui-control); color: var(--ui-ink); font: var(--ui-text-body); cursor: pointer;
+  transition: background-color var(--ui-duration-fast) var(--ui-ease);
+
+  &:hover:not(:has(:disabled)) { background: var(--ui-control-hover); }
+  &:active:not(:has(:disabled)) { background: var(--ui-control-pressed); }
+  &:has(:checked) { background: var(--ui-accent-soft); font: var(--ui-text-body-strong); }
+  &:has(:checked):hover:not(:has(:disabled)) { background: var(--ui-accent-soft-hover); }
+  &:has(:checked):active:not(:has(:disabled)) { background: var(--ui-accent-soft-pressed); }
+  &:has(:checked)::before { content: ""; flex: none; width: 16px; height: 16px; background: var(--ui-accent-text); mask: var(--ui-icon-shape-check) center / contain no-repeat; }
+  &:has(:disabled) { opacity: .5; cursor: default; }
+  &:has(:focus-visible) { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
+  > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+}
+
+/* Segmented: the same, joined, for two to five short words */
+.ui-segmented { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; max-width: 100%; padding: var(--ui-space-4); border-radius: var(--ui-radius-control); background: var(--ui-control); }
+.ui-segmented > .ui-choice {
+  justify-content: center; gap: var(--ui-space-6); min-height: var(--ui-height-small); padding: var(--ui-space-4) var(--ui-space-10); background: none; white-space: nowrap;
+
+  /* Room for the tick on both sides, so picking a part doesn't move the words. */
+  &::before, &::after { content: ""; flex: none; width: 16px; height: 16px; }
+
+  &:hover:not(:has(:disabled)) { background: var(--ui-control); }
+  &:active:not(:has(:disabled)) { background: var(--ui-control-hover); }
+  /* The picked one stays the same under the pointer: pressing it does nothing, and a stronger tint on the track would leave the text too faint. */
+  &:has(:checked), &:has(:checked):is(:hover, :active):not(:has(:disabled)) { background: var(--ui-accent-soft); }
+}
+
+/* Checkbox, radio and switch: <label class="ui-check"><input type="checkbox" class="ui-checkbox"> … */
+.ui-check { display: flex; align-items: flex-start; gap: var(--ui-space-10); min-height: 24px; width: fit-content; max-width: 100%; color: var(--ui-ink); font: var(--ui-text-body); cursor: pointer; }
+.ui-check:has(:disabled) { opacity: .5; cursor: default; }
+.ui-check-text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.ui-checks { display: flex; flex-direction: column; gap: var(--ui-space-12); min-width: 0; }
+.ui-checkbox, .ui-radio, .ui-switch { appearance: none; position: relative; flex: none; display: grid; place-items: center; margin: 2px 0; cursor: inherit; transition: background-color var(--ui-duration-fast) var(--ui-ease), border-color var(--ui-duration-fast) var(--ui-ease); }
+.ui-checkbox, .ui-radio { width: 20px; height: 20px; border: 1.5px solid var(--ui-line-control); background: none; }
+.ui-checkbox { border-radius: var(--ui-radius-check); }
+.ui-radio { border-radius: 50%; }
+.ui-checkbox::before { content: ""; width: 14px; height: 14px; }
+.ui-radio::before { content: ""; width: 8px; height: 8px; border-radius: 50%; }
+:is(.ui-checkbox, .ui-radio):is(:checked, :indeterminate[type=checkbox]) { border-color: var(--ui-accent-fill); background: var(--ui-accent-fill); }
+.ui-checkbox:checked::before { background: var(--ui-on-accent); mask: var(--ui-icon-shape-check) center / contain no-repeat; }
+.ui-checkbox:indeterminate::before { background: var(--ui-on-accent); mask: var(--ui-icon-shape-minus) center / contain no-repeat; }
+.ui-radio:checked::before { background: var(--ui-on-accent); }
+:is(.ui-checkbox, .ui-radio)[aria-invalid=true]:not(:checked) { border-color: var(--ui-red); }
+.ui-check:hover > :is(.ui-checkbox, .ui-radio):not(:disabled, :checked, :indeterminate[type=checkbox], [aria-invalid=true]) { border-color: var(--ui-ink); background: var(--ui-control); }
+.ui-check:active > :is(.ui-checkbox, .ui-radio):not(:disabled, :checked, :indeterminate[type=checkbox], [aria-invalid=true]) { border-color: var(--ui-ink); background: var(--ui-control-hover); }
+.ui-check:hover > :is(.ui-checkbox, .ui-radio, .ui-switch):is(:checked, :indeterminate[type=checkbox]):not(:disabled) { border-color: var(--ui-accent-hover); background: var(--ui-accent-hover); }
+.ui-check:active > :is(.ui-checkbox, .ui-radio, .ui-switch):is(:checked, :indeterminate[type=checkbox]):not(:disabled) { border-color: var(--ui-accent-pressed); background: var(--ui-accent-pressed); }
+.ui-switch { width: 40px; height: 24px; margin: 0; border: 0; border-radius: var(--ui-radius-control); background: var(--ui-line-control); }
+.ui-switch::before { content: ""; position: absolute; inset-inline-start: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--ui-card); transition: inset-inline-start var(--ui-duration-fast) var(--ui-ease); }
+.ui-switch:checked { background: var(--ui-accent-fill); }
+.ui-switch:checked::before { inset-inline-start: 19px; background: var(--ui-on-accent); }
+.ui-check:hover > .ui-switch:not(:disabled, :checked) { background: var(--ui-muted); }
+.ui-check:active > .ui-switch:not(:disabled, :checked) { background: var(--ui-ink); }
+
+/* Slider: <input type="range" class="ui-slider" style="--ui-value: 40%"> */
+.ui-slider {
+  --ui-value: 0%;
+  --ui-slider-fill: var(--ui-accent-fill);
+  display: block; width: 100%; min-width: 0; height: 24px; margin: 0; border-radius: var(--ui-radius-control); background: none; appearance: none; cursor: pointer;
+
+  &::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--ui-slider-fill) var(--ui-value), var(--ui-control-pressed) var(--ui-value)); }
+  &::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--ui-slider-fill) var(--ui-value), var(--ui-control-pressed) var(--ui-value)); }
+  &::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -7px; border: 0; border-radius: 50%; background: var(--ui-slider-fill); appearance: none; }
+  &::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--ui-slider-fill); }
+  &:hover:not(:disabled) { --ui-slider-fill: var(--ui-accent-hover); }
+  &:active:not(:disabled) { --ui-slider-fill: var(--ui-accent-pressed); }
+  &:disabled { opacity: .5; cursor: default; }
+}
+.ui-slider-row { display: flex; align-items: center; gap: var(--ui-space-12); }
+.ui-slider-row > output { flex: none; min-width: 40px; color: var(--ui-ink); font: var(--ui-text-meta-strong); font-variant-numeric: tabular-nums; text-align: end; }
+
+/* File drop: <label class="ui-drop"><input type="file"> … */
+.ui-drop {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--ui-space-4); min-height: 136px; padding: var(--ui-space-24); border-radius: var(--ui-radius-panel);
+  background: var(--ui-control); color: var(--ui-ink); font: var(--ui-text-body); text-align: center; overflow-wrap: anywhere; cursor: pointer;
+  transition: background-color var(--ui-duration-fast) var(--ui-ease);
+
+  > input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: inherit; }
+  > .ui-icon { width: 24px; height: 24px; margin-bottom: var(--ui-space-4); color: var(--ui-accent-text); }
+  &:hover:not(:has(:disabled)) { background: var(--ui-control-hover); }
+  &:active:not(:has(:disabled)) { background: var(--ui-control-pressed); .ui-hint { color: var(--ui-ink); } }
+  &[data-over] { background: var(--ui-accent-soft); .ui-hint { color: var(--ui-ink); } }
+  &:has([aria-invalid=true]) { background: var(--ui-red-tint); }
+  &:has(:disabled) { opacity: .5; cursor: default; }
+  &:has(:focus-visible) { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
+}
+.ui-drop-title { font: var(--ui-text-body-strong); }

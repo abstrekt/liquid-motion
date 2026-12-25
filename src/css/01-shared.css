@@ -1,0 +1,18 @@
+/* Shared by every control */
+:where([class^="ui-"], [class*=" ui-"]), :where([class^="ui-"], [class*=" ui-"])::before, :where([class^="ui-"], [class*=" ui-"])::after { box-sizing: border-box; }
+/* What a project sets for its own page, on body, h2 or p, must not reach inside a control. */
+:where(h1, h2, h3, h4, p, ul, ol, li, dl, dd, figure, fieldset):is([class^="ui-"], [class*=" ui-"]):not([class*="ui-text-"]) { margin: 0; padding: 0; border: 0; }
+:is(.ui-list, .ui-pages, .ui-crumbs) > li, .ui-keyvalue :is(dt, dd) { margin: 0; }
+:is([class^="ui-"], [class*=" ui-"]):not([class*="ui-text-"]) { letter-spacing: normal; }
+.ui-field, .ui-check, .ui-side-menu, .ui-tabs, .ui-steps, .ui-crumbs, .ui-pages, .ui-list, .ui-table-box, .ui-chip, .ui-view, .ui-notice, .ui-keyvalue, .ui-dialog, .ui-menu, .ui-popover, .ui-options, .ui-tooltip, .ui-toast, .ui-slider-row, .ui-progress-head { text-align: start; }
+:where(ul, ol):where([class^="ui-"], [class*=" ui-"]) { list-style: none; }
+:where([class^="ui-"], [class*=" ui-"]):focus-visible { outline: 2px solid var(--ui-accent-fill); outline-offset: 2px; }
+
+/* Read out by a screen reader, not shown */
+.ui-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@keyframes ui-turn { to { rotate: 1turn; } }
+
+/* Keeps room for the bold letters of a picked choice, so nothing moves when it is picked: <span class="ui-steady">Week<span aria-hidden="true">Week</span></span> */
+.ui-steady { display: inline-grid; justify-items: center; }
+.ui-steady > [aria-hidden] { height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }

@@ -1,0 +1,84 @@
+{
+  "name": "unlined",
+  "version": "0.1.0",
+  "description": "A design system whose controls have a soft background instead of an outline: plain CSS classes, and React components.",
+  "keywords": [
+    "design-system",
+    "react",
+    "css",
+    "components",
+    "ui",
+    "dark-mode",
+    "accessibility"
+  ],
+  "license": "MIT",
+  "author": "abstrekt",
+  "homepage": "https://github.com/abstrekt/unlined#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abstrekt/unlined.git"
+  },
+  "bugs": "https://github.com/abstrekt/unlined/issues",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "THIRD-PARTY.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./base.css": "./dist/base.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./icons.css": "./dist/icons.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "dist": "node scripts/build.mjs",
+    "gallery": "vite gallery --port 4600 --open",
+    "test": "npm run typecheck && vitest run",
+    "typecheck": "tsc --noEmit -p .",
+    "test:values": "vitest run --project values",
+    "test:controls": "vitest run --project controls",
+    "prepublishOnly": "npm run dist && npm test"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@catppuccin/palette": "^1.8.0",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitest/browser-playwright": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "lucide-static": "^1.96.0",
+    "playwright": "^1.66.1",
+    "postcss": "^8.5.35",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "vitest-browser-react": "^2.3.0"
+  }
+}

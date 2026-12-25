@@ -1,0 +1,123 @@
+/* Card. -link is a card that is a link or a button. */
+.ui-card { display: flex; flex-direction: column; gap: var(--ui-space-12); min-width: 0; padding: var(--ui-space-20); border: 0; border-radius: var(--ui-radius-panel); background: var(--ui-raised); color: var(--ui-ink); font: var(--ui-text-body); text-align: start; text-decoration: none; overflow-wrap: anywhere; }
+.ui-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-12); }
+.ui-card-title { color: var(--ui-ink); font: var(--ui-text-heading-2); }
+.ui-card-link {
+  cursor: pointer;
+
+  &:hover:not(:disabled) { background: linear-gradient(var(--ui-control) 0 0), var(--ui-raised); }
+  &:active:not(:disabled) { background: linear-gradient(var(--ui-control-hover) 0 0), var(--ui-raised); }
+  &:disabled { opacity: .5; cursor: default; }
+}
+
+/* Table: <div class="ui-table-box"><table class="ui-table">. data-align="end" is for numbers. */
+.ui-table-box { max-width: 100%; overflow-x: auto; border-radius: var(--ui-radius-field); }
+.ui-table {
+  width: 100%; border-collapse: collapse; color: var(--ui-ink); font: var(--ui-text-body); text-align: start;
+
+  th, td { padding: var(--ui-space-12); text-align: start; vertical-align: middle; }
+  th { color: var(--ui-muted); font: var(--ui-text-small-strong); white-space: nowrap; padding-block: var(--ui-space-8); }
+  tbody > tr { border-top: 1px solid var(--ui-line); }
+  [data-align=end] { text-align: end; font-variant-numeric: tabular-nums; }
+  .ui-table-pick { width: 44px; padding-inline-end: 0; }
+  tbody > tr[data-picks]:hover { background: var(--ui-control); }
+  tbody > tr[aria-selected=true] { background: var(--ui-accent-soft); }
+  tbody > tr[aria-selected=true][data-picks]:hover { background: var(--ui-accent-soft-hover); }
+  tbody > tr[aria-selected=true] .ui-muted { color: var(--ui-ink); }
+}
+.ui-table-caption { padding-bottom: var(--ui-space-12); color: var(--ui-ink); font: var(--ui-text-heading-2); text-align: start; }
+.ui-sort {
+  display: inline-flex; align-items: center; gap: var(--ui-space-4); min-height: 28px; margin: 0 calc(var(--ui-space-8) * -1); padding: var(--ui-space-4) var(--ui-space-8); border: 0; border-radius: var(--ui-space-8); background: none; color: inherit; font: inherit; cursor: pointer;
+
+  > .ui-icon { width: 14px; height: 14px; }
+  &:hover { background: var(--ui-control); color: var(--ui-ink); }
+  &:active { background: var(--ui-control-hover); color: var(--ui-ink); }
+}
+[aria-sort=ascending] > .ui-sort, [aria-sort=descending] > .ui-sort { color: var(--ui-ink); }
+
+/* List of rows. A row that does something holds one <a> or <button class="ui-row">. */
+.ui-list > li + li { border-top: 1px solid var(--ui-line); }
+.ui-row { display: flex; align-items: center; gap: var(--ui-space-12); width: 100%; min-height: 56px; padding: var(--ui-space-10) var(--ui-space-12); border: 0; background: none; color: var(--ui-ink); font: var(--ui-text-body); text-align: start; text-decoration: none; }
+.ui-row-text { display: flex; flex: 1; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.ui-row-title { font: var(--ui-text-body-strong); }
+.ui-row-detail { color: var(--ui-muted); font: var(--ui-text-small); }
+.ui-row-end { display: flex; align-items: center; gap: var(--ui-space-8); flex: none; }
+:is(a, button).ui-row {
+  border-radius: var(--ui-radius-field); cursor: pointer; transition: background-color var(--ui-duration-fast) var(--ui-ease);
+
+  &:hover:not(:disabled) { background: var(--ui-control); }
+  &:active:not(:disabled) { background: var(--ui-control-hover); .ui-row-detail { color: var(--ui-ink); } }
+  &[aria-current], &[aria-pressed=true] { background: var(--ui-accent-soft); .ui-row-detail { color: var(--ui-ink); } }
+  &:is([aria-current], [aria-pressed=true]):hover { background: var(--ui-accent-soft-hover); }
+  &:is([aria-current], [aria-pressed=true]):active { background: var(--ui-accent-soft-pressed); }
+  &:disabled { opacity: .5; cursor: default; }
+}
+
+/* Chip, with -accent, -green, -yellow, -red or -purple */
+.ui-chip { display: inline-flex; align-items: center; gap: var(--ui-space-6); width: fit-content; max-width: 100%; min-height: 24px; padding: var(--ui-space-4) var(--ui-space-10); border-radius: var(--ui-radius-control); background: var(--ui-control); color: var(--ui-ink); font: var(--ui-text-caption); }
+.ui-chip > .ui-icon { width: 14px; height: 14px; }
+.ui-chip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-chip-accent { background: var(--ui-accent-tint); color: var(--ui-accent-text); }
+.ui-chip-green { background: var(--ui-green-tint); color: var(--ui-green); }
+.ui-chip-yellow { background: var(--ui-yellow-tint); color: var(--ui-yellow); }
+.ui-chip-red { background: var(--ui-red-tint); color: var(--ui-red); }
+.ui-chip-purple { background: var(--ui-purple-tint); color: var(--ui-purple); }
+.ui-chip-remove {
+  display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin: calc(var(--ui-space-4) * -1) calc(var(--ui-space-10) * -1) calc(var(--ui-space-4) * -1) calc(var(--ui-space-4) * -1); padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer;
+
+  > .ui-icon { width: 14px; height: 14px; }
+  &:hover { background: var(--ui-control-hover); color: var(--ui-ink); }
+  &:active { background: var(--ui-control-pressed); color: var(--ui-ink); }
+}
+
+/* On something picked, one see-through colour on another would leave the words too faint. */
+:is([aria-selected=true], [aria-current], [aria-pressed=true]):not(.ui-tab) :is(.ui-chip:not([class*="ui-chip-"]), .ui-count) { background: var(--ui-page); }
+
+/* Avatar: a picture, or the first letters of a name */
+.ui-avatar { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--ui-radius-control); overflow: hidden; background: var(--ui-accent-tint); color: var(--ui-accent-text); font: var(--ui-text-caption); object-fit: cover; user-select: none; }
+.ui-avatar-small { width: 24px; height: 24px; font-size: 10px; }
+.ui-avatar-large { width: 48px; height: 48px; font: var(--ui-text-lead-strong); }
+
+/* Progress: <progress class="ui-progress" value="4" max="10">. Without a value the bar keeps moving. */
+.ui-progress {
+  display: block; width: 100%; height: 6px; border: 0; border-radius: 3px; overflow: hidden; background: var(--ui-control-pressed); appearance: none;
+
+  &::-webkit-progress-bar { background: none; }
+  &::-webkit-progress-value { border-radius: 3px; background: var(--ui-accent-fill); transition: inline-size var(--ui-duration-slow) var(--ui-ease); }
+  &::-moz-progress-bar { border-radius: 3px; background: var(--ui-accent-fill); }
+  &:indeterminate { background: linear-gradient(var(--ui-accent-fill) 0 0) 0 / 30% 100% no-repeat var(--ui-control-pressed); animation: ui-slide 1.6s ease-in-out infinite; }
+  &:indeterminate::-moz-progress-bar { background: none; }
+}
+.ui-progress-head { display: flex; justify-content: space-between; gap: var(--ui-space-12); margin-bottom: var(--ui-space-8); color: var(--ui-ink); font: var(--ui-text-small-strong); }
+@keyframes ui-slide { from { background-position: -45% 0; } to { background-position: 145% 0; } }
+
+/* The shape of something that is still loading */
+.ui-skeleton { display: block; width: 100%; height: 16px; border-radius: var(--ui-radius-check); background: var(--ui-control-hover); animation: ui-breathe 1.6s ease-in-out infinite; }
+@keyframes ui-breathe { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .ui-skeleton, .ui-progress:indeterminate { animation: none; } }
+
+/* Nothing here yet, or it didn't load */
+.ui-view { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ui-space-12); padding: var(--ui-space-32); border-radius: var(--ui-radius-panel); background: var(--ui-raised); color: var(--ui-ink); font: var(--ui-text-body); overflow-wrap: anywhere; }
+.ui-view > .ui-icon { width: 32px; height: 32px; color: var(--ui-accent-text); }
+.ui-view-error > .ui-icon { color: var(--ui-red); }
+.ui-view-title { color: var(--ui-ink); font: var(--ui-text-heading-1); }
+.ui-view-text { max-width: 60ch; color: var(--ui-muted); }
+.ui-view-actions { display: flex; flex-wrap: wrap; gap: var(--ui-space-8); margin-top: var(--ui-space-8); }
+
+/* Notice, with -green, -yellow or -red */
+.ui-notice { display: flex; align-items: flex-start; gap: var(--ui-space-12); padding: var(--ui-space-16) var(--ui-space-20); border-radius: var(--ui-radius-panel); background: var(--ui-accent-tint); color: var(--ui-ink); font: var(--ui-text-body); overflow-wrap: anywhere; }
+.ui-notice > .ui-icon { height: 24px; color: var(--ui-accent-text); }
+.ui-notice-text { flex: 1; min-width: 0; }
+.ui-notice-title { font: var(--ui-text-body-strong); }
+.ui-notice-actions { display: flex; align-items: center; gap: var(--ui-space-8); flex: none; align-self: center; margin-block: calc(var(--ui-space-8) * -1); }
+.ui-notice-green { background: var(--ui-green-tint); > .ui-icon { color: var(--ui-green); } }
+.ui-notice-yellow { background: var(--ui-yellow-tint); > .ui-icon { color: var(--ui-yellow); } }
+.ui-notice-red { background: var(--ui-red-tint); > .ui-icon { color: var(--ui-red); } }
+
+/* Names and values: <dl class="ui-keyvalue"><div><dt>…</dt><dd>…</dd></div></dl> */
+.ui-keyvalue { color: var(--ui-ink); font: var(--ui-text-body); }
+.ui-keyvalue > div { display: flex; gap: var(--ui-space-16); padding: var(--ui-space-12) 0; }
+.ui-keyvalue > div + div { border-top: 1px solid var(--ui-line); }
+.ui-keyvalue dt { flex: none; width: 160px; color: var(--ui-muted); }
+.ui-keyvalue dd { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .ui-keyvalue > div { flex-direction: column; gap: var(--ui-space-2); } }

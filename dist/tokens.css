@@ -1,0 +1,197 @@
+/* Built from tokens/ and src/ by scripts/build.mjs. Change those, not this file. */
+/* Light or dark follows the computer, unless data-theme="light" or data-theme="dark" is set on the page or on a part of it. */
+:root { color-scheme: light dark; }
+[data-theme=light] { color-scheme: light; }
+[data-theme=dark] { color-scheme: dark; }
+
+:root {
+  --ui-font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-font-code: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ui-radius-control: 99px;
+  --ui-radius-field: 12px;
+  --ui-radius-panel: 20px;
+  --ui-radius-check: 6px;
+  --ui-space-2: 2px;
+  --ui-space-4: 4px;
+  --ui-space-6: 6px;
+  --ui-space-8: 8px;
+  --ui-space-10: 10px;
+  --ui-space-12: 12px;
+  --ui-space-16: 16px;
+  --ui-space-20: 20px;
+  --ui-space-24: 24px;
+  --ui-space-32: 32px;
+  --ui-space-40: 40px;
+  --ui-space-48: 48px;
+  --ui-height-small: 32px;
+  --ui-height-choice: 36px;
+  --ui-height-control: 40px;
+  --ui-height-field: 44px;
+  --ui-page: light-dark(#ffffff, #1e1e2e);
+  --ui-card: light-dark(#ffffff, #181825);
+  --ui-raised: light-dark(#f1f4fb, #252536);
+  --ui-float: light-dark(#ffffff, #252536);
+  --ui-inverse: light-dark(#0e1526, #cdd6f4);
+  --ui-scrim: light-dark(rgb(0 0 0 / 40%), rgb(0 0 0 / 60%));
+  --ui-shadow-far: light-dark(rgb(14 21 38 / 16%), rgb(0 0 0 / 45%));
+  --ui-shadow-near: light-dark(rgb(14 21 38 / 8%), rgb(0 0 0 / 30%));
+  --ui-ink: light-dark(#0e1526, #cdd6f4);
+  --ui-muted: light-dark(#56607a, #a6adc8);
+  --ui-on-accent: light-dark(#ffffff, #11111b);
+  --ui-on-inverse: light-dark(#ffffff, #11111b);
+  --ui-control: light-dark(rgb(59 74 117 / 9%), rgb(205 214 244 / 8%));
+  --ui-control-hover: light-dark(rgb(59 74 117 / 15%), rgb(205 214 244 / 13%));
+  --ui-control-pressed: light-dark(rgb(59 74 117 / 21%), rgb(205 214 244 / 18%));
+  --ui-line: light-dark(#e3e7f0, #313244);
+  --ui-line-strong: light-dark(#c3c9d2, #45475a);
+  --ui-line-control: light-dark(#7b86a0, #9399b2);
+  --ui-green: light-dark(#166534, #a6e3a1);
+  --ui-green-tint: light-dark(#ecf8f1, #293034);
+  --ui-yellow: light-dark(#92400e, #f9e2af);
+  --ui-yellow-tint: light-dark(#fef5e7, #333036);
+  --ui-red: light-dark(#b91c1c, #f38ba8);
+  --ui-red-tint: light-dark(#fbf1f1, #35283a);
+  --ui-red-hover: light-dark(#f6dfdf, #453145);
+  --ui-red-pressed: light-dark(#f1d3d3, #4d364b);
+  --ui-purple: light-dark(#7c3aed, #cba6f7);
+  --ui-purple-tint: light-dark(#f5effe, #2e2a45);
+  --ui-chart-1: light-dark(#257de0, #338ced);
+  --ui-chart-2: light-dark(#f47230, #e76624);
+  --ui-chart-3: light-dark(#00b894, #00a888);
+  --ui-chart-4: light-dark(#f2a600, #d28e05);
+  --ui-chart-5: light-dark(#ee7fac, #e24d8b);
+  --ui-chart-6: light-dark(#008a17, #0aac23);
+  --ui-chart-7: light-dark(#6a4ce2, #9887ef);
+  --ui-chart-8: light-dark(#ec4647, #eb6263);
+  --ui-shadow-float: 0 12px 32px var(--ui-shadow-far), 0 2px 6px var(--ui-shadow-near);
+  --ui-layer-sticky: 10;
+  --ui-layer-menu: 20;
+  --ui-layer-dialog: 30;
+  --ui-layer-toast: 40;
+  --ui-duration-fast: 120ms;
+  --ui-duration-slow: 240ms;
+  --ui-ease: cubic-bezier(.2, 0, 0, 1);
+  --ui-text-display: 500 56px/73px var(--ui-font);
+  --ui-text-title: 500 40px/48px var(--ui-font);
+  --ui-text-heading-1: 500 24px/32px var(--ui-font);
+  --ui-text-heading-2: 600 18px/26px var(--ui-font);
+  --ui-text-lead: 400 16px/24px var(--ui-font);
+  --ui-text-lead-strong: 600 16px/24px var(--ui-font);
+  --ui-text-body: 400 15px/24px var(--ui-font);
+  --ui-text-body-strong: 600 15px/24px var(--ui-font);
+  --ui-text-meta: 400 14px/20px var(--ui-font);
+  --ui-text-meta-strong: 600 14px/20px var(--ui-font);
+  --ui-text-small: 400 13px/20px var(--ui-font);
+  --ui-text-small-strong: 600 13px/20px var(--ui-font);
+  --ui-text-caption: 500 12px/16px var(--ui-font);
+  --ui-text-code: 400 13px/20px var(--ui-font-code);
+}
+
+@media (prefers-reduced-motion: reduce) { :root { --ui-duration-fast: 0ms; --ui-duration-slow: 0ms; } }
+
+:root, [data-accent=electric] {
+  --ui-brand-main: #2457ff;
+  --ui-brand-hover: #1a45db;
+  --ui-brand-pressed: #1436ad;
+  --ui-brand-tint: #e3eaff;
+  --ui-brand-dark: #5f8bff;
+  --ui-brand-dark-text: #779cff;
+  --ui-brand-dark-tint: #262b47;
+  --ui-brand-dark-hover: #779cff;
+  --ui-brand-dark-pressed: #94b1ff;
+}
+
+[data-accent=azure] {
+  --ui-brand-main: #0b6be6;
+  --ui-brand-hover: #0957bd;
+  --ui-brand-pressed: #074493;
+  --ui-brand-tint: #e0eeff;
+  --ui-brand-dark: #4f9dff;
+  --ui-brand-dark-text: #69acff;
+  --ui-brand-dark-tint: #242d47;
+  --ui-brand-dark-hover: #69acff;
+  --ui-brand-dark-pressed: #8bbfff;
+}
+
+[data-accent=ocean] {
+  --ui-brand-main: #0a6a9c;
+  --ui-brand-hover: #08557d;
+  --ui-brand-pressed: #064160;
+  --ui-brand-tint: #ddf0f8;
+  --ui-brand-dark: #45b0e6;
+  --ui-brand-dark-text: #61bcea;
+  --ui-brand-dark-tint: #233044;
+  --ui-brand-dark-hover: #61bcea;
+  --ui-brand-dark-pressed: #85cbef;
+}
+
+[data-accent=violet] {
+  --ui-brand-main: #6b3fe0;
+  --ui-brand-hover: #5730bd;
+  --ui-brand-pressed: #432495;
+  --ui-brand-tint: #ece6fc;
+  --ui-brand-dark: #a288ff;
+  --ui-brand-dark-text: #b09aff;
+  --ui-brand-dark-tint: #2e2b47;
+  --ui-brand-dark-hover: #b09aff;
+  --ui-brand-dark-pressed: #c2b1ff;
+}
+
+[data-accent=rose] {
+  --ui-brand-main: #c2185b;
+  --ui-brand-hover: #a0134b;
+  --ui-brand-pressed: #7e0e3a;
+  --ui-brand-tint: #fce4ed;
+  --ui-brand-dark: #f2699c;
+  --ui-brand-dark-text: #f480ab;
+  --ui-brand-dark-tint: #37273b;
+  --ui-brand-dark-hover: #f480ab;
+  --ui-brand-dark-pressed: #f79cbe;
+}
+
+[data-accent=black] {
+  --ui-brand-main: #0a0a0c;
+  --ui-brand-hover: #2a2b31;
+  --ui-brand-pressed: #44464f;
+  --ui-brand-tint: #e6e7eb;
+  --ui-brand-dark: #ffffff;
+  --ui-brand-dark-text: #ffffff;
+  --ui-brand-dark-tint: #393947;
+  --ui-brand-dark-hover: #dcdde3;
+  --ui-brand-dark-pressed: #c3c5ce;
+}
+
+/* --ui-brand-… are the accent itself; --ui-accent-… say what it is used for. Worked out from the accent above, so a project only sets the --ui-brand-… colours it wants to change. */
+:root, [data-accent] {
+  --ui-brand-soft: color-mix(in srgb, var(--ui-brand-main) 18%, transparent);
+  --ui-brand-soft-hover: color-mix(in srgb, var(--ui-brand-main) 24%, transparent);
+  --ui-brand-soft-pressed: color-mix(in srgb, var(--ui-brand-main) 30%, transparent);
+  --ui-brand-dark-soft: color-mix(in srgb, var(--ui-brand-dark) 20%, transparent);
+  --ui-brand-dark-soft-hover: color-mix(in srgb, var(--ui-brand-dark) 25%, transparent);
+  --ui-brand-dark-soft-pressed: color-mix(in srgb, var(--ui-brand-dark) 15%, transparent);
+  --ui-accent-text: light-dark(var(--ui-brand-hover), var(--ui-brand-dark-text));
+  --ui-inverse-accent: light-dark(var(--ui-brand-dark-text), var(--ui-brand-hover));
+  --ui-accent-fill: light-dark(var(--ui-brand-main), var(--ui-brand-dark));
+  --ui-accent-hover: light-dark(var(--ui-brand-hover), var(--ui-brand-dark-hover));
+  --ui-accent-pressed: light-dark(var(--ui-brand-pressed), var(--ui-brand-dark-pressed));
+  --ui-accent-tint: light-dark(var(--ui-brand-tint), var(--ui-brand-dark-tint));
+  --ui-accent-soft: light-dark(var(--ui-brand-soft), var(--ui-brand-dark-soft));
+  --ui-accent-soft-hover: light-dark(var(--ui-brand-soft-hover), var(--ui-brand-dark-soft-hover));
+  --ui-accent-soft-pressed: light-dark(var(--ui-brand-soft-pressed), var(--ui-brand-dark-soft-pressed));
+}
+
+.ui-text-display { margin: 0; color: var(--ui-ink); font: var(--ui-text-display); letter-spacing: -0.03em; }
+.ui-text-title { margin: 0; color: var(--ui-ink); font: var(--ui-text-title); letter-spacing: normal; }
+.ui-text-heading-1 { margin: 0; color: var(--ui-ink); font: var(--ui-text-heading-1); letter-spacing: normal; }
+.ui-text-heading-2 { margin: 0; color: var(--ui-ink); font: var(--ui-text-heading-2); letter-spacing: normal; }
+.ui-text-lead { margin: 0; color: var(--ui-ink); font: var(--ui-text-lead); letter-spacing: normal; }
+.ui-text-lead-strong { margin: 0; color: var(--ui-ink); font: var(--ui-text-lead-strong); letter-spacing: normal; }
+.ui-text-body { margin: 0; color: var(--ui-ink); font: var(--ui-text-body); letter-spacing: normal; }
+.ui-text-body-strong { margin: 0; color: var(--ui-ink); font: var(--ui-text-body-strong); letter-spacing: normal; }
+.ui-text-meta { margin: 0; color: var(--ui-ink); font: var(--ui-text-meta); letter-spacing: normal; }
+.ui-text-meta-strong { margin: 0; color: var(--ui-ink); font: var(--ui-text-meta-strong); letter-spacing: normal; }
+.ui-text-small { margin: 0; color: var(--ui-ink); font: var(--ui-text-small); letter-spacing: normal; }
+.ui-text-small-strong { margin: 0; color: var(--ui-ink); font: var(--ui-text-small-strong); letter-spacing: normal; }
+.ui-text-caption { margin: 0; color: var(--ui-ink); font: var(--ui-text-caption); letter-spacing: normal; }
+.ui-text-code { margin: 0; color: var(--ui-ink); font: var(--ui-text-code); letter-spacing: normal; }
+.ui-muted { color: var(--ui-muted); }

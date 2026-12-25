@@ -1,0 +1,77 @@
+# Unlined
+
+A design system whose controls have a soft background instead of an outline. 42 controls, as plain CSS classes and as React components, in light, dark and six accent colours.
+
+![The same page in light and dark: a side menu, a search box, a table with a picked row, and page numbers](docs/images/hero.png)
+
+- **Works anywhere.** One CSS file, no build step needed. Use it from plain HTML, Vue or anything else that makes HTML.
+- **React when you want it.** Typed components with keyboard support, no dependencies besides React.
+- **Yours in a few lines.** Accent, corners and font are CSS variables.
+- **Checked by tests.** Contrast in every theme and accent, keyboard use, target sizes, and accessibility rules (axe).
+
+## Install
+
+```bash
+npm install unlined
+```
+
+## Your first control
+
+**React** (19 or later):
+
+```tsx
+import 'unlined/base.css';   // page background and text. Leave it out if your page has its own
+import 'unlined/styles.css'; // colours, font, icons and controls
+import { Button, Field, TextBox } from 'unlined';
+
+export default function App() {
+  return (
+    <form>
+      <Field label="Email" hint="Used for receipts."><TextBox type="email" /></Field>
+      <Button kind="primary" type="submit">Save changes</Button>
+    </form>
+  );
+}
+```
+
+**Plain HTML**, or any other framework:
+
+```html
+<link rel="stylesheet" href="node_modules/unlined/dist/base.css" />
+<link rel="stylesheet" href="node_modules/unlined/dist/styles.css" />
+
+<div class="ui-field">
+  <label class="ui-label" for="email">Email</label>
+  <input class="ui-input" id="email" type="email" />
+</div>
+<button class="ui-button ui-button-primary">Save changes</button>
+```
+
+## Make it yours
+
+```html
+<html data-theme="dark" data-accent="rose">
+```
+
+```css
+:root {
+  --ui-radius-control: 8px;
+  --ui-font: "Inter", system-ui, sans-serif;
+}
+```
+
+## Docs
+
+| Page | What is in it |
+|---|---|
+| [Getting started](docs/getting-started.md) | Vite, Next.js, Vue, plain HTML, and use beside Tailwind or Bootstrap |
+| [Controls](docs/controls.md) | Every control, in React and in HTML |
+| [Theming](docs/theming.md) | Light and dark, accents, your own colours, corners and font |
+| [Accessibility and browsers](docs/accessibility.md) | What is tested, what is not, and what is left to you |
+| [Contributing](CONTRIBUTING.md) | Run the gallery, the tests and the build |
+
+[examples/plain.html](examples/plain.html) is a whole page without any framework.
+
+## Licence
+
+[MIT](LICENSE). The font, the icons and the dark colours come from other open projects: see [THIRD-PARTY.md](THIRD-PARTY.md).
