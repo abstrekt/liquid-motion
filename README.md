@@ -16,6 +16,32 @@ A design system whose controls have a soft background instead of an outline. 43 
 npm install unlined
 ```
 
+Or straight from GitHub. npm 12 asks for `--allow-git=root` for any package that doesn't come from npm:
+
+```bash
+npm install --allow-git=root git+https://github.com/abstrekt/unlined.git
+```
+
+## The package
+
+| | |
+|---|---|
+| npm | [unlined](https://www.npmjs.com/package/unlined) |
+| Version | 0.3.0, see [what changed](CHANGELOG.md) |
+| Needs | Nothing for the CSS. React 19 for the React controls |
+| Types | Included |
+| Download | About 140 kB, fonts and icons included |
+| Licence | MIT |
+
+| Import | What you get |
+|---|---|
+| `unlined` | The React controls |
+| `unlined/styles.css` | Colours, font, icons and every control |
+| `unlined/base.css` | Page background, text and box sizes |
+| `unlined/motion` | `startMotion()`, for pages without React |
+| `unlined/tokens.css`, `icons.css`, `fonts.css` | Parts of `styles.css`, one by one |
+| `unlined/tokens.json` | The colours, sizes and text styles as data |
+
 ## Your first control
 
 **React** (19 or later):
