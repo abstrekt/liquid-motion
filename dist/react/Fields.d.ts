@@ -2,11 +2,11 @@ import { type ReactNode } from 'react';
 import { type Props } from './shared.ts';
 import { type OnValue } from './TextBox.tsx';
 /** Escape or the cross empties it. */
-export declare function Search({ label, clearLabel, className, onChange, onValue, onKeyDown, ...rest }: Props<'input', OnValue & {
+export declare function Search({ ref: given, label, clearLabel, className, onChange, onValue, onKeyDown, ...rest }: Props<'input', OnValue & {
     label?: string;
     clearLabel?: string;
 }>): import("react").JSX.Element;
-export declare function NumberBox({ className, onChange, onValue, lessLabel, moreLabel, ...rest }: Props<'input', {
+export declare function NumberBox({ ref: given, className, onChange, onValue, lessLabel, moreLabel, ...rest }: Props<'input', {
     onValue?: (value: number | null) => void;
     lessLabel?: string;
     moreLabel?: string;

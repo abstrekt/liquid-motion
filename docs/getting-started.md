@@ -67,7 +67,16 @@ Link the two files. [examples/plain.html](../examples/plain.html) shows a form, 
 
 Every class starts with `ui-` and every variable with `--ui-`, so names don't clash. The controls keep their size, spacing and colours whether your page's reset loads before or after. That was checked with Tailwind 3 and 4, Bootstrap 5 and modern-normalize.
 
-To change one control, add your own class. Load your CSS after `styles.css`:
+**Order matters for your own changes.** Load `styles.css` first and your CSS after it. Then a single class of yours, such as `.wide-on-phone`, wins over the package. The other way round, the package wins. If you use `@layer`, put the package in a layer below yours:
+
+```css
+@layer package, app;
+@import 'unlined/styles.css' layer(package);
+```
+
+Then put all your own CSS in layers too. A rule outside every layer, even a plain `button { … }`, wins over the whole package.
+
+To change one control, add your own class:
 
 ```tsx
 <Button className="wide-on-phone">Save</Button>

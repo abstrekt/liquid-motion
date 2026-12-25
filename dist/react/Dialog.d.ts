@@ -1,4 +1,4 @@
-import { type FormEvent, type ReactNode } from 'react';
+import { type FormEvent, type ReactNode, type Ref } from 'react';
 import { type Props } from './shared.ts';
 type Open = {
     open: boolean;
@@ -6,8 +6,8 @@ type Open = {
     onClose: () => void;
 };
 /** Opens and closes a <dialog> with `open`. The browser keeps the focus inside, and gives it back afterwards. */
-export declare function useDialog({ open, onClose }: Open): {
-    ref: import("react").RefObject<HTMLDialogElement | null>;
+export declare function useDialog({ open, onClose }: Open, given?: Ref<HTMLDialogElement>): {
+    ref: (el: HTMLDialogElement | null) => () => void;
     onCancel: (e: {
         preventDefault: () => void;
         target: unknown;
@@ -21,7 +21,7 @@ export declare function pressedOutside(e: {
     clientY: number;
 }): boolean;
 /** A question over the page. With `onSubmit` it is a form, so Enter sends it. */
-export declare function Dialog({ open, onClose, closeOutside, title, actions, wide, onSubmit, className, children, ...rest }: Props<'dialog', Open & {
+export declare function Dialog({ ref, open, onClose, closeOutside, title, actions, wide, onSubmit, className, children, ...rest }: Props<'dialog', Open & {
     title: ReactNode;
     actions?: ReactNode;
     wide?: boolean;

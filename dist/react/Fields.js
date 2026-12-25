@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { Icon } from './Icon.js';
 import { IconButton } from './IconButton.js';
 import { useRow, useRowLabel } from './Field.js';
+import { useBothRefs } from './refs.js';
 import { cx } from './shared.js';
 import { changed } from './TextBox.js';
 /** Sets a box the way typing does, so React and the form both notice. */
@@ -12,20 +13,20 @@ function type(input, value) {
     input.dispatchEvent(new Event('input', { bubbles: true }));
 }
 /** Escape or the cross empties it. */
-export function Search({ label = 'Search', clearLabel = 'Clear', className, onChange, onValue, onKeyDown, ...rest }) {
-    const ref = useRef(null), [own, setOwn] = useState(String(rest.defaultValue ?? ''));
+export function Search({ ref: given, label = 'Search', clearLabel = 'Clear', className, onChange, onValue, onKeyDown, ...rest }) {
+    const ref = useRef(null), both = useBothRefs(ref, given), [own, setOwn] = useState(String(rest.defaultValue ?? ''));
     const full = rest.value === undefined ? own !== '' : rest.value !== '';
     const clear = () => { type(ref.current, ''); ref.current.focus(); };
-    return (_jsxs("span", { className: cx('ui-search', className), children: [_jsx("input", { type: "search", placeholder: label, "aria-label": label, ...rest, ref: ref, onChange: changed(onChange, (v) => { setOwn(v); onValue?.(v); }), onKeyDown: (e) => { onKeyDown?.(e); if (e.key === 'Escape' && full) {
+    return (_jsxs("span", { className: cx('ui-search', className), children: [_jsx("input", { type: "search", placeholder: label, "aria-label": label, ...rest, ref: both, onChange: changed(onChange, (v) => { setOwn(v); onValue?.(v); }), onKeyDown: (e) => { onKeyDown?.(e); if (e.key === 'Escape' && full) {
                     e.preventDefault();
                     clear();
                 } } }), full && !rest.disabled && _jsx(IconButton, { icon: "x", label: clearLabel, size: "small", onClick: clear })] }));
 }
-export function NumberBox({ className, onChange, onValue, lessLabel = 'Less', moreLabel = 'More', ...rest }) {
-    const ref = useRef(null), row = useRow(rest);
+export function NumberBox({ ref: given, className, onChange, onValue, lessLabel = 'Less', moreLabel = 'More', ...rest }) {
+    const ref = useRef(null), both = useBothRefs(ref, given), row = useRow(rest);
     const step = (way) => { ref.current[way](); ref.current.dispatchEvent(new Event('input', { bubbles: true })); };
     // The arrow keys do the same as these buttons, so Tab goes past them.
-    return (_jsxs("span", { className: cx('ui-number', className), children: [_jsx("input", { type: "number", ...rest, ...row, ref: ref, onChange: (e) => { onChange?.(e); onValue?.(e.currentTarget.value === '' ? null : e.currentTarget.valueAsNumber); } }), _jsx(IconButton, { icon: "minus", label: lessLabel, size: "small", tabIndex: -1, disabled: rest.disabled, onClick: () => step('stepDown') }), _jsx(IconButton, { icon: "plus", label: moreLabel, size: "small", tabIndex: -1, disabled: rest.disabled, onClick: () => step('stepUp') })] }));
+    return (_jsxs("span", { className: cx('ui-number', className), children: [_jsx("input", { type: "number", ...rest, ...row, ref: both, onChange: (e) => { onChange?.(e); onValue?.(e.currentTarget.value === '' ? null : e.currentTarget.valueAsNumber); } }), _jsx(IconButton, { icon: "minus", label: lessLabel, size: "small", tabIndex: -1, disabled: rest.disabled, onClick: () => step('stepDown') }), _jsx(IconButton, { icon: "plus", label: moreLabel, size: "small", tabIndex: -1, disabled: rest.disabled, onClick: () => step('stepUp') })] }));
 }
 /** The browser's own date box. The value is always 'YYYY-MM-DD'; what it shows follows the reader's language. */
 export function DateBox({ className, onChange, onValue, ...rest }) {

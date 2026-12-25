@@ -23,9 +23,9 @@ type CheckProps = Props<'input', {
     onValue?: (on: boolean) => void;
 }>;
 /** `partly` is the third state, for "some of these". */
-export declare const Checkbox: ({ className, partly, ...rest }: CheckProps & {
+export declare function Checkbox({ ref: given, className, partly, ...rest }: CheckProps & {
     partly?: boolean;
-}) => import("react").JSX.Element;
+}): import("react").JSX.Element;
 /** For something that takes effect at once. In a form that is sent, use a Checkbox. */
 export declare const Switch: ({ className, ...rest }: CheckProps) => import("react").JSX.Element;
 /** One of a few, one under the other, with room for a hint each. */

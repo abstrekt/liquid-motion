@@ -1,5 +1,13 @@
 # Changes
 
+## 0.3.1
+
+Fixed:
+
+- A `ref` given to `Search`, `NumberBox`, `Combobox`, `Checkbox`, `Dialog`, `SideSheet` or `Popover` was dropped.
+
+The guide now says in which order to load your own CSS.
+
 ## 0.3.0
 
 New:

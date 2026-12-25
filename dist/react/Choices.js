@@ -1,8 +1,9 @@
 'use client';
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useRow, useRowLabel } from './Field.js';
 import { Steady } from './Icon.js';
+import { useBothRefs } from './refs.js';
 import { cx } from './shared.js';
 function usePick(value, first, onValue) {
     const [own, setOwn] = useState(first);
@@ -37,8 +38,12 @@ function Check({ label, hint, onValue, onChange, className, ...rest }) {
     return (_jsxs("label", { className: "ui-check", children: [_jsx("input", { type: "checkbox", "aria-labelledby": hint ? `${id}-name` : undefined, "aria-describedby": hint ? id : undefined, ...rest, onChange: (e) => { onChange?.(e); onValue?.(e.currentTarget.checked); }, className: className }), _jsxs("span", { className: "ui-check-text", children: [_jsx("span", { id: `${id}-name`, children: label }), hint && _jsx("span", { className: "ui-hint", id: id, children: hint })] })] }));
 }
 /** `partly` is the third state, for "some of these". */
-export const Checkbox = ({ className, partly = false, ...rest }) => _jsx(Check, { ...rest, ref: (el) => { if (el)
-        el.indeterminate = partly; }, className: cx('ui-checkbox', className) });
+export function Checkbox({ ref: given, className, partly = false, ...rest }) {
+    const ref = useRef(null);
+    // The browser drops this mark whenever the box is pressed, so it is set after every change.
+    useEffect(() => { ref.current.indeterminate = partly; });
+    return _jsx(Check, { ...rest, ref: useBothRefs(ref, given), className: cx('ui-checkbox', className) });
+}
 /** For something that takes effect at once. In a form that is sent, use a Checkbox. */
 export const Switch = ({ className, ...rest }) => _jsx(Check, { ...rest, role: "switch", className: cx('ui-switch', className) });
 /** One of a few, one under the other, with room for a hint each. */

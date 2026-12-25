@@ -1,7 +1,8 @@
 'use client';
-import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useRow, useRowLabel } from './Field.tsx';
 import { Steady } from './Icon.tsx';
+import { useBothRefs } from './refs.ts';
 import { cx, type Props } from './shared.ts';
 import type { Option } from './Fields.tsx';
 
@@ -54,7 +55,12 @@ function Check({ label, hint, onValue, onChange, className, ...rest }: CheckProp
   );
 }
 /** `partly` is the third state, for "some of these". */
-export const Checkbox = ({ className, partly = false, ...rest }: CheckProps & { partly?: boolean }) => <Check {...rest} ref={(el: HTMLInputElement | null) => { if (el) el.indeterminate = partly; }} className={cx('ui-checkbox', className)} />;
+export function Checkbox({ ref: given, className, partly = false, ...rest }: CheckProps & { partly?: boolean }) {
+  const ref = useRef<HTMLInputElement>(null);
+  // The browser drops this mark whenever the box is pressed, so it is set after every change.
+  useEffect(() => { ref.current!.indeterminate = partly; });
+  return <Check {...rest} ref={useBothRefs(ref, given)} className={cx('ui-checkbox', className)} />;
+}
 /** For something that takes effect at once. In a form that is sent, use a Checkbox. */
 export const Switch = ({ className, ...rest }: CheckProps) => <Check {...rest} role="switch" className={cx('ui-switch', className)} />;
 

@@ -3,6 +3,7 @@ import { useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import { Icon } from './Icon.tsx';
 import { IconButton } from './IconButton.tsx';
 import { useRow, useRowLabel } from './Field.tsx';
+import { useBothRefs } from './refs.ts';
 import { cx, type Props } from './shared.ts';
 import { changed, type OnValue } from './TextBox.tsx';
 
@@ -13,26 +14,26 @@ function type(input: HTMLInputElement, value: string) {
 }
 
 /** Escape or the cross empties it. */
-export function Search({ label = 'Search', clearLabel = 'Clear', className, onChange, onValue, onKeyDown, ...rest }: Props<'input', OnValue & { label?: string; clearLabel?: string }>) {
-  const ref = useRef<HTMLInputElement>(null), [own, setOwn] = useState(String(rest.defaultValue ?? ''));
+export function Search({ ref: given, label = 'Search', clearLabel = 'Clear', className, onChange, onValue, onKeyDown, ...rest }: Props<'input', OnValue & { label?: string; clearLabel?: string }>) {
+  const ref = useRef<HTMLInputElement>(null), both = useBothRefs(ref, given), [own, setOwn] = useState(String(rest.defaultValue ?? ''));
   const full = rest.value === undefined ? own !== '' : rest.value !== '';
   const clear = () => { type(ref.current!, ''); ref.current!.focus(); };
   return (
     <span className={cx('ui-search', className)}>
-      <input type="search" placeholder={label} aria-label={label} {...rest} ref={ref} onChange={changed(onChange, (v) => { setOwn(v); onValue?.(v); })}
+      <input type="search" placeholder={label} aria-label={label} {...rest} ref={both} onChange={changed(onChange, (v) => { setOwn(v); onValue?.(v); })}
         onKeyDown={(e) => { onKeyDown?.(e); if (e.key === 'Escape' && full) { e.preventDefault(); clear(); } }} />
       {full && !rest.disabled && <IconButton icon="x" label={clearLabel} size="small" onClick={clear} />}
     </span>
   );
 }
 
-export function NumberBox({ className, onChange, onValue, lessLabel = 'Less', moreLabel = 'More', ...rest }: Props<'input', { /** Gets the number, or null when the box is empty. */ onValue?: (value: number | null) => void; lessLabel?: string; moreLabel?: string }>) {
-  const ref = useRef<HTMLInputElement>(null), row = useRow(rest);
+export function NumberBox({ ref: given, className, onChange, onValue, lessLabel = 'Less', moreLabel = 'More', ...rest }: Props<'input', { /** Gets the number, or null when the box is empty. */ onValue?: (value: number | null) => void; lessLabel?: string; moreLabel?: string }>) {
+  const ref = useRef<HTMLInputElement>(null), both = useBothRefs(ref, given), row = useRow(rest);
   const step = (way: 'stepUp' | 'stepDown') => { ref.current![way](); ref.current!.dispatchEvent(new Event('input', { bubbles: true })); };
   // The arrow keys do the same as these buttons, so Tab goes past them.
   return (
     <span className={cx('ui-number', className)}>
-      <input type="number" {...rest} {...row} ref={ref} onChange={(e) => { onChange?.(e); onValue?.(e.currentTarget.value === '' ? null : e.currentTarget.valueAsNumber); }} />
+      <input type="number" {...rest} {...row} ref={both} onChange={(e) => { onChange?.(e); onValue?.(e.currentTarget.value === '' ? null : e.currentTarget.valueAsNumber); }} />
       <IconButton icon="minus" label={lessLabel} size="small" tabIndex={-1} disabled={rest.disabled} onClick={() => step('stepDown')} />
       <IconButton icon="plus" label={moreLabel} size="small" tabIndex={-1} disabled={rest.disabled} onClick={() => step('stepUp')} />
     </span>

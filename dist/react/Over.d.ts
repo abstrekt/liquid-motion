@@ -2,7 +2,7 @@ import { type CSSProperties, type FormEvent, type ReactElement, type ReactNode }
 import { type IconLike } from './Icon.tsx';
 import { type Props } from './shared.ts';
 /** A panel at the right edge, for details or a long form. A press outside closes it unless `closeOutside` is false. */
-export declare function SideSheet({ open, onClose, closeOutside, title, actions, onSubmit, closeLabel, className, children, ...rest }: Props<'dialog', {
+export declare function SideSheet({ ref, open, onClose, closeOutside, title, actions, onSubmit, closeLabel, className, children, ...rest }: Props<'dialog', {
     open: boolean;
     onClose: () => void;
     closeOutside?: boolean;
@@ -34,7 +34,7 @@ export declare function Menu({ trigger, items, side, 'aria-label': label }: {
     'aria-label': string;
 }): import("react").JSX.Element;
 /** Anything that opens next to a button. `children` can be a function that gets `close`. */
-export declare function Popover({ trigger, title, side, width, className, style, 'aria-label': label, children, ...rest }: Props<'div', {
+export declare function Popover({ ref, trigger, title, side, width, className, style, 'aria-label': label, children, ...rest }: Props<'div', {
     trigger: Trigger;
     title?: ReactNode;
     side?: 'end'; /** 340 pixels unless you say so. It never gets wider than the window. */

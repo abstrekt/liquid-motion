@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useId, useLayoutEffect, useRef, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, type FormEvent, type ReactNode, type Ref } from 'react';
+import { useBothRefs } from './refs.ts';
 import { cx, type Props } from './shared.ts';
 
 type Open = {
@@ -8,8 +9,8 @@ type Open = {
   onClose: () => void;
 };
 /** Opens and closes a <dialog> with `open`. The browser keeps the focus inside, and gives it back afterwards. */
-export function useDialog({ open, onClose }: Open) {
-  const ref = useRef<HTMLDialogElement>(null);
+export function useDialog({ open, onClose }: Open, given?: Ref<HTMLDialogElement>) {
+  const ref = useRef<HTMLDialogElement>(null), both = useBothRefs(ref, given);
   useEffect(() => {
     const dialog = ref.current!;
     if (open && !dialog.open) dialog.showModal();
@@ -17,7 +18,7 @@ export function useDialog({ open, onClose }: Open) {
   }, [open]);
   // Taken off the page while it is open, it must also give the focus back. A plain effect would be too late: the element is gone by then.
   useLayoutEffect(() => { const dialog = ref.current!; return () => dialog.close(); }, []);
-  return { ref, onCancel: (e: { preventDefault: () => void; target: unknown; currentTarget: unknown }) => { if (e.target !== e.currentTarget) return; e.preventDefault(); onClose(); } };
+  return { ref: both, onCancel: (e: { preventDefault: () => void; target: unknown; currentTarget: unknown }) => { if (e.target !== e.currentTarget) return; e.preventDefault(); onClose(); } };
 }
 export function pressedOutside(e: { target: EventTarget; currentTarget: HTMLElement; clientX: number; clientY: number }) {
   if (e.target !== e.currentTarget) return false;
@@ -26,9 +27,9 @@ export function pressedOutside(e: { target: EventTarget; currentTarget: HTMLElem
 }
 
 /** A question over the page. With `onSubmit` it is a form, so Enter sends it. */
-export function Dialog({ open, onClose, closeOutside, title, actions, wide, onSubmit, className, children, ...rest }: Props<'dialog', Open & { title: ReactNode; actions?: ReactNode; wide?: boolean; closeOutside?: boolean; onSubmit?: (e: FormEvent<HTMLFormElement>) => void }>) {
+export function Dialog({ ref, open, onClose, closeOutside, title, actions, wide, onSubmit, className, children, ...rest }: Props<'dialog', Open & { title: ReactNode; actions?: ReactNode; wide?: boolean; closeOutside?: boolean; onSubmit?: (e: FormEvent<HTMLFormElement>) => void }>) {
   const id = useId();
-  const dialog = useDialog({ open, onClose });
+  const dialog = useDialog({ open, onClose }, ref);
   const inside = (
     <>
       <h2 className="ui-dialog-title" id={id}>{title}</h2>

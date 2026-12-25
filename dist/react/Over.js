@@ -4,21 +4,22 @@ import { cloneElement, createContext, use, useCallback, useEffect, useId, useRef
 import { pressedOutside, useDialog } from './Dialog.js';
 import { Icon, showIcon } from './Icon.js';
 import { IconButton } from './IconButton.js';
+import { useBothRefs } from './refs.js';
 import { cx } from './shared.js';
 /** A panel at the right edge, for details or a long form. A press outside closes it unless `closeOutside` is false. */
-export function SideSheet({ open, onClose, closeOutside = true, title, actions, onSubmit, closeLabel = 'Close', className, children, ...rest }) {
-    const id = useId(), dialog = useDialog({ open, onClose });
+export function SideSheet({ ref, open, onClose, closeOutside = true, title, actions, onSubmit, closeLabel = 'Close', className, children, ...rest }) {
+    const id = useId(), dialog = useDialog({ open, onClose }, ref);
     const inside = _jsxs(_Fragment, { children: [_jsxs("div", { className: "ui-sheet-head", children: [_jsx("h2", { className: "ui-dialog-title", id: id, children: title }), _jsx(IconButton, { icon: "x", label: closeLabel, onClick: onClose })] }), _jsx("div", { className: "ui-dialog-body", children: children }), actions && _jsx("div", { className: "ui-dialog-actions", children: actions })] });
     return _jsx("dialog", { "aria-labelledby": id, ...rest, ...dialog, onPointerDown: (e) => { if (closeOutside && pressedOutside(e))
             onClose(); }, className: cx('ui-dialog ui-sheet', className), children: open && (onSubmit ? _jsx("form", { onSubmit: (e) => { e.preventDefault(); onSubmit(e); }, children: inside }) : inside) });
 }
 /** Ties a button to what it opens. The browser opens it, closes it on Escape or a press outside, and gives the focus back. */
-function useOpener(trigger, kind) {
-    const id = useId(), ref = useRef(null), [open, setOpen] = useState(false), anchor = `--ui-anchor-${id.replace(/[^\w-]/g, '')}`;
+function useOpener(trigger, kind, given) {
+    const id = useId(), ref = useRef(null), both = useBothRefs(ref, given), [open, setOpen] = useState(false), anchor = `--ui-anchor-${id.replace(/[^\w-]/g, '')}`;
     return {
         id, ref, open, close: () => ref.current?.hidePopover(),
         button: cloneElement(trigger, { popoverTarget: id, 'aria-haspopup': kind, 'aria-expanded': open, style: { ...trigger.props.style, anchorName: anchor } }),
-        panel: { ref, id, popover: 'auto', style: { positionAnchor: anchor }, onToggle: (e) => { if (e.target === e.currentTarget)
+        panel: { ref: both, id, popover: 'auto', style: { positionAnchor: anchor }, onToggle: (e) => { if (e.target === e.currentTarget)
                 setOpen(e.newState === 'open'); } },
     };
 }
@@ -49,8 +50,8 @@ export function Menu({ trigger, items, side, 'aria-label': label }) {
                 }) })] }));
 }
 /** Anything that opens next to a button. `children` can be a function that gets `close`. */
-export function Popover({ trigger, title, side, width, className, style, 'aria-label': label, children, ...rest }) {
-    const { button, panel, id, open, close } = useOpener(trigger, 'dialog');
+export function Popover({ ref, trigger, title, side, width, className, style, 'aria-label': label, children, ...rest }) {
+    const { button, panel, id, open, close } = useOpener(trigger, 'dialog', ref);
     return _jsxs(_Fragment, { children: [button, _jsxs("div", { ...rest, ...panel, role: "dialog", "aria-label": label, "aria-labelledby": title && !label ? `${id}-title` : undefined, "data-side": side, className: cx('ui-popover', className), style: { width, ...style, ...panel.style }, children: [title && _jsx("div", { className: "ui-popover-title", id: `${id}-title`, children: title }), open && (typeof children === 'function' ? children(close) : children)] })] });
 }
 /** A few words about the one control inside it, shown on hover and keyboard focus. Never the only place for something the reader needs. */

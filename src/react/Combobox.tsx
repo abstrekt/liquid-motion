@@ -7,7 +7,7 @@ import { cx, type Props } from './shared.ts';
 type ComboOption = Option & { hint?: ReactNode };
 /** A text box that narrows a long list. The text goes back to the picked one when nothing was picked. */
 export function Combobox({ options, value, defaultValue = '', onValue, noMatch = 'No matches', name, className, onKeyDown, onBlur, ...rest }: Props<'input', { options: ComboOption[]; value?: string; defaultValue?: string; onValue?: (value: string) => void; noMatch?: ReactNode }>) {
-  const id = useId(), box = useRef<HTMLInputElement>(null), list = useRef<HTMLDivElement>(null);
+  const id = useId(), list = useRef<HTMLDivElement>(null);
   const [own, setOwn] = useState(defaultValue), now = value ?? own, picked = options.find((o) => o.value === now);
   // null: not typing, so the box shows the picked one.
   const [text, setText] = useState<string | null>(null), [open, setOpen] = useState(false), [at, setAt] = useState(0);
@@ -30,7 +30,7 @@ export function Combobox({ options, value, defaultValue = '', onValue, noMatch =
   };
   return (
     <span className={cx('ui-combobox', className)}>
-      <input type="text" autoComplete="off" {...rest} {...row} ref={box} role="combobox" aria-expanded={open} aria-controls={`${id}-list`} aria-autocomplete="list" aria-activedescendant={open && shown[at] ? `${id}-${at}` : undefined}
+      <input type="text" autoComplete="off" {...rest} {...row} role="combobox" aria-expanded={open} aria-controls={`${id}-list`} aria-autocomplete="list" aria-activedescendant={open && shown[at] ? `${id}-${at}` : undefined}
         className="ui-input" style={{ anchorName: anchor }} value={text ?? picked?.label ?? ''}
         onClick={show} onKeyDown={key} onBlur={(e) => { close(); onBlur?.(e); }} onChange={(e) => { setText(e.currentTarget.value); setAt(0); setOpen(true); }} />
       {name && <input type="hidden" name={name} value={now} />}

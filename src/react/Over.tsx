@@ -1,25 +1,26 @@
 'use client';
-import { cloneElement, createContext, use, useCallback, useEffect, useId, useRef, useState, type CSSProperties, type FocusEvent, type FormEvent, type KeyboardEvent, type PointerEvent, type ReactElement, type ReactNode } from 'react';
+import { cloneElement, createContext, use, useCallback, useEffect, useId, useRef, useState, type CSSProperties, type FocusEvent, type FormEvent, type KeyboardEvent, type PointerEvent, type ReactElement, type ReactNode, type Ref } from 'react';
 import { pressedOutside, useDialog } from './Dialog.tsx';
 import { Icon, showIcon, type IconLike } from './Icon.tsx';
 import { IconButton } from './IconButton.tsx';
+import { useBothRefs } from './refs.ts';
 import { cx, type Props } from './shared.ts';
 
 /** A panel at the right edge, for details or a long form. A press outside closes it unless `closeOutside` is false. */
-export function SideSheet({ open, onClose, closeOutside = true, title, actions, onSubmit, closeLabel = 'Close', className, children, ...rest }: Props<'dialog', { open: boolean; onClose: () => void; closeOutside?: boolean; title: ReactNode; actions?: ReactNode; onSubmit?: (e: FormEvent<HTMLFormElement>) => void; closeLabel?: string }>) {
-  const id = useId(), dialog = useDialog({ open, onClose });
+export function SideSheet({ ref, open, onClose, closeOutside = true, title, actions, onSubmit, closeLabel = 'Close', className, children, ...rest }: Props<'dialog', { open: boolean; onClose: () => void; closeOutside?: boolean; title: ReactNode; actions?: ReactNode; onSubmit?: (e: FormEvent<HTMLFormElement>) => void; closeLabel?: string }>) {
+  const id = useId(), dialog = useDialog({ open, onClose }, ref);
   const inside = <><div className="ui-sheet-head"><h2 className="ui-dialog-title" id={id}>{title}</h2><IconButton icon="x" label={closeLabel} onClick={onClose} /></div><div className="ui-dialog-body">{children}</div>{actions && <div className="ui-dialog-actions">{actions}</div>}</>;
   return <dialog aria-labelledby={id} {...rest} {...dialog} onPointerDown={(e) => { if (closeOutside && pressedOutside(e)) onClose(); }} className={cx('ui-dialog ui-sheet', className)}>{open && (onSubmit ? <form onSubmit={(e) => { e.preventDefault(); onSubmit(e); }}>{inside}</form> : inside)}</dialog>;
 }
 
 type Trigger = ReactElement<{ style?: CSSProperties; popoverTarget?: string; 'aria-haspopup'?: 'menu' | 'dialog'; 'aria-expanded'?: boolean; 'aria-describedby'?: string }>;
 /** Ties a button to what it opens. The browser opens it, closes it on Escape or a press outside, and gives the focus back. */
-function useOpener(trigger: Trigger, kind: 'menu' | 'dialog') {
-  const id = useId(), ref = useRef<HTMLDivElement>(null), [open, setOpen] = useState(false), anchor = `--ui-anchor-${id.replace(/[^\w-]/g, '')}`;
+function useOpener(trigger: Trigger, kind: 'menu' | 'dialog', given?: Ref<HTMLDivElement>) {
+  const id = useId(), ref = useRef<HTMLDivElement>(null), both = useBothRefs(ref, given), [open, setOpen] = useState(false), anchor = `--ui-anchor-${id.replace(/[^\w-]/g, '')}`;
   return {
     id, ref, open, close: () => ref.current?.hidePopover(),
     button: cloneElement(trigger, { popoverTarget: id, 'aria-haspopup': kind, 'aria-expanded': open, style: { ...trigger.props.style, anchorName: anchor } }),
-    panel: { ref, id, popover: 'auto' as const, style: { positionAnchor: anchor }, onToggle: (e: { newState: string; target: unknown; currentTarget: unknown }) => { if (e.target === e.currentTarget) setOpen(e.newState === 'open'); } },
+    panel: { ref: both, id, popover: 'auto' as const, style: { positionAnchor: anchor }, onToggle: (e: { newState: string; target: unknown; currentTarget: unknown }) => { if (e.target === e.currentTarget) setOpen(e.newState === 'open'); } },
   };
 }
 
@@ -50,8 +51,8 @@ export function Menu({ trigger, items, side, 'aria-label': label }: { trigger: T
   );
 }
 /** Anything that opens next to a button. `children` can be a function that gets `close`. */
-export function Popover({ trigger, title, side, width, className, style, 'aria-label': label, children, ...rest }: Props<'div', { trigger: Trigger; title?: ReactNode; side?: 'end'; /** 340 pixels unless you say so. It never gets wider than the window. */ width?: number | string; children: ReactNode | ((close: () => void) => ReactNode) }>) {
-  const { button, panel, id, open, close } = useOpener(trigger, 'dialog');
+export function Popover({ ref, trigger, title, side, width, className, style, 'aria-label': label, children, ...rest }: Props<'div', { trigger: Trigger; title?: ReactNode; side?: 'end'; /** 340 pixels unless you say so. It never gets wider than the window. */ width?: number | string; children: ReactNode | ((close: () => void) => ReactNode) }>) {
+  const { button, panel, id, open, close } = useOpener(trigger, 'dialog', ref);
   return <>{button}<div {...rest} {...panel} role="dialog" aria-label={label} aria-labelledby={title && !label ? `${id}-title` : undefined} data-side={side} className={cx('ui-popover', className)} style={{ width, ...style, ...panel.style }}>{title && <div className="ui-popover-title" id={`${id}-title`}>{title}</div>}{open && (typeof children === 'function' ? children(close) : children)}</div></>;
 }
 

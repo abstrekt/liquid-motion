@@ -27,7 +27,7 @@ npm install --allow-git=root git+https://github.com/abstrekt/unlined.git
 | | |
 |---|---|
 | npm | [unlined](https://www.npmjs.com/package/unlined) |
-| Version | 0.3.0, see [what changed](CHANGELOG.md) |
+| Version | 0.3.1, see [what changed](CHANGELOG.md) |
 | Needs | Nothing for the CSS. React 19 for the React controls |
 | Types | Included |
 | Download | About 140 kB, fonts and icons included |
