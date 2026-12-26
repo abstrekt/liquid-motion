@@ -2,6 +2,8 @@
 
 # Liquid Motion
 
+[![npm](https://img.shields.io/npm/v/@abstrekt/liquid-motion?color=5b46c9&label=npm)](https://www.npmjs.com/package/@abstrekt/liquid-motion) [![React 19](https://img.shields.io/badge/React-19-5b46c9)](#your-first-control) [![Plain CSS too](https://img.shields.io/badge/plain_CSS-works_too-5b46c9)](docs/controls.md) [![MIT](https://img.shields.io/badge/licence-MIT-5b46c9)](LICENSE)
+
 **A borderless liquid design system.**
 
 Controls have a soft background instead of an outline, and move like liquid. 49 controls, as plain CSS classes and as React components, in light and dark, with 16 themes, six accent colours and six motions.
@@ -10,19 +12,19 @@ Controls have a soft background instead of an outline, and move like liquid. 49 
 
 **[See it in an app](https://abstrekt.github.io/liquid-motion/trip/)**: a trip planner with made-up trips, built with these controls.
 
-![The same page in light and dark: a side menu, a search box, a table with a picked row, and page numbers](docs/images/hero.png)
+[![The sample app, a trip planner for Lisbon, in the Liquid Glass theme](docs/images/app.png)](https://abstrekt.github.io/liquid-motion/trip/)
 
 - **Works anywhere.** One CSS file, no build step needed. Use it from plain HTML, Vue or anything else that makes HTML.
 - **React when you want it.** Typed components with keyboard support, no dependencies besides React.
 - **Yours in a few lines.** Accent, corners and font are CSS variables.
-- **Moves like liquid.** Controls spring on hover and press with the stylesheet alone; turn on icon movement and sliding markers with one line. Still for readers who ask for less movement.
+- **Moves like liquid.** Controls spring on hover and press with the stylesheet alone; one line turns on the full movement. Still for readers who ask for less movement.
+- **Pick a motion like a theme.** Water, gel, stream, splash, ink or still: one choice sets how things press, type, load, open and slide.
+- **Loading shapes that match.** Wrap the real content in `<SkeletonFor>`, and its shapes stand where the content will.
 - **Checked by tests.** Contrast in every theme and accent, keyboard use, target sizes, and accessibility rules (axe).
 
 This package was called **Unlined** before: versions 0.3.2 and 0.4.0 are on npm as [`unlined`](https://www.npmjs.com/package/unlined). To move, install it as below and change the package name in your imports. Class names (`ui-`) and CSS variables (`--ui-`) are the same.
 
 ## Install
-
-Under its new name the package is not on npm yet, so install it from GitHub. npm 12 asks for `--allow-git=root` for any package that doesn't come from npm:
 
 ```bash
 npm install @abstrekt/liquid-motion
@@ -36,7 +38,7 @@ npm install @abstrekt/liquid-motion
 | Version | 0.5.0, see [what changed](CHANGELOG.md) |
 | Needs | Nothing for the CSS. React 19 for the React controls |
 | Types | Included |
-| Download | About 140 kB, fonts and icons included |
+| Download | About 220 kB, fonts and icons included |
 | Licence | MIT |
 
 | Import | What you get |
@@ -82,8 +84,10 @@ export default function App() {
 
 ## Make it yours
 
+![The same page in light and dark: a side menu, a search box, a table with a picked row, and page numbers](docs/images/hero.png)
+
 ```html
-<html data-theme="dark" data-accent="rose">
+<html data-theme="dark" data-palette="glass" data-accent="rose" data-moves="gel">
 ```
 
 ```css
@@ -100,7 +104,7 @@ export default function App() {
 | [Getting started](docs/getting-started.md) | Vite, Next.js, Vue, plain HTML, and use beside Tailwind or Bootstrap |
 | [Controls](docs/controls.md) | Every control, in React and in HTML |
 | [Theming](docs/theming.md) | Light and dark, accents, your own colours, corners and font |
-| [Movement](docs/movement.md) | Icons that play, markers that slide, and how to turn it on |
+| [Movement](docs/movement.md) | The six motions, their settings, icons that play, and how to turn it on |
 | [Accessibility and browsers](docs/accessibility.md) | What is tested, what is not, and what is left to you |
 | [Contributing](CONTRIBUTING.md) | Run the gallery, the tests and the build |
 
