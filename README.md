@@ -20,6 +20,13 @@
 
 Controls have a soft background instead of an outline, and move like drops of liquid. You get 49 of them as plain CSS classes, for any framework, with ready-made React components if you want them.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/abstrekt/liquid-motion/main/docs/images/motions.png" />
+    <img src="docs/images/motions.gif" width="900" alt="Five controls in motion: a button splashes, a text box bulges as you type, a menu marker pours to the next page, a button ripples like water, and checkboxes wobble as they fill" />
+  </picture>
+</p>
+
 <table>
   <tr>
     <td width="50%" valign="top"><b>💧 Moves like liquid</b><br />Knobs stretch, markers pour across, chips take a drop. Readers who ask for less movement get none.</td>
@@ -108,7 +115,7 @@ Two variables set corners and font:
 }
 ```
 
-![The same page in light and dark: a side menu, a search box, a table with a picked row, and page numbers](docs/images/hero.png)
+![One page in four themes, side by side: Liquid Glass, Pine, Lantern and Midnight, with a side menu, a search box, a table with a picked row, and page numbers](docs/images/hero.png)
 
 <details>
 <summary><b>Everything you can import</b></summary>
