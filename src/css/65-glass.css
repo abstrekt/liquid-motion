@@ -1,0 +1,19 @@
+/* Glass: a look with `glass` in tokens/palettes.mjs sets --ui-glass-…; each control reads them and falls back to its solid
+   colour. Only what floats blurs what is behind it. Cards and the side menu lie on the wallpaper and are only see-through,
+   because glass on glass would blur nothing but the first pane. */
+
+/* The wallpaper: behind the whole page when the look is on <html>, and wherever .ui-wallpaper is. A layer of its own, so
+   scrolling never paints it again. */
+:root[data-palette]::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--ui-wallpaper, none); pointer-events: none; }
+:root[data-palette=glass] > body { background: none; }
+.ui-wallpaper { background: var(--ui-wallpaper, var(--ui-page)); color: var(--ui-ink); }
+
+/* Solid again for those who ask for less transparency or more contrast. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  [data-palette][data-palette] { --ui-wallpaper: initial; --ui-glass-panel: initial; --ui-glass-bar: initial; --ui-glass-card: initial; --ui-glass-dark: initial; --ui-glass-blur: initial; --ui-glass-drop: initial; --ui-glass-bead: initial; --ui-glass-scrim: initial; }
+  :root[data-palette=glass] > body { background: var(--ui-page); }
+}
+/* Without the blur, words behind a panel would run through its own. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-palette][data-palette] { --ui-glass-panel: initial; --ui-glass-bar: initial; --ui-glass-dark: initial; }
+}

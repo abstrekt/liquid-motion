@@ -1,6 +1,10 @@
-# Unlined
+<img src="docs/brand/icon.svg" width="72" alt="" />
 
-A design system whose controls have a soft background instead of an outline. 45 controls, as plain CSS classes and as React components, in light and dark, with 15 themes and six accent colours.
+# Liquid Motion
+
+**A borderless liquid design system.**
+
+Controls have a soft background instead of an outline, and move like liquid. 45 controls, as plain CSS classes and as React components, in light and dark, with 15 themes and six accent colours.
 
 **[Try every control](https://abstrekt.github.io/unlined/)**: change its options, colours and corners, and copy the code.
 
@@ -9,16 +13,14 @@ A design system whose controls have a soft background instead of an outline. 45 
 - **Works anywhere.** One CSS file, no build step needed. Use it from plain HTML, Vue or anything else that makes HTML.
 - **React when you want it.** Typed components with keyboard support, no dependencies besides React.
 - **Yours in a few lines.** Accent, corners and font are CSS variables.
-- **Alive if you want it.** Every icon has its own small movement, off until you turn it on.
+- **Moves like liquid.** Controls spring on hover and press with the stylesheet alone; turn on icon movement and sliding markers with one line. Still for readers who ask for less movement.
 - **Checked by tests.** Contrast in every theme and accent, keyboard use, target sizes, and accessibility rules (axe).
+
+This package was called **Unlined** before: versions 0.3.2 and 0.4.0 are on npm as [`unlined`](https://www.npmjs.com/package/unlined). To move, install it as below and change the package name in your imports. Class names (`ui-`) and CSS variables (`--ui-`) are the same.
 
 ## Install
 
-```bash
-npm install unlined
-```
-
-Or straight from GitHub. npm 12 asks for `--allow-git=root` for any package that doesn't come from npm:
+Under its new name the package is not on npm yet, so install it from GitHub. npm 12 asks for `--allow-git=root` for any package that doesn't come from npm:
 
 ```bash
 npm install --allow-git=root git+https://github.com/abstrekt/unlined.git
@@ -28,7 +30,7 @@ npm install --allow-git=root git+https://github.com/abstrekt/unlined.git
 
 | | |
 |---|---|
-| npm | [unlined](https://www.npmjs.com/package/unlined) |
+| npm | `@abstrekt/liquid-motion`, not published yet |
 | Version | 0.4.0, see [what changed](CHANGELOG.md) |
 | Needs | Nothing for the CSS. React 19 for the React controls |
 | Types | Included |
@@ -37,21 +39,21 @@ npm install --allow-git=root git+https://github.com/abstrekt/unlined.git
 
 | Import | What you get |
 |---|---|
-| `unlined` | The React controls |
-| `unlined/styles.css` | Colours, font, icons and every control |
-| `unlined/base.css` | Page background, text and box sizes |
-| `unlined/motion` | `startMotion()`, for pages without React |
-| `unlined/tokens.css`, `icons.css`, `fonts.css` | Parts of `styles.css`, one by one |
-| `unlined/tokens.json` | The colours, sizes and text styles as data |
+| `@abstrekt/liquid-motion` | The React controls |
+| `@abstrekt/liquid-motion/styles.css` | Colours, font, icons and every control |
+| `@abstrekt/liquid-motion/base.css` | Page background, text and box sizes |
+| `@abstrekt/liquid-motion/motion` | `startMotion()`, for pages without React |
+| `@abstrekt/liquid-motion/tokens.css`, `icons.css`, `fonts.css` | Parts of `styles.css`, one by one |
+| `@abstrekt/liquid-motion/tokens.json` | The colours, sizes and text styles as data |
 
 ## Your first control
 
 **React** (19 or later):
 
 ```tsx
-import 'unlined/base.css';   // page background and text. Leave it out if your page has its own
-import 'unlined/styles.css'; // colours, font, icons and controls
-import { Button, Field, TextBox } from 'unlined';
+import '@abstrekt/liquid-motion/base.css';   // page background and text. Leave it out if your page has its own
+import '@abstrekt/liquid-motion/styles.css'; // colours, font, icons and controls
+import { Button, Field, TextBox } from '@abstrekt/liquid-motion';
 
 export default function App() {
   return (
@@ -66,8 +68,8 @@ export default function App() {
 **Plain HTML**, or any other framework:
 
 ```html
-<link rel="stylesheet" href="node_modules/unlined/dist/base.css" />
-<link rel="stylesheet" href="node_modules/unlined/dist/styles.css" />
+<link rel="stylesheet" href="node_modules/@abstrekt/liquid-motion/dist/base.css" />
+<link rel="stylesheet" href="node_modules/@abstrekt/liquid-motion/dist/styles.css" />
 
 <div class="ui-field">
   <label class="ui-label" for="email">Email</label>

@@ -1,8 +1,10 @@
 # Getting started
 
 ```bash
-npm install unlined
+npm install --allow-git=root git+https://github.com/abstrekt/unlined.git
 ```
+
+The new name, `@abstrekt/liquid-motion`, is not on npm yet, so this takes it from GitHub.
 
 Load the CSS once, where your app starts. There are two files:
 
@@ -17,18 +19,25 @@ Load the CSS once, where your app starts. There are two files:
 
 ```tsx
 // src/main.tsx
-import 'unlined/base.css';
-import 'unlined/styles.css';
+import '@abstrekt/liquid-motion/base.css';
+import '@abstrekt/liquid-motion/styles.css';
 ```
 
 A new Vite project has styles of its own in `src/index.css`. Empty that file: it centres the whole page.
+
+Vite rewrites `light-dark()` for older browsers. A theme on only a part of the page then gets the wrong words on its buttons. Keep the CSS as it is:
+
+```ts
+// vite.config.ts
+export default defineConfig({ build: { cssTarget: ['chrome123', 'firefox120', 'safari17.5'] } });
+```
 
 ## Next.js
 
 ```tsx
 // app/layout.tsx
-import 'unlined/base.css';
-import 'unlined/styles.css';
+import '@abstrekt/liquid-motion/base.css';
+import '@abstrekt/liquid-motion/styles.css';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <html lang="en"><body>{children}</body></html>;
@@ -44,8 +53,8 @@ Import the same two CSS files, and use the class names:
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import 'unlined/base.css'
-import 'unlined/styles.css'
+import '@abstrekt/liquid-motion/base.css'
+import '@abstrekt/liquid-motion/styles.css'
 const plan = ref('team')
 </script>
 
@@ -71,7 +80,7 @@ Every class starts with `ui-` and every variable with `--ui-`, so names don't cl
 
 ```css
 @layer package, app;
-@import 'unlined/styles.css' layer(package);
+@import '@abstrekt/liquid-motion/styles.css' layer(package);
 ```
 
 Then put all your own CSS in layers too. A rule outside every layer, even a plain `button { … }`, wins over the whole package.

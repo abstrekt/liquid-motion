@@ -29,7 +29,8 @@ for (const theme of ['light', 'dark']) it(`${theme}: the browser shows every col
     part.dataset.theme = theme; if (palette) part.dataset.palette = palette; if (accent !== 'own') part.dataset.accent = accent; part.append(box); document.body.append(part);
     for (const name of Object.keys(colors)) {
       const { rgb, a } = parse(resolve(name, theme, accent, palette)), want = [...rgb, Math.round(a * 100)], got = painted(`var(--ui-${name})`, box);
-      if (want.join() !== got.join()) wrong.push(`${palette} ${accent} ${name}: ${got}, should be ${want}`);
+      // The focus tint is mixed by the browser, which may round a half the other way.
+      if (want.some((n, i) => Math.abs(Number(n) - Number(got[i])) > (name === 'focus' ? 1 : 0))) wrong.push(`${palette} ${accent} ${name}: ${got}, should be ${want}`);
     }
   }
   expect(wrong).toEqual([]);

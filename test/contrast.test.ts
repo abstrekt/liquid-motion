@@ -33,4 +33,26 @@ describe('contrast', () => {
     }
     expect(low).toEqual([]);
   });
+
+  // A see-through surface is as clear as what is behind it allows. Cards and the page lie on the wallpaper, so on any mix of
+  // its colours. A panel or the top bar can lie on anything, so on black and white too; there the ink must hold.
+  type Glass = { glass?: Record<string, [number, number]>; wallpaper?: [string[], string[]] };
+  for (const [palette, { glass, wallpaper }] of Object.entries(palettes as Record<string, Glass>)) if (glass && wallpaper) for (const [i, theme] of ['light', 'dark'].entries()) it(`${palette}, ${theme}: text is clear on see-through surfaces`, () => {
+    const at = (name: string) => parse(resolve(name, theme, 'own', palette));
+    const left = (name: string, from: string, under: unknown) => over({ ...at(from), a: glass[name]![i]! / 100 }, under);
+    const spots = [at('page'), ...wallpaper[i]!.map((c) => parse(c))], paper = spots.flatMap((a) => spots.map((b) => over({ ...a, a: .5 }, b)));
+    const cards = paper.map((p) => left('card', 'raised', p)), blocks = [parse('#000000'), parse('#ffffff')];
+    const low = new Map<string, number>();
+    const see = (where: string, texts: string[], grounds: unknown[], least: number) => { for (const t of texts) for (const g of grounds) { const r = contrast(at(t), g); if (r < least) low.set(`${t} on ${where}, needs ${least}`, Math.min(r, low.get(`${t} on ${where}, needs ${least}`) ?? 99)); } };
+    const words = ['ink', 'muted', 'accent-text', 'green', 'yellow', 'red', 'purple'];
+    see('wallpaper', words, paper, 4.5); see('card', words, cards, 4.5);
+    see('control on a card', ['ink', 'muted'], cards.map((c) => over(at('control'), c)), 4.5);
+    see('panel over a page', words, [...paper, ...cards].map((p) => left('panel', 'float', p)), 4.5);
+    see('bar over a page', words, [...paper, ...cards].map((p) => left('bar', 'page', p)), 4.5);
+    see('panel over black or white', ['ink', 'muted'], blocks.map((b) => left('panel', 'float', b)), 4.5);
+    see('bar over black or white', ['ink'], blocks.map((b) => left('bar', 'page', b)), 4.5);
+    see('toast over black or white', ['on-inverse', 'inverse-accent'], blocks.map((b) => left('dark', 'inverse', b)), 4.5);
+    see('wallpaper', ['line-control', 'accent-fill'], paper, 3);
+    expect([...low]).toEqual([]);
+  });
 });

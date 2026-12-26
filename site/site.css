@@ -15,16 +15,17 @@ main, .s-foot { width: min(1320px, 100%); margin-inline: auto; padding-inline: 4
 .s-install code { padding-block: 6px; font: 400 14px/20px var(--ui-font-code); overflow-wrap: anywhere; }
 .s-install .ui-button { flex: none; }
 .s-go { display: flex; flex-wrap: wrap; gap: 8px; }
-.s-sample { min-height: 380px; padding: 24px; border-radius: var(--ui-radius-panel); background: var(--ui-raised); }
+.s-sample { min-height: 380px; padding: 24px; border-radius: var(--ui-radius-panel); background: var(--ui-glass-card, var(--ui-raised)); }
 .s-stack { display: grid; gap: 20px; }
 .s-invite { display: flex; align-items: flex-end; gap: 8px; } .s-invite .ui-field { flex: 1; } .s-invite .ui-button { min-height: var(--ui-height-field); }
 
 .s-palettes { display: grid; gap: 12px; margin-bottom: 96px; }
 .s-palette-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 24px; margin-top: 12px; }
-.s-palette { display: grid; gap: 16px; align-content: start; justify-items: start; padding: 24px; border-radius: var(--ui-radius-panel); background: var(--ui-page); color: var(--ui-ink); font: var(--ui-text-body); box-shadow: var(--ui-shadow-float); }
-.s-swatches { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.s-swatches li { width: 30px; height: 30px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--ui-line-strong); }
-.s-palette-card { display: grid; gap: 12px; width: 100%; padding: 16px; border-radius: var(--ui-radius-field); background: var(--ui-raised); }
+.s-palette { display: grid; gap: 16px; align-content: start; justify-items: start; padding: 24px; border-radius: var(--ui-radius-panel); background: var(--ui-wallpaper, var(--ui-page)); color: var(--ui-ink); font: var(--ui-text-body); box-shadow: var(--ui-shadow-float); }
+/* On a tray of their own, so a swatch in the page's own colour still shows */
+.s-swatches { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 8px; border-radius: 16px; background: var(--ui-control-pressed); list-style: none; }
+.s-swatches li { width: 30px; height: 30px; border-radius: 8px; }
+.s-palette-card { display: grid; gap: 12px; width: 100%; padding: 16px; border-radius: var(--ui-radius-field); background: var(--ui-glass-card, var(--ui-raised)); }
 .s-palette-card p { margin: 0; }
 .s-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .s-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -34,6 +35,7 @@ main, .s-foot { width: min(1320px, 100%); margin-inline: auto; padding-inline: 4
 .s-yours { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; margin-bottom: 96px; padding: 40px; border-radius: calc(var(--ui-radius-panel) * 1.4); background: var(--ui-raised); }
 .s-yours > div:first-child { display: grid; gap: 12px; align-content: start; justify-items: start; } .s-yours .s-code { width: 100%; min-height: 0; margin-top: 8px; }
 .s-look { display: grid; gap: 20px; align-content: start; }
+.s-play { display: grid; gap: 20px; justify-items: start; margin-top: 24px; } .s-play > .ui-input, .s-play > .ui-slider { width: min(360px, 100%); } .s-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .s-look .ui-segmented { width: min(320px, 100%); }
 
 .s-all { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 56px; align-items: start; }
@@ -44,7 +46,7 @@ main, .s-foot { width: min(1320px, 100%); margin-inline: auto; padding-inline: 4
 .s-group { padding: 8px 0 24px; font: 500 40px/48px var(--ui-font); letter-spacing: -.02em; } .s-list > div + div > .s-group, .s-list > .s-group { padding-top: 72px; }
 .s-try { display: grid; gap: 6px; padding-bottom: 56px; }
 .s-try > .ui-text-lead { max-width: 64ch; margin-bottom: 14px; }
-.s-box { display: grid; grid-template-columns: minmax(0, 1fr); padding: 8px; border-radius: calc(var(--ui-radius-panel) * 1.4); background: var(--ui-raised); }
+.s-box { display: grid; grid-template-columns: minmax(0, 1fr); padding: 8px; border-radius: calc(var(--ui-radius-panel) * 1.4); background: var(--ui-glass-card, var(--ui-raised)); }
 .s-stage { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-width: 0; min-height: 220px; padding: 40px 32px; border-radius: var(--ui-radius-panel); background: var(--ui-page); }
 .s-stage > * { max-width: 100%; min-width: 0; } .s-stage[data-wide=true] > * { width: 100%; }
 .s-knobs { display: grid; gap: 16px; align-content: start; padding: 24px; }
@@ -56,7 +58,9 @@ main, .s-foot { width: min(1320px, 100%); margin-inline: auto; padding-inline: 4
 
 .s-icons, .s-colours { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 4px; margin-top: 12px; }
 .ui-option.s-icon, .ui-option.s-colour { flex-direction: column; justify-content: center; gap: 8px; min-width: 0; min-height: 92px; padding: 12px 4px; font: var(--ui-text-caption); text-align: center; } .s-icon > .ui-icon { color: var(--ui-ink); }
-.s-colour i { width: 72px; height: 44px; border-radius: var(--ui-radius-field); box-shadow: inset 0 0 0 1px var(--ui-line); }
+.s-colour i { width: 72px; height: 44px; border-radius: var(--ui-radius-field); }
+/* A tray behind the swatches: one of the page colour is still seen, now that none has a ring */
+.s-colours { padding: 8px; border-radius: 16px; background: var(--ui-control-pressed); }
 .s-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 40px 64px; color: var(--ui-muted); font: var(--ui-text-meta); }
 
 @media (max-width: 1000px) {
@@ -68,3 +72,10 @@ main, .s-foot { width: min(1320px, 100%); margin-inline: auto; padding-inline: 4
   .s-stage { padding: 28px 16px; } .s-knobs { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); padding: 20px 16px; }
 }
 @media (max-width: 480px) { .s-invite { flex-direction: column; align-items: stretch; } .s-group { font-size: 32px; line-height: 40px; } }
+
+/* The name's mark is a liquid too: the small drop pulls away and springs back. Browsers that can't shape a path in CSS keep it still. */
+@media (prefers-reduced-motion: no-preference) {
+  .s-mark path { d: path('M15.5 11.5q2.2 2.2 4.2 1.2a5 5 0 1 1 0 6.6q-2-1-4.2 1.2a6.6 6.6 0 1 1 0-9Z'); }
+  .s-logo:is(:hover, :focus-visible) .s-mark path { animation: s-drop 900ms var(--ui-ease-trail); }
+}
+@keyframes s-drop { 45% { d: path('M14.9 11.5q3.3 3.6 5.9 1.8a4.4 4.4 0 1 1 0 5.4q-2.6-1.8-5.9 1.8a6.2 6.2 0 1 1 0-9Z'); } }

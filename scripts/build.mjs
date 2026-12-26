@@ -5,7 +5,7 @@ import { join, resolve as path } from 'node:path';
 import { iconNames } from '../tokens/icons.mjs';
 import { palettes } from '../tokens/palettes.mjs';
 import * as t from '../tokens/tokens.mjs';
-import { parse } from './color.mjs';
+import { focusOf, parse } from './color.mjs';
 
 const root = path(import.meta.dirname, '..');
 const modules = join(root, 'node_modules');
@@ -14,6 +14,31 @@ const say = '/* Built from tokens/ and src/ by scripts/build.mjs. Change those, 
 const color = (value) => { const { rgb, a } = parse(value); return a === 1 ? value : `rgb(${rgb.join(' ')} / ${Math.round(a * 100)}%)`; };
 const themed = (light, dark) => (light === dark ? light : `light-dark(${light}, ${dark})`);
 const block = (selector, lines) => `${selector} {\n${lines.map((l) => `  ${l};\n`).join('')}}\n`;
+
+/** An accent the usual mix doesn't suit brings its own tint for the keyboard. `initial` leaves it to the mix, also inside a part that has its own. */
+const ownFocus = (a) => [['focus', a.main, false], ['dark-focus', a.dark, true]].map(([name, from, dark]) => { const f = focusOf(from, dark); return `--ui-own-${name}: ${f.usual ? 'initial' : f.color}`; });
+const workedOutSoft = () => [
+  ...Object.entries(t.accentSoft).map(([k, [from, strength]]) => `--ui-brand-${k}: color-mix(in srgb, var(--ui-brand-${from}) ${strength}%, transparent)`),
+  ...[['focus', 'main', '#11111b'], ['dark-focus', 'dark', '#ffffff']].map(([k, from, away]) => `--ui-brand-${k}: var(--ui-own-${k}, color-mix(in srgb, var(--ui-brand-${from}) ${Math.round(100 - t.focusMix * 100)}%, ${away}))`),
+];
+/** What a see-through look sets. `initial` leaves them empty again, so another look on a part of its page is solid. */
+const GLASS = ['wallpaper', 'glass-panel', 'glass-bar', 'glass-card', 'glass-dark', 'glass-blur', 'glass-drop', 'glass-bead', 'glass-scrim'];
+function glassOf({ glass, wallpaper }) {
+  if (!glass) return [];
+  const spots = ['70% 60% at 8% 4%', '75% 70% at 96% 22%', '80% 70% at 30% 78%', '60% 55% at 92% 100%'];
+  // How much is left differs in light and dark, so each side is worked out here.
+  const left = (name, from) => `--ui-glass-${name}: light-dark(${[0, 1].map((i) => `color-mix(in srgb, var(--ui-${from}) ${glass[name][i]}%, transparent)`).join(', ')})`;
+  return [
+    `--ui-wallpaper: ${spots.map((at, i) => `radial-gradient(${at}, ${themed(wallpaper[0][i], wallpaper[1][i])}, transparent)`).join(', ')}, var(--ui-page)`,
+    left('panel', 'float'), left('bar', 'page'), left('card', 'raised'), left('dark', 'inverse'),
+    '--ui-glass-blur: blur(20px) saturate(1.7)',
+    '--ui-glass-drop: linear-gradient(172deg, light-dark(rgb(255 255 255 / 92%), rgb(255 255 255 / 30%)) calc(50% - 16px), light-dark(rgb(255 255 255 / 55%), rgb(255 255 255 / 12%)) calc(50% + 16px))',
+    '--ui-glass-bead: color-mix(in srgb, currentColor 78%, transparent)',
+    // The light that runs along the edge of the glass: brightest at the top left, fainter across from it.
+    `--ui-shadow-float: inset 1px 1px 1px -.5px light-dark(#fff, rgb(255 255 255 / 45%)), inset -1px -1px 1px -.5px light-dark(rgb(255 255 255 / 70%), rgb(255 255 255 / 18%)), ${t.shadows.float.map(([x, y, blur, name]) => `${x} ${y}px ${blur}px var(--ui-${name})`).join(', ')}`,
+    '--ui-glass-scrim: light-dark(rgb(15 23 41 / 22%), rgb(0 0 0 / 45%))',
+  ];
+}
 
 /**
  * A palette changes colours on the page or on a part of it. Its accent steps back where data-accent is set,
@@ -27,17 +52,17 @@ function paletteRules(line, workedOut) {
       const wrong = Object.keys(p.colors).filter((c) => !t.colors[c] || t.colors[c][0].startsWith('{'));
       if (wrong.length) throw new Error(`Palette ${name} can't set ${wrong.join(', ')}`);
       return [
-        block(`[data-palette=${name}]`, [...(p.only ? [`color-scheme: ${p.only}`] : []), ...Object.entries(p.colors).map(line)]),
-        block(`[data-palette=${name}]${p.only ? '' : ':where(:not([data-accent]))'}`, Object.entries(p.accent).map(([k, v]) => `--ui-brand-${k}: ${v}`)),
+        block(`[data-palette=${name}]`, [...(p.only ? [`color-scheme: ${p.only}`] : []), ...Object.entries(p.colors).map(line), ...glassOf(p)]),
+        block(`[data-palette=${name}]${p.only ? '' : ':where(:not([data-accent]))'}`, [...Object.entries(p.accent).map(([k, v]) => `--ui-brand-${k}: ${v}`), ...ownFocus(p.accent)]),
       ];
     }),
-    block(':where([data-palette])', [...Object.entries(t.accentSoft).map(([k, [from, strength]]) => `--ui-brand-${k}: color-mix(in srgb, var(--ui-brand-${from}) ${strength}%, transparent)`), ...workedOut]),
+    block(':where([data-palette])', [...GLASS.map((name) => `--ui-${name}: initial`), ...workedOutSoft(), ...workedOut]),
   ];
 }
 
 export function tokensCss() {
   const [first] = Object.keys(t.accents);
-  const own = (name) => Object.entries(t.accents[name]).map(([k, v]) => `--ui-brand-${k}: ${v}`);
+  const own = (name) => [...Object.entries(t.accents[name]).map(([k, v]) => `--ui-brand-${k}: ${v}`), ...ownFocus(t.accents[name])];
   const value = (v) => (v.startsWith('{') ? `var(--ui-brand-${v.slice(1, -1)})` : color(v));
   const line = ([name, [light, dark]]) => `--ui-${name}: ${themed(value(light), value(dark))}`;
   const usesAccent = ([, [light]]) => light.startsWith('{');
@@ -59,7 +84,7 @@ export function tokensCss() {
     ...Object.keys(t.accents).map((name) => block(name === first ? `:root, [data-accent=${name}]` : `[data-accent=${name}]`, own(name))),
     '/* --ui-brand-… are the accent itself; --ui-accent-… say what it is used for. Worked out from the accent above, so a project only sets the --ui-brand-… colours it wants to change. */',
     block(':root, [data-accent]', [
-      ...Object.entries(t.accentSoft).map(([k, [from, strength]]) => `--ui-brand-${k}: color-mix(in srgb, var(--ui-brand-${from}) ${strength}%, transparent)`),
+      ...workedOutSoft(),
       ...all.filter(usesAccent).map(line),
     ]),
     ...paletteRules(line, [...all.filter(usesAccent).map(line), ...shadows]),

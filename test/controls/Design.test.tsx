@@ -16,8 +16,8 @@ const draw: Record<string, (state: string) => string> = {
   'Text box': box((r) => `<input class="ui-input" value="Ada" ${r.off} ${r.wrong} ${r.f}>`),
   'Date box': box((r) => `<input class="ui-input" type="date" ${r.off} ${r.wrong} ${r.f}>`),
   'Long text box': box((r) => `<textarea class="ui-input" ${r.off} ${r.wrong} ${r.f}>Bring the map.</textarea>`),
-  'Number box': box((r) => `<span class="ui-number" ${r.f}><input type="number" ${r.off} ${r.wrong}></span>`),
-  Search: box((r) => `<span class="ui-search" ${r.f}><input type="search" ${r.off}></span>`),
+  'Number box': box((r) => `<span class="ui-number" ${r.f.replace(/.*focus.*/, '')}><input type="number" ${r.off} ${r.wrong} ${r.f}></span>`),
+  Search: box((r) => `<span class="ui-search" ${r.f.replace(/.*focus.*/, '')}><input type="search" ${r.off} ${r.f}></span>`),
   Select: box((r) => `<span class="ui-select"><select data-look ${r.off} ${r.f}><option>Pear</select></span>`),
   'Select wide': box((r) => `<span class="ui-select ui-select-wide"><select data-look ${r.off} ${r.wrong} ${r.f}><option>Pear</select></span>`),
   Choice: box((r) => `<label class="ui-choice" ${r.f}><input type="radio" ${r.on ? 'checked' : ''} ${r.off}>Choice</label>`),
@@ -52,7 +52,7 @@ for (const theme of ['light', 'dark']) it(`${theme}: size, corner, background an
   await Promise.all(['400', '500', '600'].map((w) => document.fonts.load(`${w} 15px Geist`, 'Button')));
   const style = document.createElement('style');
   style.id = 'forced';
-  style.textContent = `${css.replace(/:(hover|active|focus-visible)\b/g, (all, s: string) => `:is(${all}, [data-force~=${{ hover: 'hover', active: 'press', 'focus-visible': 'focus' }[s]}])`)}\n* { transition: none !important; }`;
+  style.textContent = `${css.replace(/:(hover|active|focus-visible)\b/g, (all, s: string) => `:is(${all}, [data-force~=${{ hover: 'hover', active: 'press', 'focus-visible': 'focus' }[s]}])`)}\n* { transition: none !important; animation: none !important; scale: none !important; }`;
   document.head.append(style);
   document.body.innerHTML = `<div data-theme="${theme}" style="width:320px"><i id="want"></i><div id="here"></div></div>`;
   const here = document.getElementById('here')!, want = document.getElementById('want')!, wrong: string[] = [];
@@ -61,7 +61,7 @@ for (const theme of ['light', 'dark']) it(`${theme}: size, corner, background an
     if (!draw[c.name]) continue;
     seen++;
     here.innerHTML = draw[c.name]!(c.state);
-    const el = here.querySelector('[data-look]') ?? here.firstElementChild!, look = getComputedStyle(el), pill = c.name === 'Slim menu item' && el.matches('[aria-current]') ? getComputedStyle(el, '::before') : look, at = `${c.name}, ${c.state}`;
+    const el = here.querySelector('[data-look]') ?? here.firstElementChild!, look = getComputedStyle(el), pill = ['Slim menu item', 'Side menu item'].includes(c.name) && el.matches('[aria-current]') ? getComputedStyle(el, '::before') : c.name === 'Segment' && el.querySelector(':checked') && CSS.supports('anchor-scope: all') ? getComputedStyle(el.parentElement!, '::after') : look, at = `${c.name}, ${c.state}`;
     const say = (what: string, code: unknown, design: unknown) => { if (code !== design) wrong.push(`${at}: ${what} is ${code} in the CSS, ${design} in the design`); };
     if (Math.abs(el.getBoundingClientRect().height - c.height) > 1) say('height', el.getBoundingClientRect().height, c.height);
     if (sameWords.has(c.name) && Math.abs(el.getBoundingClientRect().width - c.width) > 1.5) say('width', el.getBoundingClientRect().width, c.width);

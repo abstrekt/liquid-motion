@@ -25,7 +25,7 @@ The CSS uses `light-dark()`, `:has()`, `popover` and CSS anchor positioning, so 
 
 ## Where the keyboard is
 
-A tint lies over the control that has the keyboard, in place of a ring. A box you type in also shows it on a click. The tint is gentler than a ring: its difference from the resting control is under the 3 to 1 that the strictest rule (WCAG 2.4.13, level AAA) asks. To change it for every control, set `--ui-focus` in `70-focus.css`. Where the computer forces its own colours, the ring comes back; no test covers that.
+The control that has the keyboard is filled with a strong tint, and its words change colour with it, in place of a ring. The tint differs from the resting control by at least 3 to 1, what WCAG 2.4.13 (level AAA) asks; tests measure this on buttons in several themes, light and dark. A box you type in and a whole panel keep a light tint, which is fainter than that: a box also shows the text cursor. To change it, set `--ui-focus` (the fill) and `--ui-on-focus` (the words on it) together. Where the computer forces its own colours, controls get edges and the ring comes back.
 
 ## What is left to you
 

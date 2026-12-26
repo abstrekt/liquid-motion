@@ -4,6 +4,7 @@
 // `colors` are [light, dark]. `accent` is the palette's own accent, in the same nine colours as `accents`.
 // `only` marks a look with one set of colours: a mid tone that is neither light nor dark, or a very light or very
 // dark one. It keeps its own accent (the others are too faint on a mid page) and does not follow data-theme.
+// `glass` and `wallpaper` make its surfaces see-through: see the glass entry at the end and src/css/65-glass.css.
 // `inkContrast` asks more of the ink and muted text than the usual 4.5.
 
 const accent = (main, hover, pressed, tint, dark, darkText, darkTint, darkPressed) =>
@@ -161,4 +162,24 @@ export const palettes = {
     '#15100d', '#0f0b09', '#1f1814', '#261e19', '#ece2d8', '#15100d', '#000000/55', '#000000/40', '#ece2d8', '#b7a697',
     '#f0d6bd/8', '#f0d6bd/12', '#f0d6bd/17', '#30261f', '#473930', '#8f7d6f',
     '#bccf98', '#222817', '#e8c27c', '#312410', '#efa192', '#351b15', '#40211a', '#49261e', '#d4b6da', '#2b1e31'])),
+  // Glass: every colour here is solid and is what shows where see-through surfaces are off or can't be drawn. `glass` says
+  // how much of each surface is left (in percent, light and dark) over the `wallpaper`, whose colours lie on the page colour.
+  glass: {
+    name: 'Liquid Glass',
+    accent: accent('#2456d6', '#1d47b4', '#173a93', '#d5e1fd', '#9dbcff', '#b5ccff', '#22335f', '#cbdbff'),
+    colors: {
+      page: ['#eef2fb', '#0c1120'], card: ['#ffffff', '#10172a'], raised: ['#f8faff', '#1b2338'], float: ['#fbfcff', '#1a2235'],
+      inverse: ['#131a2c', '#e6ecfb'], 'on-inverse': ['#ffffff', '#10172a'],
+      'shadow-far': ['#1b2a55/18', '#000000/45'], 'shadow-near': ['#1b2a55/8', '#000000/30'],
+      ink: ['#0f1729', '#edf1fd'], muted: ['#3d4761', '#c3cbe0'],
+      control: ['#2c3f78/9', '#dfe8ff/10'], 'control-hover': ['#2c3f78/14', '#dfe8ff/15'], 'control-pressed': ['#2c3f78/19', '#dfe8ff/20'],
+      line: ['#d8dfef', '#2c3650'], 'line-strong': ['#b6c1da', '#43506f'], 'line-control': ['#616c87', '#939fbc'],
+      green: ['#17563a', '#a9e0b8'], 'green-tint': ['#cdeeda', '#1d3a30'],
+      yellow: ['#654406', '#f0d48c'], 'yellow-tint': ['#f7e6b8', '#3d3420'],
+      red: ['#8f1d2b', '#ffb3b8'], 'red-tint': ['#fbd9dc', '#452530'], 'red-hover': ['#f6cbcf', '#512b38'], 'red-pressed': ['#f1bfc4', '#5c313f'],
+      purple: ['#4d3392', '#cdbcf8'], 'purple-tint': ['#e5dcfb', '#342c54'],
+    },
+    wallpaper: [['#ffd9b0', '#aecbff', '#d3c4ff', '#b5ecd6'], ['#4a2c3a', '#173a78', '#3b2a72', '#0f4a48']],
+    glass: { panel: [77, 78], bar: [62, 62], card: [58, 58], dark: [84, 88] },
+  },
 };

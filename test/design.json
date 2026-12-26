@@ -32,7 +32,7 @@
    "state": "Primary, Focus",
    "width": 81,
    "height": 40,
-   "fill": "accent-fill",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -86,7 +86,7 @@
    "state": "Secondary, Focus",
    "width": 81,
    "height": 40,
-   "fill": "control",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -140,7 +140,7 @@
    "state": "Quiet, Focus",
    "width": 73,
    "height": 40,
-   "fill": "none",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -194,7 +194,7 @@
    "state": "Danger, Focus",
    "width": 81,
    "height": 40,
-   "fill": "red-tint",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -248,7 +248,7 @@
    "state": "Primary, Focus",
    "width": 66,
    "height": 32,
-   "fill": "accent-fill",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -293,7 +293,7 @@
    "state": "Secondary, Focus",
    "width": 66,
    "height": 32,
-   "fill": "control",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -338,7 +338,7 @@
    "state": "Quiet, Focus",
    "width": 66,
    "height": 32,
-   "fill": "none",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -383,7 +383,7 @@
    "state": "Danger, Focus",
    "width": 66,
    "height": 32,
-   "fill": "red-tint",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -428,7 +428,7 @@
    "state": "Quiet, Focus",
    "width": 40,
    "height": 40,
-   "fill": "none",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -473,7 +473,7 @@
    "state": "Secondary, Focus",
    "width": 40,
    "height": 40,
-   "fill": "control",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -518,7 +518,7 @@
    "state": "Primary, Focus",
    "width": 40,
    "height": 40,
-   "fill": "accent-fill",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -563,7 +563,7 @@
    "state": "Focus",
    "width": 79,
    "height": 32,
-   "fill": "none",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -608,7 +608,7 @@
    "state": "Focus",
    "width": 104,
    "height": 24,
-   "fill": "none",
+   "fill": "focus",
    "radius": "4",
    "opacity": 1
   },
@@ -635,7 +635,7 @@
    "state": "Focus",
    "width": 240,
    "height": 44,
-   "fill": "control",
+   "fill": "accent-soft-hover",
    "radius": "radius-field",
    "opacity": 1
   },
@@ -689,7 +689,7 @@
    "state": "Focus",
    "width": 240,
    "height": 96,
-   "fill": "control",
+   "fill": "accent-soft-hover",
    "radius": "radius-field",
    "opacity": 1
   },
@@ -743,7 +743,7 @@
    "state": "Focus",
    "width": 240,
    "height": 44,
-   "fill": "control",
+   "fill": "accent-soft-hover",
    "radius": "radius-field",
    "opacity": 1
   },
@@ -788,7 +788,7 @@
    "state": "Focus",
    "width": 240,
    "height": 44,
-   "fill": "control",
+   "fill": "accent-soft-hover",
    "radius": "radius-field",
    "opacity": 1
   },
@@ -833,7 +833,7 @@
    "state": "Focus",
    "width": 240,
    "height": 40,
-   "fill": "control",
+   "fill": "accent-soft-hover",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -878,7 +878,7 @@
    "state": "Focus",
    "width": 240,
    "height": 44,
-   "fill": "control",
+   "fill": "accent-soft-hover",
    "radius": "radius-field",
    "opacity": 1
   },
@@ -941,7 +941,7 @@
    "state": "Focus",
    "width": 86,
    "height": 40,
-   "fill": "control",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -986,7 +986,7 @@
    "state": "Focus",
    "width": 240,
    "height": 44,
-   "fill": "control",
+   "fill": "focus",
    "radius": "radius-field",
    "opacity": 1
   },
@@ -1058,7 +1058,7 @@
    "state": "Focus",
    "width": 76,
    "height": 36,
-   "fill": "control",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -1103,7 +1103,7 @@
    "state": "Picked focus",
    "width": 102,
    "height": 36,
-   "fill": "accent-soft",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -1148,7 +1148,7 @@
    "state": "Focus",
    "width": 103,
    "height": 32,
-   "fill": "none",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -1490,7 +1490,7 @@
    "state": "Focus",
    "width": 300,
    "height": 136,
-   "fill": "control",
+   "fill": "focus",
    "radius": "radius-panel",
    "opacity": 1
   },
@@ -1643,7 +1643,7 @@
    "state": "Focus",
    "width": 216,
    "height": 40,
-   "fill": "none",
+   "fill": "focus",
    "radius": "radius-field",
    "opacity": 1
   },
@@ -1733,7 +1733,7 @@
    "state": "Focus",
    "width": 72,
    "height": 40,
-   "fill": "none",
+   "fill": "focus",
    "radius": "radius-field",
    "opacity": 1
   },
@@ -1841,7 +1841,7 @@
    "state": "Focus",
    "width": 36,
    "height": 36,
-   "fill": "none",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -1922,7 +1922,7 @@
    "state": "Focus",
    "width": 42,
    "height": 24,
-   "fill": "none",
+   "fill": "focus",
    "radius": "6",
    "opacity": 1
   },
@@ -2057,7 +2057,7 @@
    "state": "Focus",
    "width": 260,
    "height": 102,
-   "fill": "raised",
+   "fill": "focus",
    "radius": "radius-panel",
    "opacity": 1
   },
@@ -2102,7 +2102,7 @@
    "state": "Focus",
    "width": 320,
    "height": 64,
-   "fill": "none",
+   "fill": "focus",
    "radius": "radius-field",
    "opacity": 1
   },
@@ -2444,7 +2444,7 @@
    "state": "Focus",
    "width": 158,
    "height": 40,
-   "fill": "control",
+   "fill": "focus",
    "radius": "radius-control",
    "opacity": 1
   },
@@ -2489,7 +2489,7 @@
    "state": "Focus",
    "width": 260,
    "height": 44,
-   "fill": "control",
+   "fill": "focus",
    "radius": "radius-field",
    "opacity": 1
   },
@@ -2597,7 +2597,7 @@
    "state": "Focus",
    "width": 80,
    "height": 62,
-   "fill": "none",
+   "fill": "focus",
    "radius": "16",
    "opacity": 1
   },

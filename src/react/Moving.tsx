@@ -65,9 +65,9 @@ export function Pagination({ page, pages, onPage, words = { back: 'Previous page
   return (
     <nav aria-label="Pages" {...rest} className={className}>
       <ul className="ui-pages">
-        <li><button type="button" className="ui-page" aria-label={words.back} disabled={page <= 1} onClick={() => onPage(page - 1)}><Icon name="chevron-left" /></button></li>
+        <li><button type="button" className="ui-page" aria-label={words.back} aria-disabled={page <= 1 || undefined} onClick={() => { if (page > 1) onPage(page - 1); }}><Icon name="chevron-left" /></button></li>
         {pageNumbers(page, pages).map((n, i) => <li key={n ?? `gap-${i}`}>{n === null ? <span className="ui-page-gap" aria-hidden style={{ display: 'block' }}>…</span> : <button type="button" className="ui-page" aria-label={`${words.page} ${n}`} aria-current={n === page ? 'page' : undefined} onClick={() => { if (n !== page) onPage(n); }}>{n}</button>}</li>)}
-        <li><button type="button" className="ui-page" aria-label={words.next} disabled={page >= pages} onClick={() => onPage(page + 1)}><Icon name="chevron-right" /></button></li>
+        <li><button type="button" className="ui-page" aria-label={words.next} aria-disabled={page >= pages || undefined} onClick={() => { if (page < pages) onPage(page + 1); }}><Icon name="chevron-right" /></button></li>
       </ul>
     </nav>
   );

@@ -3,3 +3,5 @@ node_modules/
 *.tgz
 /.site/
 /site/.examples/
+# The list of what the owner still has to look at, kept on this computer.
+/human-checks.md

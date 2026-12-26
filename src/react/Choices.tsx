@@ -46,10 +46,11 @@ export function MultiChoices({ options, value, defaultValue = [], onValue, disab
 
 type CheckProps = Props<'input', { label: ReactNode; hint?: ReactNode; onValue?: (on: boolean) => void }>;
 function Check({ label, hint, onValue, onChange, className, ...rest }: CheckProps) {
-  const id = useId();
+  // Not the id of the row: a row may hold several of these. Its label comes before their own instead.
+  const id = useId(), { id: _, ...row } = useRow(rest), rowLabel = useRowLabel(), named = !rest['aria-label'] && (hint || rowLabel);
   return (
     <label className="ui-check">
-      <input type="checkbox" aria-labelledby={hint ? `${id}-name` : undefined} aria-describedby={hint ? id : undefined} {...rest} onChange={(e) => { onChange?.(e); onValue?.(e.currentTarget.checked); }} className={className} />
+      <input type="checkbox" aria-labelledby={named ? cx(rowLabel, `${id}-name`) : undefined} {...rest} {...row} aria-describedby={cx(!!hint && id, row['aria-describedby']) || undefined} onChange={(e) => { onChange?.(e); onValue?.(e.currentTarget.checked); }} className={className} />
       <span className="ui-check-text"><span id={`${id}-name`}>{label}</span>{hint && <span className="ui-hint" id={id}>{hint}</span>}</span>
     </label>
   );

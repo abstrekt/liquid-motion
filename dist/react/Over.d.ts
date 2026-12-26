@@ -59,7 +59,7 @@ export type ToastMessage = {
 type ShowToast = (message: ToastMessage | string) => () => void;
 /** Gives a function that shows a short message at the bottom right: `toast('Saved')`. What it gives back ends that message early. */
 export declare function useToast(): ShowToast;
-/** Put this once around the app. It shows the last three messages. */
+/** Put this once around the app. It shows the last three messages, on top of an open dialog too. */
 export declare function Toasts({ children, closeLabel }: {
     children: ReactNode;
     closeLabel?: string;

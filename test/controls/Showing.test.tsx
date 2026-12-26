@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import { Avatar, Chip, CopyButton, ErrorView, ListRow, Notice, Progress, Table, type Sort } from '../../src/react/index.ts';
-import { box, show } from './setup.tsx';
+import { show } from './setup.tsx';
 
 const rows = [{ id: '1', name: 'Ada', files: 3 }, { id: '2', name: 'Grace', files: 1 }];
 const columns = [{ key: 'name', label: 'Name', sortable: true }, { key: 'files', label: 'Files', align: 'end' as const }];
@@ -35,11 +35,13 @@ it('table: says when it is loading and when it is empty', async () => {
 it('copy button copies, says so, and keeps its size', async () => {
   const write = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
   await show(<CopyButton text="npm test" />);
-  const button = page.getByRole('button'), before = box(button.element());
+  // Layout size, which the swell of a hover doesn't change.
+  const size = (el: Element) => [(el as HTMLElement).offsetWidth, (el as HTMLElement).offsetHeight];
+  const button = page.getByRole('button'), before = size(button.element());
   await button.click();
   expect(write).toHaveBeenCalledWith('npm test');
   await expect.element(page.getByRole('status')).toHaveTextContent('Copied');
-  expect(box(button.element())).toEqual(before);
+  expect(size(button.element())).toEqual(before);
   write.mockRejectedValue(new Error('refused'));
 });
 it('copy button does not claim a copy that was refused', async () => {

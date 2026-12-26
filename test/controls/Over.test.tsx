@@ -27,7 +27,8 @@ it('menu: picking closes it, and it lies under its button', async () => {
   const button = page.getByRole('button', { name: 'File' });
   await button.click();
   const a = button.element().getBoundingClientRect(), b = page.getByRole('menu').element().getBoundingClientRect();
-  expect([Math.round(b.left - a.left), Math.round(b.top - a.bottom)]).toEqual([0, 6]);
+  // + 0 turns -0 into 0: the swollen button's edge sits a fraction of a pixel outside the menu's.
+  expect([Math.round(b.left - a.left) + 0, Math.round(b.top - a.bottom)]).toEqual([0, 6]);
   await keys('{Enter}');
   expect(rename).toHaveBeenCalledOnce();
   await expect.element(button).toHaveAttribute('aria-expanded', 'false');
@@ -66,6 +67,7 @@ it('toast: sits 24 from the bottom right, and its action works once', async () =
   await show(<Toasts><Send undo={undo} /></Toasts>);
   await page.getByRole('button', { name: 'Send' }).click();
   await expect.poll(() => document.querySelector('.ui-toasts')!.textContent).toContain('Sent');
+  await Promise.all(document.querySelector('.ui-toast')!.getAnimations().map((a) => a.finished));
   const at = document.querySelector('.ui-toast')!.getBoundingClientRect();
   expect([Math.round(innerWidth - at.right), Math.round(innerHeight - at.bottom)]).toEqual([24, 24]);
   await page.getByRole('button', { name: 'Undo' }).click();

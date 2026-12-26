@@ -1,11 +1,126 @@
-/* Movement. Panels grow open only when a project turned it on (startMotion), and nothing here plays for a reader who asked for less. */
+/* Movement. The liquid feel is plain CSS and needs no script: a control swells when reached, squashes when pressed and
+   springs back when let go. startMotion adds the icons' own moves, the sliding markers and panels that grow open.
+   Nothing here plays for a reader who asked for less. */
 svg.ui-icon { overflow: visible; }
 svg.ui-icon > g, svg.ui-icon > g > * { transform-box: view-box; }
-@keyframes ui-open { from { opacity: 0; transform: scale(.94); } }
-@keyframes ui-rise { from { opacity: 0; transform: translateY(12px); } }
+/* Out of a drop: the corners start round and the panel flows out to its own shape. It ends past its edge, so its shadow is never cut. */
+@keyframes ui-open { from { opacity: 0; scale: .92; } 60% { opacity: 1; } }
+/* Its own animation on a slower curve: on the spring the drop would be gone before it was seen */
+@keyframes ui-pour { from { clip-path: inset(30% 36% round 50%); } to { clip-path: inset(-48px round 24px); } }
+/* Gel on the move: the front is round, the back is dragged out, and at its stop it squashes and bulges back. */
+@keyframes ui-rise {
+  from { opacity: 0; translate: 0 16px; scale: .94 1.08; border-radius: 50% 50% 4px 4px / 80% 80% 4px 4px; }
+  55% { opacity: 1; translate: 0 -2px; scale: 1.04 .95; }
+  78% { scale: .98 1.02; }
+}
+/* A toast comes in from the side, a sheet too: the edge that leads is round, the one behind trails */
+@keyframes ui-flow-in {
+  from { opacity: 0; translate: 48px 0; scale: 1.14 .9; border-radius: 40px 4px 4px 40px / 50% 4px 4px 50%; }
+  55% { opacity: 1; translate: -5px 0; scale: .95 1.05; }
+  78% { scale: 1.02 .98; }
+}
+/* A sheet crosses its whole width, so it has a slower clock of its own. The way and the shape are two animations: the way then never waits for the page to be painted. */
+@keyframes ui-flow-sheet { from { translate: 100% 0; } }
+@keyframes ui-round-sheet { from { border-radius: 44px 0 0 44px / 40% 0 0 40%; } }
+/* How a moving part is moving. The script sets these on the part itself while it moves. */
+:root { --ui-gel: none; --ui-gel-off: 0px; }
+/* The dials, for the page, a part of it or one control: how much things give (0 to 2), how thick the liquid is
+   (.25 water, 4 honey), how fast it all goes (.25 to 3), and how a press is answered (rings, gel, bend, splash, spread
+   or none), and how typing is (swell, ripple, follow or none). They weigh nothing here, so a project's own values win wherever they are loaded. */
+:where(:root) { --ui-liquid: 1.25; --ui-viscosity: 2.6; --ui-speed: 1; --ui-press: rings; --ui-typing: none; }
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-motion] :is(.ui-menu, .ui-popover, .ui-options):popover-open { transform-origin: 24px 0; animation: ui-open 180ms cubic-bezier(.2, .8, .2, 1); }
-  :root[data-motion] .ui-dialog:not(.ui-sheet):modal { animation: ui-open 240ms cubic-bezier(.2, .8, .2, 1); }
+  /* Everything that answers the pointer. Letting go uses the spring, so release bounces. */
+  :where(.ui-button, .ui-choice, .ui-tab, .ui-page, .ui-side-item, .ui-option, .ui-row, .ui-card-link, .ui-chip-remove, .ui-sort, .ui-toast-action, .ui-dropdown-button, .ui-drop, .ui-input, .ui-search, .ui-number, .ui-select > select, .ui-crumbs a, .ui-step > a, .ui-link, .ui-table tbody > tr) {
+    --ui-grow: 1; --ui-squish: .96;
+  }
+  :is(.ui-button, .ui-choice, .ui-tab, .ui-page, .ui-side-item, .ui-option, .ui-row, .ui-card-link, .ui-chip-remove, .ui-sort, .ui-toast-action, .ui-dropdown-button, .ui-drop, .ui-input, .ui-search, .ui-number, .ui-select > select, .ui-crumbs a, .ui-step > a, .ui-link, .ui-table tbody > tr) {
+    transition: background-color var(--ui-duration-slow) var(--ui-ease),
+      scale var(--ui-duration-liquid) var(--ui-ease-liquid);
+  }
+  .ui-link { display: inline-block; }
+  /* Small free controls swell */
+  :where(.ui-button, .ui-choice, .ui-page, .ui-chip-remove, .ui-sort, .ui-toast-action, .ui-dropdown-button) { --ui-grow: 1.04; --ui-squish: .93; }
+  :where(.ui-button-wide, .ui-dropdown-wide > .ui-dropdown-button, .ui-card-link, .ui-drop) { --ui-grow: 1.01; --ui-squish: .98; }
+  /* Hover only swells, with no squash or wobble, so it never reads as a press. Rows and fields, which never grow, fade. */
+  :is(.ui-button, .ui-choice, .ui-page, .ui-chip-remove, .ui-sort, .ui-toast-action, .ui-dropdown-button, .ui-card-link, .ui-drop, .ui-link):hover:not(:disabled, [aria-disabled=true], :has(:disabled)) {
+    scale: var(--ui-grow);
+  }
+  :is(.ui-button, .ui-choice, .ui-tab, .ui-page, .ui-side-item, .ui-option, .ui-row:is(a, button), .ui-card-link, .ui-chip-remove, .ui-sort, .ui-toast-action, .ui-dropdown-button, .ui-drop, .ui-crumbs a, .ui-step > a, .ui-link, .ui-select > select):active:not(:disabled, [aria-disabled=true], :has(:disabled)) {
+    scale: var(--ui-squish); animation: none; transition-duration: var(--ui-duration-press);
+  }
+  /* A segmented part holds still, because the pill is tied to it: a part that swells sends the pill after a moving target.
+     Its words answer the press instead. */
+  .ui-segmented > .ui-choice.ui-choice.ui-choice { scale: 1; animation: none; }
+  .ui-segmented > .ui-choice > span { transition: scale var(--ui-duration-liquid) var(--ui-ease-liquid); }
+  .ui-segmented > .ui-choice:active:not(:has(:disabled)) > span { scale: .93; transition-duration: var(--ui-duration-press); }
+
+  /* Icons swell under the pointer, squash when pressed, spring back */
+  /* Theirs only once movement is on, like the rest of an icon's moves */
+  :root[data-motion] .ui-icon { transition: scale var(--ui-duration-liquid) var(--ui-ease-liquid), rotate var(--ui-duration-liquid) var(--ui-ease-liquid); }
+  :root[data-motion] :is(button, a, label, summary, [role=option], [role=menuitem]):hover:not(:disabled, [aria-disabled=true]) .ui-icon, :root[data-motion] .ui-icon:hover { scale: 1.16; }
+  :root[data-motion] :is(button, a, label, summary, [role=option], [role=menuitem]):active:not(:disabled, [aria-disabled=true]) .ui-icon { scale: .8; transition-duration: var(--ui-duration-press); }
+
+  /* Checkbox, radio and switch */
+  .ui-checkbox, .ui-radio, .ui-switch { transition: background-color var(--ui-duration-slow) var(--ui-ease), scale var(--ui-duration-liquid) var(--ui-ease-liquid); }
+  .ui-check:hover > :is(.ui-checkbox, .ui-radio, .ui-switch):not(:disabled) { scale: 1.08; }
+  .ui-check:active > :is(.ui-checkbox, .ui-radio):not(:disabled) { scale: .86; transition-duration: var(--ui-duration-press); }
+  /* Without the script the thumb only glides. With it, it is one body of gel: see gel.ts and the end of this file */
+  .ui-switch::before { transition: inset-inline-start var(--ui-duration-lead) var(--ui-ease-lead), inset-inline-end var(--ui-duration-lead) var(--ui-ease-lead), background-color var(--ui-duration-slow) var(--ui-ease); }
+  .ui-check:active > .ui-switch:not(:disabled, :checked)::before, .ui-switch:active:not(:disabled, :checked)::before { inset-inline-end: 13px; }
+  .ui-check:active > .ui-switch:checked:not(:disabled)::before, .ui-switch:checked:active:not(:disabled)::before { inset-inline-start: 13px; }
+
+  /* Slider thumb: swells under the pointer and a little more in the hand */
+  .ui-slider::-webkit-slider-thumb { transition: scale var(--ui-duration-liquid) var(--ui-ease-liquid); }
+  .ui-slider::-moz-range-thumb { transition: scale var(--ui-duration-liquid) var(--ui-ease-liquid); }
+  .ui-slider:hover:not(:disabled)::-webkit-slider-thumb { scale: 1.1; }
+  .ui-slider:hover:not(:disabled)::-moz-range-thumb { scale: 1.1; }
+  .ui-slider:active:not(:disabled)::-webkit-slider-thumb { scale: 1.18; }
+  .ui-slider:active:not(:disabled)::-moz-range-thumb { scale: 1.18; }
+
+  .ui-progress::-webkit-progress-value { transition: inline-size var(--ui-duration-liquid) var(--ui-ease-liquid); }
+  .ui-toast { animation: ui-open var(--ui-duration-liquid) var(--ui-ease-liquid), ui-pour var(--ui-duration-liquid) var(--ui-ease-lead); }
+  .ui-toasts > .ui-toast { animation: ui-flow-in var(--ui-duration-liquid) var(--ui-ease-lead); }
+  /* With the script only a new one comes in (arrive.ts): the whole pile is shown again for each */
+  :root[data-motion] .ui-toasts > .ui-toast { animation: none; }
+  .ui-tooltip:popover-open { animation: ui-open var(--ui-duration-liquid) var(--ui-ease-liquid), ui-pour var(--ui-duration-liquid) var(--ui-ease-lead); }
+
+  :root[data-motion] :is(.ui-menu, .ui-popover, .ui-options):popover-open { transform-origin: 24px 0; animation: ui-open var(--ui-duration-liquid) var(--ui-ease-liquid), ui-pour var(--ui-duration-liquid) var(--ui-ease-lead); }
+  :root[data-motion] .ui-dialog:not(.ui-sheet):modal { animation: ui-open var(--ui-duration-liquid) var(--ui-ease-liquid), ui-pour var(--ui-duration-liquid) var(--ui-ease-lead); }
+  :root[data-motion] .ui-sheet:modal { animation: ui-flow-sheet var(--ui-duration-far) var(--ui-ease-far), ui-round-sheet var(--ui-duration-far) var(--ui-ease-lead); }
   /* A list that has just come: put it on the list, and its first ten rows rise one after another */
-  .ui-arrive > :nth-child(-n+10) { animation: ui-rise 320ms cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(40ms * (sibling-index() - 1)); }
+  .ui-arrive > :nth-child(-n+10) { animation: ui-rise var(--ui-duration-liquid) var(--ui-ease-liquid) backwards; animation-delay: calc(40ms * (sibling-index() - 1)); }
+
+  /* Segmented: one pill that flows to the picked part. It comes after the parts, which is what lets it be tied to them.
+     Where the browser can't tie it, the picked part keeps its own fill. */
+  @supports (anchor-scope: all) {
+    .ui-segmented { --ui-gel-fill: var(--ui-glass-drop, conic-gradient(var(--ui-accent-soft) 0 0)); position: relative; isolation: isolate; anchor-scope: --ui-picked; }
+    .ui-segmented > .ui-choice:has(:checked) { anchor-name: --ui-picked; }
+    .ui-segmented > .ui-choice:has(:checked), .ui-segmented > .ui-choice:has(:checked):is(:hover, :active):not(:has(:disabled)) { background: none; }
+    .ui-segmented:has(:checked)::after { content: ""; position: absolute; z-index: -1; position-anchor: --ui-picked; top: anchor(top); bottom: anchor(bottom); left: anchor(left); right: anchor(right); border-radius: var(--ui-radius-control); background: var(--ui-glass-drop, var(--ui-accent-soft)); }
+    /* Both edges on one clock, so it never waits stretched. The script moves it itself. */
+    .ui-segmented::after { transition: left var(--ui-duration-lead) var(--ui-ease-lead), right var(--ui-duration-lead) var(--ui-ease-lead), top var(--ui-duration-lead) var(--ui-ease-lead), bottom var(--ui-duration-lead) var(--ui-ease-lead); }
+    :root[data-motion] .ui-segmented::after { transition: none; }
+  }
+
+  /* Gel: the script writes the outline of the moving body in --ui-gel while it moves. The colour is painted far past the
+     element's own box and cut to that one outline, so the body can be any shape and is never made of several. */
+  :root[data-motion] .ui-switch.ui-switch::before { inset-inline: 3px 19px; color: var(--ui-card); transition: background-color var(--ui-duration-slow) var(--ui-ease), color var(--ui-duration-slow) var(--ui-ease); }
+  :root[data-motion] .ui-switch.ui-switch:checked::before { inset-inline: 19px 3px; color: var(--ui-on-accent); }
+  .ui-switch[style*="--ui-gel"]::before { border-image: var(--ui-gel-fill, conic-gradient(var(--ui-glass-bead, currentColor) 0 0)) fill 0 / 0 / 99px; clip-path: var(--ui-gel); }
+  .ui-segmented[style*="--ui-gel"]:has(:checked)::after { background: none; border-image: var(--ui-gel-fill) fill 0 / 0 / 9999px; clip-path: var(--ui-gel); }
+  .ui-slider[style*="--ui-gel"]::-webkit-slider-thumb { border-image: conic-gradient(var(--ui-slider-fill) 0 0) fill 0 / 0 / 9999px; clip-path: var(--ui-gel); transform-origin: calc(50% + var(--ui-gel-off)) 50%; }
+  .ui-slider[style*="--ui-gel"]::-moz-range-thumb { border-image: conic-gradient(var(--ui-slider-fill) 0 0) fill 0 / 0 / 9999px; clip-path: var(--ui-gel); transform-origin: calc(50% + var(--ui-gel-off)) 50%; }
+}
+
+/* Leaving. The browser closes a panel at once, so the keyboard and the pointer are back on the page; only its picture stays, as long as
+   arrive.ts has written on it, and goes back the way it came. Without that, or with less movement asked for, it is simply gone. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (overlay: auto) {
+    :root[data-motion] :is(.ui-dialog, .ui-menu, .ui-popover, .ui-options, .ui-tooltip[popover]) { --ui-leave: 0s; transition: opacity var(--ui-duration-fast) var(--ui-ease), display var(--ui-leave) allow-discrete, overlay var(--ui-leave) allow-discrete; }
+    :root[data-motion] .ui-dialog::backdrop { transition: background-color var(--ui-leave) var(--ui-ease), display var(--ui-leave) allow-discrete, overlay var(--ui-leave) allow-discrete; }
+    :root[data-motion] .ui-dialog:not([open])::backdrop { background-color: transparent; }
+    :root[data-motion] :is(.ui-dialog:not([open]), :is(.ui-menu, .ui-popover, .ui-options, .ui-tooltip[popover]):not(:popover-open)) { pointer-events: none; }
+    /* It keeps its own layout on the way. */
+    :root[data-motion] :is(.ui-sheet, .ui-sheet > form) { flex-direction: column; }
+  }
 }

@@ -16,14 +16,20 @@ const rules = () => { const all: { rule: Rule; selector: string }[] = []; for (c
 
 describe('the CSS keeps the rules', () => {
   // A tooltip on plain HTML shows itself on hover, which is its whole job.
-  it('hover and press only change colours', () => {
+  it('hover and press only change colours, and shape only for a reader who did not ask for less movement', () => {
     const allowed = /^(background(-color)?|color|border-color|outline-color|text-decoration-color|opacity|--ui-[a-z-]*(ink|fill))$/;
-    const bad = rules().filter(({ selector }) => /:(hover|active)/.test(selector) && !/ui-tooltip-spot/.test(selector)).flatMap(({ rule, selector }) => rule.nodes.filter((n) => n.type === 'decl' && !allowed.test(n.prop)).map((n) => `${selector}: ${n}`));
+    const shape = /^(scale|animation|transition-duration|inset-inline-(start|end))$/;
+    const calm = (rule: Rule) => { for (let up = rule.parent as Container | undefined; up; up = up.parent as Container | undefined) if ('params' in up && String(up.params).includes('prefers-reduced-motion: no-preference')) return true; return false; };
+    const bad = rules().filter(({ selector }) => /:(hover|active)/.test(selector) && !/ui-tooltip-spot/.test(selector)).flatMap(({ rule, selector }) => rule.nodes.filter((n) => n.type === 'decl' && !allowed.test(n.prop) && !(shape.test(n.prop) && calm(rule))).map((n) => `${selector}: ${n}`));
     expect(bad).toEqual([]);
   });
   it('a line is drawn only where the rules allow one', () => {
-    const allowed = /ui-(picture|table|list|row|keyvalue|divider|busy|spinner|button\[aria-busy=true\]::after)/;
+    const allowed = /ui-(busy|spinner|button\[aria-busy=true\]::after)/;
     const bad = rules().flatMap(({ rule, selector }) => rule.nodes.filter((n) => n.type === 'decl' && /^border(-(top|bottom|left|right|block|inline)(-(start|end))?)?$/.test(n.prop) && n.value !== '0' && !allowed.test(selector) && !(rule.parent && 'params' in rule.parent && String(rule.parent.params).includes('forced-colors'))).map((n) => `${selector}: ${n}`));
+    expect(bad).toEqual([]);
+  });
+  it('no shadow is used as a line', () => {
+    const bad = rules().flatMap(({ rule, selector }) => rule.nodes.filter((n) => n.type === 'decl' && n.prop === 'box-shadow' && /inset|\b0 0 0 1px/.test(n.value)).map((n) => `${selector}: ${n}`));
     expect(bad).toEqual([]);
   });
   // The transparent one is kept: it shows where the computer forces its own colours.

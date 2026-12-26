@@ -1,5 +1,30 @@
 # Changes
 
+## Unreleased
+
+- **Renamed to Liquid Motion**, a borderless liquid design system. The package is now `@abstrekt/liquid-motion` (was `unlined`): change the name in your imports. Class names and variables are the same. It has a new icon.
+- **Liquid motion.** With `<Motion />` or `startMotion()`, a slider's ball, a switch's thumb and the segmented pill are each one body of gel: its back lags behind its front, so it draws out with speed, bends the other way in reverse and flattens a little when it stops. Toasts, the side sheet and arriving rows stretch and squash as they land. Controls swell gently on hover, squash on press and spring back on release with the stylesheet alone; the switch thumb and segmented pill glide. With the script, side menu pills and the tab line travel as a drop, and a radio's dot forms from two drops, and a checkbox or chip draws its tick. The wide side menu draws its current page as a layer of its own. Not played for a reader who asked for less movement.
+- **Three dials for the movement:** `--ui-liquid` (0 to 2, how much things bend), `--ui-viscosity` (.25 water to 4 honey) and `--ui-speed` (.25 to 3), on the page or on any part of it. They start at 1.25, 2.6 and 1.
+- **Five kinds of press, or none:** `--ui-press` is `rings`, `gel`, `bend`, `splash`, `spread` or `none`, on the page or on any part of it. It starts as `rings`. The pill of a side menu and of a segmented choice moves in the same kind. A `splash` heaps up, stretches into a drop on a thinning neck and sinks back in, taller the nearer to the top edge it was pressed.
+- **Typing can move too:** `--ui-typing` is `swell`, `ripple`, `follow` or `none`. The box answers every key at the text cursor. It starts as `none`.
+- **Faster markers:** the highlight of a side menu and the line under tabs glide to the next item in about 410 ms, not 700. The farther it is, the faster they go: a jump over a whole menu is over sooner than one to the next item, by up to a third. The marker no longer stretches over all the items in between.
+- **A Liquid Glass theme:** `data-palette="glass"`, light and dark. Panels and the top bar blur what is behind them, their rim bends it like a lens in Chrome and Edge, and a soft wallpaper lies behind the page. It turns solid for readers who ask for less transparency or more contrast. New: `--ui-wallpaper` and the class `ui-wallpaper`.
+- **A clearer place for the keyboard:** the control that has it is filled with a stronger tint, at least 3 to 1 against its resting look, and its words follow (`--ui-focus`, `--ui-on-focus`).
+- **Closing moves too:** dialogs, side sheets, popovers and menus leave the way they came, in about half the time.
+- **Safer closing:** a dialog or side sheet with `closeOutside` closes only when the press begins and ends outside it. Dragging out of a text box no longer closes it.
+- **Messages stay in reach:** a toast shows above an open dialog, waits while the pointer or the keyboard is on it, and one with `stay` is never pushed out.
+- **More for screen readers and keyboards:** a checkbox in a `Field` is linked to its error, a menu opens on Arrow Down, page buttons keep the keyboard on the first and last page.
+- **The live page has everything:** all settings of the movement, and examples of the button link, page outline and long wait.
+- **A switch's thumb** takes the shape of the chosen `--ui-press` as it crosses.
+- **A segmented pill** goes a few pixels past its new place and comes back.
+- **Everything that opens follows `--ui-press`:** side sheets, dialogs, menus, popovers, option lists, tooltips, toasts and `.ui-arrive` rows each come in as the chosen liquid. This needs `<Motion />` or `startMotion()`; without it they open with one plain movement.
+- **A calmer side sheet:** it comes in over its own time (`--ui-duration-far`, 420 ms, and `--ui-ease-far`), as it has a longer way to go than the rest. This is the plain CSS motion; with `<Motion />` it follows `--ui-press`.
+- **Lighter presses:** the first press on a page does much less work.
+- **A press is a drop falling in** (`rings`): two soft rings run out from where a button, choice, option or row was pressed, and the water under them faintly bounces off its edge and dies down; a radio or checkbox sends them out from under itself. With the script only.
+- **No lines left:** table and list rows are separated by a small gap, `.ui-divider` is a space without a rule.
+- **More room** between segments, menu options and select options, so two fills never touch.
+- New tokens: `--ui-duration-press`, `--ui-duration-liquid`, `--ui-ease-liquid`, `--ui-duration-far`, `--ui-ease-far`.
+
 ## 0.4.0
 
 The default look changes: keyboard focus is a tint in place of a ring, an empty checkbox, radio, switch or step is a solid shape, and the loading shape has a sweep of light.

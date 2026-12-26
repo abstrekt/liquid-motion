@@ -16,7 +16,7 @@ const rowParts = ({ start, title, detail, end }) => _jsxs(_Fragment, { children:
 export function ListRow({ start, title, detail, end, href, onClick, picked, disabled, className }) {
     const name = cx('ui-row', className), inside = rowParts({ start, title, detail, end: picked ? _jsxs(_Fragment, { children: [end, _jsx(Icon, { name: "check" })] }) : end });
     if (href)
-        return _jsx("li", { children: _jsx("a", { href: href, "aria-current": picked || undefined, className: name, children: inside }) });
+        return _jsx("li", { children: _jsx("a", { href: disabled ? undefined : href, role: disabled ? 'link' : undefined, "aria-disabled": disabled || undefined, "aria-current": picked || undefined, className: name, children: inside }) });
     if (onClick)
         return _jsx("li", { children: _jsx("button", { type: "button", onClick: onClick, disabled: disabled, "aria-pressed": picked, className: name, children: inside }) });
     return _jsx("li", { children: _jsx("div", { className: name, children: inside }) });
@@ -29,7 +29,7 @@ const letters = (name) => { const words = name.trim().split(/\s+/); return [word
 /** A picture, or the first letters of the name when there is none or it doesn't load. */
 export function Avatar({ name, src, size, className, ...rest }) {
     const [failed, setFailed] = useState(), look = cx('ui-avatar', size && `ui-avatar-${size}`, className);
-    return src && failed !== src ? _jsx("img", { src: src, alt: name, className: look, onError: () => setFailed(src) }) : _jsx("span", { role: "img", "aria-label": name, ...rest, className: look, children: letters(name) });
+    return src && failed !== src ? _jsx("img", { alt: name, ...rest, src: src, className: look, onError: () => setFailed(src) }) : _jsx("span", { role: "img", "aria-label": name, ...rest, className: look, children: letters(name) });
 }
 /** Leave `value` out when the end isn't known. */
 export function Progress({ label, value, max = 100, valueText, hideLabel, className, ...rest }) {

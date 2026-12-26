@@ -34,8 +34,9 @@ export function MultiChoices({ options, value, defaultValue = [], onValue, disab
     return (_jsx("div", { role: "group", onKeyDown: press, ...rest, ...row, className: cx('ui-choices', className), children: options.map((o) => choice(o, _jsx("input", { type: "checkbox", name: name, value: o.value, checked: now.includes(o.value), disabled: disabled || o.disabled, onChange: (e) => pick(e.currentTarget.checked ? [...now, o.value] : now.filter((v) => v !== o.value)) }))) }));
 }
 function Check({ label, hint, onValue, onChange, className, ...rest }) {
-    const id = useId();
-    return (_jsxs("label", { className: "ui-check", children: [_jsx("input", { type: "checkbox", "aria-labelledby": hint ? `${id}-name` : undefined, "aria-describedby": hint ? id : undefined, ...rest, onChange: (e) => { onChange?.(e); onValue?.(e.currentTarget.checked); }, className: className }), _jsxs("span", { className: "ui-check-text", children: [_jsx("span", { id: `${id}-name`, children: label }), hint && _jsx("span", { className: "ui-hint", id: id, children: hint })] })] }));
+    // Not the id of the row: a row may hold several of these. Its label comes before their own instead.
+    const id = useId(), { id: _, ...row } = useRow(rest), rowLabel = useRowLabel(), named = !rest['aria-label'] && (hint || rowLabel);
+    return (_jsxs("label", { className: "ui-check", children: [_jsx("input", { type: "checkbox", "aria-labelledby": named ? cx(rowLabel, `${id}-name`) : undefined, ...rest, ...row, "aria-describedby": cx(!!hint && id, row['aria-describedby']) || undefined, onChange: (e) => { onChange?.(e); onValue?.(e.currentTarget.checked); }, className: className }), _jsxs("span", { className: "ui-check-text", children: [_jsx("span", { id: `${id}-name`, children: label }), hint && _jsx("span", { className: "ui-hint", id: id, children: hint })] })] }));
 }
 /** `partly` is the third state, for "some of these". */
 export function Checkbox({ ref: given, className, partly = false, ...rest }) {

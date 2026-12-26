@@ -2,9 +2,16 @@
 .g-shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
 .g-shell > .ui-side-menu { position: sticky; top: 0; height: 100vh; }
 .g-main { padding: 0 40px 120px; min-width: 0; }
-.g-main > .ui-top-bar { margin: 0 -40px; padding-inline: 40px; flex-wrap: wrap; }
-.g-group { padding-top: 48px; scroll-margin-top: 48px; }
-.g-control { display: grid; gap: 16px; padding: 28px 0; border-top: 1px solid var(--ui-line); scroll-margin-top: 64px; }
+.g-top { position: sticky; top: 0; z-index: var(--ui-layer-sticky); margin: 0 -40px; background: var(--ui-glass-bar, var(--ui-page)); -webkit-backdrop-filter: var(--ui-glass-blur, none); backdrop-filter: var(--ui-glass-blur, none); }
+.g-top .ui-top-bar { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.g-top > .ui-top-bar { position: static; padding-inline: 40px; flex-wrap: wrap; }
+.g-dials { display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 4px 40px 12px; color: var(--ui-ink); font: var(--ui-text-small-strong); }
+.g-dials > label { display: grid; grid-template-columns: auto 160px 190px; gap: 12px; align-items: center; }
+.g-press { display: flex; align-items: center; gap: 12px; }
+.g-dials code { color: var(--ui-muted); font: var(--ui-text-code); }
+.g-group { padding-top: 48px; scroll-margin-top: 104px; }
+.g-control { display: grid; gap: 16px; padding: 28px 0; scroll-margin-top: 120px; }
+.g-away *, .g-away *::before, .g-away *::after { animation-play-state: paused !important; }
 .g-states { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: flex-start; }
 .g-state { display: grid; gap: 8px; min-width: 0; align-content: start; justify-items: start; }
 .g-state > .g-name { color: var(--ui-muted); font: var(--ui-text-caption); }
@@ -22,8 +29,11 @@
 .g-bars { display: flex; align-items: flex-end; gap: 10px; height: 160px; }
 .g-bars > div { display: grid; gap: 6px; justify-items: center; font: var(--ui-text-caption); color: var(--ui-ink); }
 .g-bars i { width: 48px; border-radius: 4px 4px 0 0; }
-.g-app { display: grid; grid-template-columns: 220px minmax(0, 1fr); border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 1px var(--ui-line); }
+.g-app { display: grid; grid-template-columns: 220px minmax(0, 1fr); border-radius: 20px; overflow: hidden; background: var(--ui-glass-card, var(--ui-card)); }
 .g-app > div { padding: 24px; display: grid; gap: 20px; align-content: start; min-width: 0; }
 .g-form { display: grid; gap: 20px; max-width: 480px; }
 .g-settings { display: grid; gap: 20px; max-width: 640px; }
 @media (max-width: 800px) { .g-shell, .g-app { grid-template-columns: 1fr; } .g-shell > .ui-side-menu { display: none; } .g-surfaces { grid-template-columns: 1fr 1fr; } }
+/* A tray, so a swatch of the page colour is seen without a ring */
+#colours .g-states { padding: 16px; border-radius: 20px; background: var(--ui-control-pressed); }
+.g-surfaces { padding: 8px; border-radius: 24px; background: var(--ui-control-pressed); }

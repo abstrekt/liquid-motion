@@ -17,7 +17,7 @@ const rowParts = ({ start, title, detail, end }: RowParts) => <>{start}<span cla
 /** One row of a List. With `href` or `onClick` the whole row is a link or a button, so `end` can't hold another. */
 export function ListRow({ start, title, detail, end, href, onClick, picked, disabled, className }: RowParts & { href?: string; onClick?: () => void; picked?: boolean; disabled?: boolean; className?: string }) {
   const name = cx('ui-row', className), inside = rowParts({ start, title, detail, end: picked ? <>{end}<Icon name="check" /></> : end });
-  if (href) return <li><a href={href} aria-current={picked || undefined} className={name}>{inside}</a></li>;
+  if (href) return <li><a href={disabled ? undefined : href} role={disabled ? 'link' : undefined} aria-disabled={disabled || undefined} aria-current={picked || undefined} className={name}>{inside}</a></li>;
   if (onClick) return <li><button type="button" onClick={onClick} disabled={disabled} aria-pressed={picked} className={name}>{inside}</button></li>;
   return <li><div className={name}>{inside}</div></li>;
 }
@@ -32,7 +32,7 @@ const letters = (name: string) => { const words = name.trim().split(/\s+/); retu
 /** A picture, or the first letters of the name when there is none or it doesn't load. */
 export function Avatar({ name, src, size, className, ...rest }: Props<'span', { name: string; src?: string; size?: 'small' | 'large' }>) {
   const [failed, setFailed] = useState<string>(), look = cx('ui-avatar', size && `ui-avatar-${size}`, className);
-  return src && failed !== src ? <img src={src} alt={name} className={look} onError={() => setFailed(src)} /> : <span role="img" aria-label={name} {...rest} className={look}>{letters(name)}</span>;
+  return src && failed !== src ? <img alt={name} {...(rest as Props<'img'>)} src={src} className={look} onError={() => setFailed(src)} /> : <span role="img" aria-label={name} {...rest} className={look}>{letters(name)}</span>;
 }
 
 /** Leave `value` out when the end isn't known. */

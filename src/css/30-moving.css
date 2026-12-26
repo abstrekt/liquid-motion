@@ -1,18 +1,20 @@
 /* Side menu */
-.ui-side-menu { display: flex; flex-direction: column; gap: var(--ui-space-4); width: 240px; max-width: 100%; padding: var(--ui-space-12); background: var(--ui-raised); overflow-y: auto; }
+.ui-side-menu { display: flex; flex-direction: column; gap: var(--ui-space-4); width: 240px; max-width: 100%; padding: var(--ui-space-12); background: var(--ui-glass-card, var(--ui-raised)); overflow-y: auto; }
 .ui-side-heading { padding: var(--ui-space-16) var(--ui-space-12) var(--ui-space-4); color: var(--ui-muted); font: var(--ui-text-small-strong); }
 .ui-side-item {
-  display: flex; align-items: center; gap: var(--ui-space-12); min-height: var(--ui-height-control); padding: var(--ui-space-8) var(--ui-space-12); border: 0; border-radius: var(--ui-radius-field);
+  position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--ui-space-12); min-height: var(--ui-height-control); padding: var(--ui-space-8) var(--ui-space-12); border: 0; border-radius: var(--ui-radius-field);
   background: none; color: var(--ui-ink); font: var(--ui-text-body); text-align: start; text-decoration: none; cursor: pointer;
   transition: background-color var(--ui-duration-fast) var(--ui-ease);
 
   > .ui-icon { color: var(--ui-muted); }
   &:hover { background: var(--ui-control); }
   &:active { background: var(--ui-control-hover); }
-  &[aria-current]:where(:not([aria-current=""], [aria-current=false])) { background: var(--ui-accent-soft); font: var(--ui-text-body-strong); }
+  /* The pill is a layer of its own, so it can flow from page to page when movement is on. */
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])) { background: none; font: var(--ui-text-body-strong); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false]))::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--ui-accent-soft); }
   &[aria-current]:where(:not([aria-current=""], [aria-current=false])) > .ui-icon { color: var(--ui-accent-text); }
-  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):hover { background: var(--ui-accent-soft-hover); }
-  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):active { background: var(--ui-accent-soft-pressed); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):hover::before { background: var(--ui-accent-soft-hover); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):active::before { background: var(--ui-accent-soft-pressed); }
   &[aria-disabled=true] { opacity: .5; cursor: default; background: none; }
 }
 .ui-side-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -22,21 +24,19 @@
 /* Slim side menu: 96 wide, the icon above its word */
 .ui-side-menu-slim { gap: var(--ui-space-8); width: 96px; padding: var(--ui-space-24) var(--ui-space-8); scrollbar-width: none; }
 .ui-side-menu-slim .ui-side-item {
-  position: relative; isolation: isolate; flex: none; flex-direction: column; gap: var(--ui-space-6); padding: var(--ui-space-8) var(--ui-space-4); border-radius: 16px; color: var(--ui-muted); font: var(--ui-text-small); text-align: center;
+  flex: none; flex-direction: column; gap: var(--ui-space-6); padding: var(--ui-space-8) var(--ui-space-4); border-radius: 16px; color: var(--ui-muted); font: var(--ui-text-small); text-align: center;
 
   &:hover { color: var(--ui-ink); }
   &:active { color: var(--ui-ink); }
-  /* The pill is a layer of its own, so it can slide from page to page when movement is on. */
-  &[aria-current]:where(:not([aria-current=""], [aria-current=false])) { background: none; color: var(--ui-ink); font: var(--ui-text-small-strong); }
-  &[aria-current]:where(:not([aria-current=""], [aria-current=false]))::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--ui-accent-soft); }
-  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):hover::before { background: var(--ui-accent-soft-hover); }
-  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):active::before { background: var(--ui-accent-soft-pressed); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])) { color: var(--ui-ink); font: var(--ui-text-small-strong); }
   > .ui-side-label { flex: none; max-width: 100%; }
   > .ui-count { position: absolute; top: var(--ui-space-4); left: calc(50% + 4px); min-width: 18px; padding: 1px var(--ui-space-4); background: var(--ui-accent-fill); color: var(--ui-on-accent); }
 }
 
 /* Top bar */
-.ui-top-bar { position: sticky; top: 0; z-index: var(--ui-layer-sticky); display: flex; align-items: center; gap: var(--ui-space-16); min-height: 64px; padding: var(--ui-space-12) var(--ui-space-24); background: var(--ui-page); color: var(--ui-ink); font: var(--ui-text-body); }
+/* What the keyboard reaches scrolls to below the bar, not under it. */
+:where(:root:has(.ui-top-bar)) { scroll-padding-top: 80px; }
+.ui-top-bar { position: sticky; top: 0; z-index: var(--ui-layer-sticky); display: flex; align-items: center; gap: var(--ui-space-16); min-height: 64px; padding: var(--ui-space-12) var(--ui-space-24); background: var(--ui-glass-bar, var(--ui-page)); -webkit-backdrop-filter: var(--ui-glass-blur, none); backdrop-filter: var(--ui-glass-blur, none); color: var(--ui-ink); font: var(--ui-text-body); }
 .ui-top-title { min-width: 0; font: var(--ui-text-heading-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-top-middle { flex: 1; min-width: 0; }
 .ui-top-end { display: flex; align-items: center; gap: var(--ui-space-8); margin-inline-start: auto; }
@@ -63,7 +63,7 @@
 /* Steps: data-state is done, now, again, wrong or nothing. data-open="true" is the one the reader looks at, when that is not the one the work is at. */
 .ui-steps { display: flex; flex-wrap: wrap; gap: var(--ui-space-8) var(--ui-space-24); counter-reset: ui-step; }
 .ui-step { display: flex; align-items: center; gap: var(--ui-space-8); min-height: 24px; color: var(--ui-muted); font: var(--ui-text-body); counter-increment: ui-step; }
-.ui-step::before { content: counter(ui-step); display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--ui-control-pressed); font: var(--ui-text-caption); }
+.ui-step::before { content: counter(ui-step); display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--ui-control-pressed); color: var(--ui-ink); font: var(--ui-text-caption); }
 .ui-step:is([data-state], [data-open=true]) { color: var(--ui-ink); }
 .ui-step[data-state=now]:not([data-open=false]), .ui-step[data-open=true] { font: var(--ui-text-body-strong); }
 .ui-step[data-open=true] { position: relative; }
@@ -83,12 +83,12 @@
   background: none; color: var(--ui-ink); font: var(--ui-text-meta); font-variant-numeric: tabular-nums; text-decoration: none; cursor: pointer;
   transition: background-color var(--ui-duration-fast) var(--ui-ease);
 
-  &:hover:not(:disabled) { background: var(--ui-control); }
-  &:active:not(:disabled) { background: var(--ui-control-hover); }
+  &:hover:not(:disabled, [aria-disabled=true]) { background: var(--ui-control); }
+  &:active:not(:disabled, [aria-disabled=true]) { background: var(--ui-control-hover); }
   &[aria-current]:where(:not([aria-current=""], [aria-current=false])) { background: var(--ui-accent-soft); font: var(--ui-text-meta-strong); }
   &[aria-current]:where(:not([aria-current=""], [aria-current=false])):hover { background: var(--ui-accent-soft-hover); }
   &[aria-current]:where(:not([aria-current=""], [aria-current=false])):active { background: var(--ui-accent-soft-pressed); }
-  &:disabled { opacity: .5; cursor: default; }
+  &:is(:disabled, [aria-disabled=true]) { opacity: .5; cursor: default; }
 }
 .ui-page-gap { min-width: 24px; color: var(--ui-muted); font: var(--ui-text-meta); text-align: center; }
 

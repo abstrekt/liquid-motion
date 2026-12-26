@@ -1,5 +1,5 @@
 /* Card. -link is a card that is a link or a button. */
-.ui-card { display: flex; flex-direction: column; gap: var(--ui-space-12); min-width: 0; padding: var(--ui-space-20); border: 0; border-radius: var(--ui-radius-panel); background: var(--ui-raised); color: var(--ui-ink); font: var(--ui-text-body); text-align: start; text-decoration: none; overflow-wrap: anywhere; }
+.ui-card { display: flex; flex-direction: column; gap: var(--ui-space-12); min-width: 0; padding: var(--ui-space-20); border: 0; border-radius: var(--ui-radius-panel); background: var(--ui-glass-card, var(--ui-raised)); color: var(--ui-ink); font: var(--ui-text-body); text-align: start; text-decoration: none; overflow-wrap: anywhere; }
 .ui-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-12); }
 .ui-card-title { color: var(--ui-ink); font: var(--ui-text-heading-2); }
 .ui-card-link {
@@ -13,11 +13,12 @@
 /* Table: <div class="ui-table-box"><table class="ui-table">. data-align="end" is for numbers. */
 .ui-table-box { max-width: 100%; overflow-x: auto; border-radius: var(--ui-radius-field); }
 .ui-table {
-  width: 100%; border-collapse: collapse; color: var(--ui-ink); font: var(--ui-text-body); text-align: start;
+  width: 100%; border-collapse: separate; border-spacing: 0 var(--ui-space-4); color: var(--ui-ink); font: var(--ui-text-body); text-align: start;
 
   th, td { padding: var(--ui-space-12); text-align: start; vertical-align: middle; }
   th { color: var(--ui-muted); font: var(--ui-text-small-strong); white-space: nowrap; padding-block: var(--ui-space-8); }
-  tbody > tr { border-top: 1px solid var(--ui-line); }
+  tbody > tr > :first-child { border-start-start-radius: var(--ui-radius-check); border-end-start-radius: var(--ui-radius-check); }
+  tbody > tr > :last-child { border-start-end-radius: var(--ui-radius-check); border-end-end-radius: var(--ui-radius-check); }
   [data-align=end] { text-align: end; font-variant-numeric: tabular-nums; }
   .ui-table-pick { width: 44px; padding-inline-end: 0; }
   tbody > tr[data-picks]:hover { background: var(--ui-control); }
@@ -36,7 +37,7 @@
 [aria-sort=ascending] > .ui-sort, [aria-sort=descending] > .ui-sort { color: var(--ui-ink); }
 
 /* List of rows. A row that does something holds one <a> or <button class="ui-row">. */
-.ui-list > li + li { border-top: 1px solid var(--ui-line); }
+.ui-list > li + li { margin-top: var(--ui-space-4); }
 .ui-row { display: flex; align-items: center; gap: var(--ui-space-12); width: 100%; min-height: 56px; padding: var(--ui-space-10) var(--ui-space-12); border: 0; background: none; color: var(--ui-ink); font: var(--ui-text-body); text-align: start; text-decoration: none; }
 .ui-row-text { display: flex; flex: 1; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
 .ui-row-title { font: var(--ui-text-body-strong); }
@@ -138,7 +139,6 @@
 /* Names and values: <dl class="ui-keyvalue"><div><dt>…</dt><dd>…</dd></div></dl> */
 .ui-keyvalue { color: var(--ui-ink); font: var(--ui-text-body); }
 .ui-keyvalue > div { display: flex; gap: var(--ui-space-16); padding: var(--ui-space-12) 0; }
-.ui-keyvalue > div + div { border-top: 1px solid var(--ui-line); }
 .ui-keyvalue dt { flex: none; width: 160px; color: var(--ui-muted); }
 .ui-keyvalue dd { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .ui-keyvalue > div { flex-direction: column; gap: var(--ui-space-2); } }

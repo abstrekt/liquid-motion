@@ -43,6 +43,7 @@
   --ui-ink: light-dark(#0e1526, #cdd6f4);
   --ui-muted: light-dark(#56607a, #a6adc8);
   --ui-on-accent: light-dark(#ffffff, #11111b);
+  --ui-on-focus: light-dark(#ffffff, #11111b);
   --ui-on-inverse: light-dark(#ffffff, #11111b);
   --ui-control: light-dark(rgb(59 74 117 / 9%), rgb(205 214 244 / 8%));
   --ui-control-hover: light-dark(rgb(59 74 117 / 15%), rgb(205 214 244 / 13%));
@@ -76,6 +77,13 @@
   --ui-duration-fast: 120ms;
   --ui-duration-slow: 240ms;
   --ui-ease: cubic-bezier(.2, 0, 0, 1);
+  --ui-duration-press: 90ms;
+  --ui-duration-liquid: 520ms;
+  --ui-duration-lead: 260ms;
+  --ui-ease-lead: cubic-bezier(.4, 0, .2, 1);
+  --ui-duration-far: 420ms;
+  --ui-ease-far: cubic-bezier(.3, .6, .1, 1);
+  --ui-ease-liquid: linear(0, .12 3%, .39 8%, .72 15%, .95 22%, 1.07 29%, 1.11 36%, 1.08 44%, 1.02 53%, .985 62%, .98 70%, .995 82%, 1.004 90%, 1);
   --ui-text-display: 500 56px/73px var(--ui-font);
   --ui-text-title: 500 40px/48px var(--ui-font);
   --ui-text-heading-1: 500 24px/32px var(--ui-font);
@@ -104,6 +112,8 @@
   --ui-brand-dark-tint: #262b47;
   --ui-brand-dark-hover: #779cff;
   --ui-brand-dark-pressed: #94b1ff;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: initial;
 }
 
 [data-accent=azure] {
@@ -116,6 +126,8 @@
   --ui-brand-dark-tint: #242d47;
   --ui-brand-dark-hover: #69acff;
   --ui-brand-dark-pressed: #8bbfff;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: initial;
 }
 
 [data-accent=ocean] {
@@ -128,6 +140,8 @@
   --ui-brand-dark-tint: #233044;
   --ui-brand-dark-hover: #61bcea;
   --ui-brand-dark-pressed: #85cbef;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: initial;
 }
 
 [data-accent=violet] {
@@ -140,6 +154,8 @@
   --ui-brand-dark-tint: #2e2b47;
   --ui-brand-dark-hover: #b09aff;
   --ui-brand-dark-pressed: #c2b1ff;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: initial;
 }
 
 [data-accent=rose] {
@@ -152,6 +168,8 @@
   --ui-brand-dark-tint: #37273b;
   --ui-brand-dark-hover: #f480ab;
   --ui-brand-dark-pressed: #f79cbe;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: initial;
 }
 
 [data-accent=black] {
@@ -164,6 +182,8 @@
   --ui-brand-dark-tint: #393947;
   --ui-brand-dark-hover: #dcdde3;
   --ui-brand-dark-pressed: #c3c5ce;
+  --ui-own-focus: #3b3b3d;
+  --ui-own-dark-focus: #cfcfd1;
 }
 
 /* --ui-brand-… are the accent itself; --ui-accent-… say what it is used for. Worked out from the accent above, so a project only sets the --ui-brand-… colours it wants to change. */
@@ -174,6 +194,9 @@
   --ui-brand-dark-soft: color-mix(in srgb, var(--ui-brand-dark) 20%, transparent);
   --ui-brand-dark-soft-hover: color-mix(in srgb, var(--ui-brand-dark) 25%, transparent);
   --ui-brand-dark-soft-pressed: color-mix(in srgb, var(--ui-brand-dark) 15%, transparent);
+  --ui-brand-focus: var(--ui-own-focus, color-mix(in srgb, var(--ui-brand-main) 45%, #11111b));
+  --ui-brand-dark-focus: var(--ui-own-dark-focus, color-mix(in srgb, var(--ui-brand-dark) 45%, #ffffff));
+  --ui-focus: light-dark(var(--ui-brand-focus), var(--ui-brand-dark-focus));
   --ui-accent-text: light-dark(var(--ui-brand-hover), var(--ui-brand-dark-text));
   --ui-inverse-accent: light-dark(var(--ui-brand-dark-text), var(--ui-brand-hover));
   --ui-accent-fill: light-dark(var(--ui-brand-main), var(--ui-brand-dark));
@@ -225,6 +248,8 @@
   --ui-brand-dark-tint: #262b47;
   --ui-brand-dark-hover: #779cff;
   --ui-brand-dark-pressed: #94b1ff;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: initial;
 }
 
 [data-palette=ink-paper] {
@@ -266,6 +291,8 @@
   --ui-brand-dark-tint: #4a2a24;
   --ui-brand-dark-hover: #f29a83;
   --ui-brand-dark-pressed: #f6b1a0;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: initial;
 }
 
 [data-palette=graphite] {
@@ -307,6 +334,8 @@
   --ui-brand-dark-tint: #453619;
   --ui-brand-dark-hover: #f4c270;
   --ui-brand-dark-pressed: #f7d196;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: #b88b40;
 }
 
 [data-palette=monsoon] {
@@ -348,6 +377,8 @@
   --ui-brand-dark-tint: #453813;
   --ui-brand-dark-hover: #f5c157;
   --ui-brand-dark-pressed: #f8d284;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: #b88a2c;
 }
 
 [data-palette=lantern] {
@@ -389,6 +420,8 @@
   --ui-brand-dark-tint: #4c2f1e;
   --ui-brand-dark-hover: #f8ac72;
   --ui-brand-dark-pressed: #fac096;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: initial;
 }
 
 [data-palette=signal] {
@@ -430,6 +463,8 @@
   --ui-brand-dark-tint: #303030;
   --ui-brand-dark-hover: #ffffff;
   --ui-brand-dark-pressed: #c4c4c4;
+  --ui-own-focus: #333333;
+  --ui-own-dark-focus: #cfcfd1;
 }
 
 [data-palette=cozy] {
@@ -471,6 +506,8 @@
   --ui-brand-dark-tint: #4d3128;
   --ui-brand-dark-hover: #e7ab92;
   --ui-brand-dark-pressed: #eebca8;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: initial;
 }
 
 [data-palette=clean] {
@@ -512,6 +549,8 @@
   --ui-brand-dark-tint: #1b3638;
   --ui-brand-dark-hover: #7ecfce;
   --ui-brand-dark-pressed: #9edbda;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: initial;
 }
 
 [data-palette=clay] {
@@ -554,6 +593,8 @@
   --ui-brand-dark-tint: #5a3024;
   --ui-brand-dark-hover: #ffe0d5;
   --ui-brand-dark-pressed: #ffece5;
+  --ui-own-focus: #814534;
+  --ui-own-dark-focus: #cfaba1;
 }
 
 [data-palette=fog] {
@@ -596,6 +637,8 @@
   --ui-brand-dark-tint: #2a3c66;
   --ui-brand-dark-hover: #dae4ff;
   --ui-brand-dark-pressed: #e8eeff;
+  --ui-own-focus: #41588e;
+  --ui-own-dark-focus: #a1aed1;
 }
 
 [data-palette=dusk] {
@@ -638,6 +681,8 @@
   --ui-brand-dark-tint: #5d492f;
   --ui-brand-dark-hover: #ffdda8;
   --ui-brand-dark-pressed: #ffe8c4;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: #cfaa74;
 }
 
 [data-palette=pine] {
@@ -680,6 +725,8 @@
   --ui-brand-dark-tint: #66453a;
   --ui-brand-dark-hover: #ffd1bb;
   --ui-brand-dark-pressed: #ffdfd0;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: #cf9f8a;
 }
 
 [data-palette=porcelain] {
@@ -722,6 +769,8 @@
   --ui-brand-dark-tint: #232c4d;
   --ui-brand-dark-hover: #a9bcff;
   --ui-brand-dark-pressed: #c3d1ff;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: initial;
 }
 
 [data-palette=blossom] {
@@ -764,6 +813,8 @@
   --ui-brand-dark-tint: #4a2338;
   --ui-brand-dark-hover: #f8b1d1;
   --ui-brand-dark-pressed: #fbc8de;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: #bc789a;
 }
 
 [data-palette=midnight] {
@@ -806,6 +857,8 @@
   --ui-brand-dark-tint: #16314a;
   --ui-brand-dark-hover: #99d1f4;
   --ui-brand-dark-pressed: #b6def7;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: #6197bb;
 }
 
 [data-palette=espresso] {
@@ -848,15 +901,82 @@
   --ui-brand-dark-tint: #35240f;
   --ui-brand-dark-hover: #e5b381;
   --ui-brand-dark-pressed: #efc99f;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: initial;
+}
+
+[data-palette=glass] {
+  --ui-page: light-dark(#eef2fb, #0c1120);
+  --ui-card: light-dark(#ffffff, #10172a);
+  --ui-raised: light-dark(#f8faff, #1b2338);
+  --ui-float: light-dark(#fbfcff, #1a2235);
+  --ui-inverse: light-dark(#131a2c, #e6ecfb);
+  --ui-on-inverse: light-dark(#ffffff, #10172a);
+  --ui-shadow-far: light-dark(rgb(27 42 85 / 18%), rgb(0 0 0 / 45%));
+  --ui-shadow-near: light-dark(rgb(27 42 85 / 8%), rgb(0 0 0 / 30%));
+  --ui-ink: light-dark(#0f1729, #edf1fd);
+  --ui-muted: light-dark(#3d4761, #c3cbe0);
+  --ui-control: light-dark(rgb(44 63 120 / 9%), rgb(223 232 255 / 10%));
+  --ui-control-hover: light-dark(rgb(44 63 120 / 14%), rgb(223 232 255 / 15%));
+  --ui-control-pressed: light-dark(rgb(44 63 120 / 19%), rgb(223 232 255 / 20%));
+  --ui-line: light-dark(#d8dfef, #2c3650);
+  --ui-line-strong: light-dark(#b6c1da, #43506f);
+  --ui-line-control: light-dark(#616c87, #939fbc);
+  --ui-green: light-dark(#17563a, #a9e0b8);
+  --ui-green-tint: light-dark(#cdeeda, #1d3a30);
+  --ui-yellow: light-dark(#654406, #f0d48c);
+  --ui-yellow-tint: light-dark(#f7e6b8, #3d3420);
+  --ui-red: light-dark(#8f1d2b, #ffb3b8);
+  --ui-red-tint: light-dark(#fbd9dc, #452530);
+  --ui-red-hover: light-dark(#f6cbcf, #512b38);
+  --ui-red-pressed: light-dark(#f1bfc4, #5c313f);
+  --ui-purple: light-dark(#4d3392, #cdbcf8);
+  --ui-purple-tint: light-dark(#e5dcfb, #342c54);
+  --ui-wallpaper: radial-gradient(70% 60% at 8% 4%, light-dark(#ffd9b0, #4a2c3a), transparent), radial-gradient(75% 70% at 96% 22%, light-dark(#aecbff, #173a78), transparent), radial-gradient(80% 70% at 30% 78%, light-dark(#d3c4ff, #3b2a72), transparent), radial-gradient(60% 55% at 92% 100%, light-dark(#b5ecd6, #0f4a48), transparent), var(--ui-page);
+  --ui-glass-panel: light-dark(color-mix(in srgb, var(--ui-float) 77%, transparent), color-mix(in srgb, var(--ui-float) 78%, transparent));
+  --ui-glass-bar: light-dark(color-mix(in srgb, var(--ui-page) 62%, transparent), color-mix(in srgb, var(--ui-page) 62%, transparent));
+  --ui-glass-card: light-dark(color-mix(in srgb, var(--ui-raised) 58%, transparent), color-mix(in srgb, var(--ui-raised) 58%, transparent));
+  --ui-glass-dark: light-dark(color-mix(in srgb, var(--ui-inverse) 84%, transparent), color-mix(in srgb, var(--ui-inverse) 88%, transparent));
+  --ui-glass-blur: blur(20px) saturate(1.7);
+  --ui-glass-drop: linear-gradient(172deg, light-dark(rgb(255 255 255 / 92%), rgb(255 255 255 / 30%)) calc(50% - 16px), light-dark(rgb(255 255 255 / 55%), rgb(255 255 255 / 12%)) calc(50% + 16px));
+  --ui-glass-bead: color-mix(in srgb, currentColor 78%, transparent);
+  --ui-shadow-float: inset 1px 1px 1px -.5px light-dark(#fff, rgb(255 255 255 / 45%)), inset -1px -1px 1px -.5px light-dark(rgb(255 255 255 / 70%), rgb(255 255 255 / 18%)), 0 12px 32px var(--ui-shadow-far), 0 2px 6px var(--ui-shadow-near);
+  --ui-glass-scrim: light-dark(rgb(15 23 41 / 22%), rgb(0 0 0 / 45%));
+}
+
+[data-palette=glass]:where(:not([data-accent])) {
+  --ui-brand-main: #2456d6;
+  --ui-brand-hover: #1d47b4;
+  --ui-brand-pressed: #173a93;
+  --ui-brand-tint: #d5e1fd;
+  --ui-brand-dark: #9dbcff;
+  --ui-brand-dark-text: #b5ccff;
+  --ui-brand-dark-tint: #22335f;
+  --ui-brand-dark-hover: #b5ccff;
+  --ui-brand-dark-pressed: #cbdbff;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: #7a91c6;
 }
 
 :where([data-palette]) {
+  --ui-wallpaper: initial;
+  --ui-glass-panel: initial;
+  --ui-glass-bar: initial;
+  --ui-glass-card: initial;
+  --ui-glass-dark: initial;
+  --ui-glass-blur: initial;
+  --ui-glass-drop: initial;
+  --ui-glass-bead: initial;
+  --ui-glass-scrim: initial;
   --ui-brand-soft: color-mix(in srgb, var(--ui-brand-main) 18%, transparent);
   --ui-brand-soft-hover: color-mix(in srgb, var(--ui-brand-main) 24%, transparent);
   --ui-brand-soft-pressed: color-mix(in srgb, var(--ui-brand-main) 30%, transparent);
   --ui-brand-dark-soft: color-mix(in srgb, var(--ui-brand-dark) 20%, transparent);
   --ui-brand-dark-soft-hover: color-mix(in srgb, var(--ui-brand-dark) 25%, transparent);
   --ui-brand-dark-soft-pressed: color-mix(in srgb, var(--ui-brand-dark) 15%, transparent);
+  --ui-brand-focus: var(--ui-own-focus, color-mix(in srgb, var(--ui-brand-main) 45%, #11111b));
+  --ui-brand-dark-focus: var(--ui-own-dark-focus, color-mix(in srgb, var(--ui-brand-dark) 45%, #ffffff));
+  --ui-focus: light-dark(var(--ui-brand-focus), var(--ui-brand-dark-focus));
   --ui-accent-text: light-dark(var(--ui-brand-hover), var(--ui-brand-dark-text));
   --ui-inverse-accent: light-dark(var(--ui-brand-dark-text), var(--ui-brand-hover));
   --ui-accent-fill: light-dark(var(--ui-brand-main), var(--ui-brand-dark));
@@ -1132,13 +1252,14 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
   /* Long words are cut before the arrow, not under it. */
   .ui-select > select { align-items: center; overflow: clip; overflow-clip-margin: content-box; }
   .ui-select > select::picker-icon { display: none; }
-  .ui-select > select::picker(select) { max-height: 360px; margin-block: var(--ui-space-6); padding: var(--ui-space-6); border: 0; border-radius: var(--ui-radius-panel); background: var(--ui-float); color: var(--ui-ink); box-shadow: var(--ui-shadow-float); }
+  .ui-select > select::picker(select) { max-height: 360px; margin-block: var(--ui-space-6); padding: var(--ui-space-6); border: 0; border-radius: var(--ui-radius-panel); background: var(--ui-glass-panel, var(--ui-float)); -webkit-backdrop-filter: var(--ui-glass-blur, none); backdrop-filter: var(--ui-glass-blur, none); color: var(--ui-ink); box-shadow: var(--ui-shadow-float); }
   .ui-select option { gap: var(--ui-space-8); min-height: var(--ui-height-control); padding: var(--ui-space-8) var(--ui-space-12); border-radius: 14px; font: var(--ui-text-body); cursor: pointer; }
   .ui-select option::checkmark { content: ""; order: 1; margin-inline-start: auto; width: 18px; height: 18px; background: var(--ui-accent-text); mask: var(--ui-icon-shape-check) center / contain no-repeat; }
   .ui-select option:is(:hover, :focus-visible) { background: var(--ui-control); }
   .ui-select option:focus-visible { outline: 2px solid transparent; outline-offset: -2px; }
   .ui-select option:checked { background: var(--ui-accent-soft); font: var(--ui-text-body-strong); }
   .ui-select option:disabled { opacity: .5; cursor: default; }
+  .ui-select option + option { margin-top: var(--ui-space-2); }
 }
 
 /* Combobox: a text box with a list under it */
@@ -1184,7 +1305,7 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 }
 
 /* Segmented: the same, joined, for two to five short words */
-.ui-segmented { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); max-width: 100%; padding: var(--ui-space-4); border-radius: var(--ui-radius-control); background: var(--ui-control); }
+.ui-segmented { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); max-width: 100%; gap: var(--ui-space-4); padding: var(--ui-space-4); border-radius: var(--ui-radius-control); background: var(--ui-control); }
 .ui-segmented > .ui-choice {
   justify-content: center; gap: 0; min-width: 0; min-height: var(--ui-height-small); padding: var(--ui-space-4); background: none; white-space: nowrap;
 
@@ -1218,20 +1339,23 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 .ui-check:hover > :is(.ui-checkbox, .ui-radio, .ui-switch):is(:checked, :indeterminate[type=checkbox]):not(:disabled) { background: var(--ui-accent-hover); }
 .ui-check:active > :is(.ui-checkbox, .ui-radio, .ui-switch):is(:checked, :indeterminate[type=checkbox]):not(:disabled) { background: var(--ui-accent-pressed); }
 .ui-switch { width: 40px; height: 24px; margin: 0; border: 0; border-radius: var(--ui-radius-control); background: var(--ui-line-control); }
-.ui-switch::before { content: ""; position: absolute; inset-inline-start: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--ui-card); transition: inset-inline-start var(--ui-duration-fast) var(--ui-ease); }
+/* The thumb is held by both its sides, so it can stretch on the way: see 60-motion.css */
+.ui-switch::before { content: ""; position: absolute; top: 3px; inset-inline: 3px 19px; height: 18px; border-radius: 9px; background: var(--ui-card); }
 .ui-switch:checked { background: var(--ui-accent-fill); }
-.ui-switch:checked::before { inset-inline-start: 19px; background: var(--ui-on-accent); }
+.ui-switch:checked::before { inset-inline: 19px 3px; background: var(--ui-on-accent); }
 .ui-check:hover > .ui-switch:not(:disabled, :checked) { background: var(--ui-muted); }
 .ui-check:active > .ui-switch:not(:disabled, :checked) { background: var(--ui-ink); }
 
 /* Slider: <input type="range" class="ui-slider" style="--ui-value: 40%"> */
 .ui-slider {
   --ui-value: 0%;
+  /* Where the ball is drawn: at its value, unless it is still gliding there (gel.ts) */
+  --ui-gel-at: var(--ui-value);
   --ui-slider-fill: var(--ui-accent-fill);
   display: block; width: 100%; min-width: 0; height: 24px; margin: 0; border-radius: var(--ui-radius-control); background: none; appearance: none; cursor: pointer;
 
-  &::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--ui-slider-fill) var(--ui-value), var(--ui-control-pressed) var(--ui-value)); }
-  &::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--ui-slider-fill) var(--ui-value), var(--ui-control-pressed) var(--ui-value)); }
+  &::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--ui-slider-fill) var(--ui-gel-at), var(--ui-control-pressed) var(--ui-gel-at)); }
+  &::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--ui-slider-fill) var(--ui-gel-at), var(--ui-control-pressed) var(--ui-gel-at)); }
   &::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -7px; border: 0; border-radius: 50%; background: var(--ui-slider-fill); appearance: none; }
   &::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--ui-slider-fill); }
   &:hover:not(:disabled) { --ui-slider-fill: var(--ui-accent-hover); }
@@ -1258,20 +1382,22 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 .ui-drop-title { font: var(--ui-text-body-strong); }
 
 /* Side menu */
-.ui-side-menu { display: flex; flex-direction: column; gap: var(--ui-space-4); width: 240px; max-width: 100%; padding: var(--ui-space-12); background: var(--ui-raised); overflow-y: auto; }
+.ui-side-menu { display: flex; flex-direction: column; gap: var(--ui-space-4); width: 240px; max-width: 100%; padding: var(--ui-space-12); background: var(--ui-glass-card, var(--ui-raised)); overflow-y: auto; }
 .ui-side-heading { padding: var(--ui-space-16) var(--ui-space-12) var(--ui-space-4); color: var(--ui-muted); font: var(--ui-text-small-strong); }
 .ui-side-item {
-  display: flex; align-items: center; gap: var(--ui-space-12); min-height: var(--ui-height-control); padding: var(--ui-space-8) var(--ui-space-12); border: 0; border-radius: var(--ui-radius-field);
+  position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--ui-space-12); min-height: var(--ui-height-control); padding: var(--ui-space-8) var(--ui-space-12); border: 0; border-radius: var(--ui-radius-field);
   background: none; color: var(--ui-ink); font: var(--ui-text-body); text-align: start; text-decoration: none; cursor: pointer;
   transition: background-color var(--ui-duration-fast) var(--ui-ease);
 
   > .ui-icon { color: var(--ui-muted); }
   &:hover { background: var(--ui-control); }
   &:active { background: var(--ui-control-hover); }
-  &[aria-current]:where(:not([aria-current=""], [aria-current=false])) { background: var(--ui-accent-soft); font: var(--ui-text-body-strong); }
+  /* The pill is a layer of its own, so it can flow from page to page when movement is on. */
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])) { background: none; font: var(--ui-text-body-strong); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false]))::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--ui-accent-soft); }
   &[aria-current]:where(:not([aria-current=""], [aria-current=false])) > .ui-icon { color: var(--ui-accent-text); }
-  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):hover { background: var(--ui-accent-soft-hover); }
-  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):active { background: var(--ui-accent-soft-pressed); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):hover::before { background: var(--ui-accent-soft-hover); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):active::before { background: var(--ui-accent-soft-pressed); }
   &[aria-disabled=true] { opacity: .5; cursor: default; background: none; }
 }
 .ui-side-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -1281,21 +1407,19 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 /* Slim side menu: 96 wide, the icon above its word */
 .ui-side-menu-slim { gap: var(--ui-space-8); width: 96px; padding: var(--ui-space-24) var(--ui-space-8); scrollbar-width: none; }
 .ui-side-menu-slim .ui-side-item {
-  position: relative; isolation: isolate; flex: none; flex-direction: column; gap: var(--ui-space-6); padding: var(--ui-space-8) var(--ui-space-4); border-radius: 16px; color: var(--ui-muted); font: var(--ui-text-small); text-align: center;
+  flex: none; flex-direction: column; gap: var(--ui-space-6); padding: var(--ui-space-8) var(--ui-space-4); border-radius: 16px; color: var(--ui-muted); font: var(--ui-text-small); text-align: center;
 
   &:hover { color: var(--ui-ink); }
   &:active { color: var(--ui-ink); }
-  /* The pill is a layer of its own, so it can slide from page to page when movement is on. */
-  &[aria-current]:where(:not([aria-current=""], [aria-current=false])) { background: none; color: var(--ui-ink); font: var(--ui-text-small-strong); }
-  &[aria-current]:where(:not([aria-current=""], [aria-current=false]))::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--ui-accent-soft); }
-  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):hover::before { background: var(--ui-accent-soft-hover); }
-  &[aria-current]:where(:not([aria-current=""], [aria-current=false])):active::before { background: var(--ui-accent-soft-pressed); }
+  &[aria-current]:where(:not([aria-current=""], [aria-current=false])) { color: var(--ui-ink); font: var(--ui-text-small-strong); }
   > .ui-side-label { flex: none; max-width: 100%; }
   > .ui-count { position: absolute; top: var(--ui-space-4); left: calc(50% + 4px); min-width: 18px; padding: 1px var(--ui-space-4); background: var(--ui-accent-fill); color: var(--ui-on-accent); }
 }
 
 /* Top bar */
-.ui-top-bar { position: sticky; top: 0; z-index: var(--ui-layer-sticky); display: flex; align-items: center; gap: var(--ui-space-16); min-height: 64px; padding: var(--ui-space-12) var(--ui-space-24); background: var(--ui-page); color: var(--ui-ink); font: var(--ui-text-body); }
+/* What the keyboard reaches scrolls to below the bar, not under it. */
+:where(:root:has(.ui-top-bar)) { scroll-padding-top: 80px; }
+.ui-top-bar { position: sticky; top: 0; z-index: var(--ui-layer-sticky); display: flex; align-items: center; gap: var(--ui-space-16); min-height: 64px; padding: var(--ui-space-12) var(--ui-space-24); background: var(--ui-glass-bar, var(--ui-page)); -webkit-backdrop-filter: var(--ui-glass-blur, none); backdrop-filter: var(--ui-glass-blur, none); color: var(--ui-ink); font: var(--ui-text-body); }
 .ui-top-title { min-width: 0; font: var(--ui-text-heading-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-top-middle { flex: 1; min-width: 0; }
 .ui-top-end { display: flex; align-items: center; gap: var(--ui-space-8); margin-inline-start: auto; }
@@ -1322,7 +1446,7 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 /* Steps: data-state is done, now, again, wrong or nothing. data-open="true" is the one the reader looks at, when that is not the one the work is at. */
 .ui-steps { display: flex; flex-wrap: wrap; gap: var(--ui-space-8) var(--ui-space-24); counter-reset: ui-step; }
 .ui-step { display: flex; align-items: center; gap: var(--ui-space-8); min-height: 24px; color: var(--ui-muted); font: var(--ui-text-body); counter-increment: ui-step; }
-.ui-step::before { content: counter(ui-step); display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--ui-control-pressed); font: var(--ui-text-caption); }
+.ui-step::before { content: counter(ui-step); display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--ui-control-pressed); color: var(--ui-ink); font: var(--ui-text-caption); }
 .ui-step:is([data-state], [data-open=true]) { color: var(--ui-ink); }
 .ui-step[data-state=now]:not([data-open=false]), .ui-step[data-open=true] { font: var(--ui-text-body-strong); }
 .ui-step[data-open=true] { position: relative; }
@@ -1342,12 +1466,12 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
   background: none; color: var(--ui-ink); font: var(--ui-text-meta); font-variant-numeric: tabular-nums; text-decoration: none; cursor: pointer;
   transition: background-color var(--ui-duration-fast) var(--ui-ease);
 
-  &:hover:not(:disabled) { background: var(--ui-control); }
-  &:active:not(:disabled) { background: var(--ui-control-hover); }
+  &:hover:not(:disabled, [aria-disabled=true]) { background: var(--ui-control); }
+  &:active:not(:disabled, [aria-disabled=true]) { background: var(--ui-control-hover); }
   &[aria-current]:where(:not([aria-current=""], [aria-current=false])) { background: var(--ui-accent-soft); font: var(--ui-text-meta-strong); }
   &[aria-current]:where(:not([aria-current=""], [aria-current=false])):hover { background: var(--ui-accent-soft-hover); }
   &[aria-current]:where(:not([aria-current=""], [aria-current=false])):active { background: var(--ui-accent-soft-pressed); }
-  &:disabled { opacity: .5; cursor: default; }
+  &:is(:disabled, [aria-disabled=true]) { opacity: .5; cursor: default; }
 }
 .ui-page-gap { min-width: 24px; color: var(--ui-muted); font: var(--ui-text-meta); text-align: center; }
 
@@ -1362,7 +1486,7 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 .ui-crumbs span[aria-current]:where(:not([aria-current=""], [aria-current=false])) { padding: 2px var(--ui-space-6); color: var(--ui-ink); }
 
 /* Card. -link is a card that is a link or a button. */
-.ui-card { display: flex; flex-direction: column; gap: var(--ui-space-12); min-width: 0; padding: var(--ui-space-20); border: 0; border-radius: var(--ui-radius-panel); background: var(--ui-raised); color: var(--ui-ink); font: var(--ui-text-body); text-align: start; text-decoration: none; overflow-wrap: anywhere; }
+.ui-card { display: flex; flex-direction: column; gap: var(--ui-space-12); min-width: 0; padding: var(--ui-space-20); border: 0; border-radius: var(--ui-radius-panel); background: var(--ui-glass-card, var(--ui-raised)); color: var(--ui-ink); font: var(--ui-text-body); text-align: start; text-decoration: none; overflow-wrap: anywhere; }
 .ui-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-12); }
 .ui-card-title { color: var(--ui-ink); font: var(--ui-text-heading-2); }
 .ui-card-link {
@@ -1376,11 +1500,12 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 /* Table: <div class="ui-table-box"><table class="ui-table">. data-align="end" is for numbers. */
 .ui-table-box { max-width: 100%; overflow-x: auto; border-radius: var(--ui-radius-field); }
 .ui-table {
-  width: 100%; border-collapse: collapse; color: var(--ui-ink); font: var(--ui-text-body); text-align: start;
+  width: 100%; border-collapse: separate; border-spacing: 0 var(--ui-space-4); color: var(--ui-ink); font: var(--ui-text-body); text-align: start;
 
   th, td { padding: var(--ui-space-12); text-align: start; vertical-align: middle; }
   th { color: var(--ui-muted); font: var(--ui-text-small-strong); white-space: nowrap; padding-block: var(--ui-space-8); }
-  tbody > tr { border-top: 1px solid var(--ui-line); }
+  tbody > tr > :first-child { border-start-start-radius: var(--ui-radius-check); border-end-start-radius: var(--ui-radius-check); }
+  tbody > tr > :last-child { border-start-end-radius: var(--ui-radius-check); border-end-end-radius: var(--ui-radius-check); }
   [data-align=end] { text-align: end; font-variant-numeric: tabular-nums; }
   .ui-table-pick { width: 44px; padding-inline-end: 0; }
   tbody > tr[data-picks]:hover { background: var(--ui-control); }
@@ -1399,7 +1524,7 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 [aria-sort=ascending] > .ui-sort, [aria-sort=descending] > .ui-sort { color: var(--ui-ink); }
 
 /* List of rows. A row that does something holds one <a> or <button class="ui-row">. */
-.ui-list > li + li { border-top: 1px solid var(--ui-line); }
+.ui-list > li + li { margin-top: var(--ui-space-4); }
 .ui-row { display: flex; align-items: center; gap: var(--ui-space-12); width: 100%; min-height: 56px; padding: var(--ui-space-10) var(--ui-space-12); border: 0; background: none; color: var(--ui-ink); font: var(--ui-text-body); text-align: start; text-decoration: none; }
 .ui-row-text { display: flex; flex: 1; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
 .ui-row-title { font: var(--ui-text-body-strong); }
@@ -1501,7 +1626,6 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 /* Names and values: <dl class="ui-keyvalue"><div><dt>…</dt><dd>…</dd></div></dl> */
 .ui-keyvalue { color: var(--ui-ink); font: var(--ui-text-body); }
 .ui-keyvalue > div { display: flex; gap: var(--ui-space-16); padding: var(--ui-space-12) 0; }
-.ui-keyvalue > div + div { border-top: 1px solid var(--ui-line); }
 .ui-keyvalue dt { flex: none; width: 160px; color: var(--ui-muted); }
 .ui-keyvalue dd { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .ui-keyvalue > div { flex-direction: column; gap: var(--ui-space-2); } }
@@ -1509,10 +1633,10 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 /* Dialog: <dialog class="ui-dialog"> */
 .ui-dialog {
   width: 440px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); margin: auto; padding: var(--ui-space-24); border: 0; border-radius: var(--ui-radius-panel); overflow: auto;
-  background: var(--ui-float); color: var(--ui-ink); font: var(--ui-text-body); box-shadow: var(--ui-shadow-float); z-index: var(--ui-layer-dialog);
+  background: var(--ui-glass-panel, var(--ui-float)); -webkit-backdrop-filter: var(--ui-glass-blur, none); backdrop-filter: var(--ui-glass-blur, none); color: var(--ui-ink); font: var(--ui-text-body); box-shadow: var(--ui-shadow-float); z-index: var(--ui-layer-dialog);
   transition: opacity var(--ui-duration-fast) var(--ui-ease);
 
-  &::backdrop { background: var(--ui-scrim); }
+  &::backdrop { background: var(--ui-glass-scrim, var(--ui-scrim)); }
   @starting-style { &[open] { opacity: 0; } }
 }
 .ui-dialog-wide { width: 640px; }
@@ -1523,15 +1647,15 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 
 /* Side sheet: <dialog class="ui-dialog ui-sheet"> */
 .ui-sheet { width: 420px; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; border-radius: var(--ui-radius-panel) 0 0 var(--ui-radius-panel); }
-.ui-sheet[open], .ui-sheet[open] > form { display: flex; flex-direction: column; }
-.ui-sheet[open] > form { flex: 1; min-height: 0; }
+.ui-sheet[open], .ui-sheet > form { display: flex; flex-direction: column; }
+.ui-sheet > form { flex: 1; min-height: 0; }
 .ui-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-12); }
 .ui-sheet .ui-dialog-body { flex: 1; min-height: 0; margin-inline: calc(var(--ui-space-24) * -1); padding: var(--ui-space-4) var(--ui-space-24); overflow-y: auto; }
 
 /* What opens next to its button: menu, popover, the list of a combobox */
 .ui-menu, .ui-popover, .ui-options {
   max-width: min(420px, calc(100vw - 32px)); max-height: 360px; margin: var(--ui-space-6) 0; border: 0; border-radius: var(--ui-radius-panel); overflow-y: auto;
-  background: var(--ui-float); color: var(--ui-ink); font: var(--ui-text-body); box-shadow: var(--ui-shadow-float); z-index: var(--ui-layer-menu);
+  background: var(--ui-glass-panel, var(--ui-float)); -webkit-backdrop-filter: var(--ui-glass-blur, none); backdrop-filter: var(--ui-glass-blur, none); color: var(--ui-ink); font: var(--ui-text-body); box-shadow: var(--ui-shadow-float); z-index: var(--ui-layer-menu);
 
   &[popover] { inset: auto; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
   &[popover][data-side=end] { position-area: block-end span-inline-start; }
@@ -1556,24 +1680,30 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 .ui-option-danger, .ui-option-danger > .ui-icon { color: var(--ui-red); }
 .ui-option-danger:is(:hover, :focus-visible):not(:disabled, [aria-disabled=true]) { background: var(--ui-red-tint); }
 .ui-option-danger:active:not(:disabled, [aria-disabled=true]) { background: var(--ui-red-hover); }
-.ui-divider { height: 1px; margin: var(--ui-space-6) var(--ui-space-12); border: 0; background: var(--ui-line); }
+/* No line: a divider is only room between two groups */
+.ui-divider { height: var(--ui-space-2); margin: var(--ui-space-6) var(--ui-space-12); border: 0; background: none; }
+/* Two lit rows next to each other never touch */
+.ui-option + .ui-option { margin-top: var(--ui-space-2); }
 .ui-options-none { padding: var(--ui-space-10) var(--ui-space-12); color: var(--ui-muted); }
 
+.ui-dropdown-panel:has(> .ui-dropdown-search) { scroll-padding-top: 60px; }
 .ui-dropdown-panel { width: max(320px, anchor-size(width)); }
 .ui-dropdown-panel .ui-option { min-height: var(--ui-height-field); padding-block: var(--ui-space-4); }
 .ui-dropdown-panel .ui-hint { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
-.ui-dropdown-search { position: sticky; top: calc(var(--ui-space-6) * -1); z-index: 1; margin: calc(var(--ui-space-6) * -1) 0 0; padding: var(--ui-space-6) 0; background: var(--ui-float); }
+.ui-dropdown-search { position: sticky; top: calc(var(--ui-space-6) * -1); z-index: 1; margin: calc(var(--ui-space-6) * -1) 0 0; padding: var(--ui-space-6) 0; background: var(--ui-glass-panel, var(--ui-float)); -webkit-backdrop-filter: var(--ui-glass-blur, none); backdrop-filter: var(--ui-glass-blur, none); }
 
 /* Tooltip. On plain HTML: <span class="ui-tooltip-spot"><button aria-describedby="t">…</button><span class="ui-tooltip" role="tooltip" id="t">…</span></span> */
-.ui-tooltip { max-width: 280px; padding: var(--ui-space-6) var(--ui-space-10); border: 0; border-radius: var(--ui-space-10); background: var(--ui-inverse); color: var(--ui-on-inverse); font: var(--ui-text-small); overflow-wrap: anywhere; }
+.ui-tooltip { max-width: 280px; padding: var(--ui-space-6) var(--ui-space-10); border: 0; border-radius: var(--ui-space-10); background: var(--ui-glass-dark, var(--ui-inverse)); -webkit-backdrop-filter: var(--ui-glass-blur, none); backdrop-filter: var(--ui-glass-blur, none); color: var(--ui-on-inverse); font: var(--ui-text-small); overflow-wrap: anywhere; }
 .ui-tooltip[popover] { inset: auto; margin: var(--ui-space-6); position-area: block-start; position-try-fallbacks: flip-block; }
 .ui-tooltip-spot { position: relative; display: inline-flex; }
 .ui-tooltip-spot > .ui-tooltip:not([popover]) { position: absolute; bottom: calc(100% + 6px); left: 50%; translate: -50% 0; width: max-content; z-index: var(--ui-layer-menu); visibility: hidden; }
+/* Over the gap between the two, so the pointer can move onto the words */
+.ui-tooltip-spot > .ui-tooltip:not([popover])::after { content: ""; position: absolute; inset: 100% 0 auto; height: 6px; }
 .ui-tooltip-spot:has(> :hover, > :focus-visible) > .ui-tooltip { visibility: visible; }
 
 /* Toasts, at the bottom right */
 .ui-toasts { position: fixed; inset: auto 24px 24px auto; display: flex; flex-direction: column; align-items: flex-end; gap: var(--ui-space-8); width: max-content; max-width: min(480px, calc(100vw - 48px)); margin: 0; padding: 0; border: 0; background: none; overflow: visible; z-index: var(--ui-layer-toast); pointer-events: none; }
-.ui-toast { display: flex; align-items: center; gap: var(--ui-space-12); max-width: 100%; padding: var(--ui-space-10) var(--ui-space-10) var(--ui-space-10) var(--ui-space-16); border-radius: var(--ui-radius-field); background: var(--ui-inverse); color: var(--ui-on-inverse); font: var(--ui-text-body); box-shadow: var(--ui-shadow-float); overflow-wrap: anywhere; pointer-events: auto; animation: ui-appear var(--ui-duration-slow) var(--ui-ease); }
+.ui-toast { display: flex; align-items: center; gap: var(--ui-space-12); max-width: 100%; padding: var(--ui-space-10) var(--ui-space-10) var(--ui-space-10) var(--ui-space-16); border-radius: var(--ui-radius-field); background: var(--ui-glass-dark, var(--ui-inverse)); -webkit-backdrop-filter: var(--ui-glass-blur, none); backdrop-filter: var(--ui-glass-blur, none); color: var(--ui-on-inverse); font: var(--ui-text-body); box-shadow: var(--ui-shadow-float); overflow-wrap: anywhere; pointer-events: auto; animation: ui-appear var(--ui-duration-slow) var(--ui-ease); }
 .ui-toast-text { flex: 1; min-width: 0; padding-inline-end: var(--ui-space-6); }
 .ui-toast-action {
   display: inline-grid; place-items: center; flex: none; min-width: 28px; min-height: 28px; padding: var(--ui-space-2) var(--ui-space-8); border: 0; border-radius: var(--ui-space-8); background: none; color: var(--ui-inverse-accent); font: var(--ui-text-body-strong); cursor: pointer;
@@ -1584,48 +1714,201 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 }
 @keyframes ui-appear { from { opacity: 0; } }
 
-/* Movement. Panels grow open only when a project turned it on (startMotion), and nothing here plays for a reader who asked for less. */
+/* Movement. The liquid feel is plain CSS and needs no script: a control swells when reached, squashes when pressed and
+   springs back when let go. startMotion adds the icons' own moves, the sliding markers and panels that grow open.
+   Nothing here plays for a reader who asked for less. */
 svg.ui-icon { overflow: visible; }
 svg.ui-icon > g, svg.ui-icon > g > * { transform-box: view-box; }
-@keyframes ui-open { from { opacity: 0; transform: scale(.94); } }
-@keyframes ui-rise { from { opacity: 0; transform: translateY(12px); } }
+/* Out of a drop: the corners start round and the panel flows out to its own shape. It ends past its edge, so its shadow is never cut. */
+@keyframes ui-open { from { opacity: 0; scale: .92; } 60% { opacity: 1; } }
+/* Its own animation on a slower curve: on the spring the drop would be gone before it was seen */
+@keyframes ui-pour { from { clip-path: inset(30% 36% round 50%); } to { clip-path: inset(-48px round 24px); } }
+/* Gel on the move: the front is round, the back is dragged out, and at its stop it squashes and bulges back. */
+@keyframes ui-rise {
+  from { opacity: 0; translate: 0 16px; scale: .94 1.08; border-radius: 50% 50% 4px 4px / 80% 80% 4px 4px; }
+  55% { opacity: 1; translate: 0 -2px; scale: 1.04 .95; }
+  78% { scale: .98 1.02; }
+}
+/* A toast comes in from the side, a sheet too: the edge that leads is round, the one behind trails */
+@keyframes ui-flow-in {
+  from { opacity: 0; translate: 48px 0; scale: 1.14 .9; border-radius: 40px 4px 4px 40px / 50% 4px 4px 50%; }
+  55% { opacity: 1; translate: -5px 0; scale: .95 1.05; }
+  78% { scale: 1.02 .98; }
+}
+/* A sheet crosses its whole width, so it has a slower clock of its own. The way and the shape are two animations: the way then never waits for the page to be painted. */
+@keyframes ui-flow-sheet { from { translate: 100% 0; } }
+@keyframes ui-round-sheet { from { border-radius: 44px 0 0 44px / 40% 0 0 40%; } }
+/* How a moving part is moving. The script sets these on the part itself while it moves. */
+:root { --ui-gel: none; --ui-gel-off: 0px; }
+/* The dials, for the page, a part of it or one control: how much things give (0 to 2), how thick the liquid is
+   (.25 water, 4 honey), how fast it all goes (.25 to 3), and how a press is answered (rings, gel, bend, splash, spread
+   or none), and how typing is (swell, ripple, follow or none). They weigh nothing here, so a project's own values win wherever they are loaded. */
+:where(:root) { --ui-liquid: 1.25; --ui-viscosity: 2.6; --ui-speed: 1; --ui-press: rings; --ui-typing: none; }
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-motion] :is(.ui-menu, .ui-popover, .ui-options):popover-open { transform-origin: 24px 0; animation: ui-open 180ms cubic-bezier(.2, .8, .2, 1); }
-  :root[data-motion] .ui-dialog:not(.ui-sheet):modal { animation: ui-open 240ms cubic-bezier(.2, .8, .2, 1); }
+  /* Everything that answers the pointer. Letting go uses the spring, so release bounces. */
+  :where(.ui-button, .ui-choice, .ui-tab, .ui-page, .ui-side-item, .ui-option, .ui-row, .ui-card-link, .ui-chip-remove, .ui-sort, .ui-toast-action, .ui-dropdown-button, .ui-drop, .ui-input, .ui-search, .ui-number, .ui-select > select, .ui-crumbs a, .ui-step > a, .ui-link, .ui-table tbody > tr) {
+    --ui-grow: 1; --ui-squish: .96;
+  }
+  :is(.ui-button, .ui-choice, .ui-tab, .ui-page, .ui-side-item, .ui-option, .ui-row, .ui-card-link, .ui-chip-remove, .ui-sort, .ui-toast-action, .ui-dropdown-button, .ui-drop, .ui-input, .ui-search, .ui-number, .ui-select > select, .ui-crumbs a, .ui-step > a, .ui-link, .ui-table tbody > tr) {
+    transition: background-color var(--ui-duration-slow) var(--ui-ease),
+      scale var(--ui-duration-liquid) var(--ui-ease-liquid);
+  }
+  .ui-link { display: inline-block; }
+  /* Small free controls swell */
+  :where(.ui-button, .ui-choice, .ui-page, .ui-chip-remove, .ui-sort, .ui-toast-action, .ui-dropdown-button) { --ui-grow: 1.04; --ui-squish: .93; }
+  :where(.ui-button-wide, .ui-dropdown-wide > .ui-dropdown-button, .ui-card-link, .ui-drop) { --ui-grow: 1.01; --ui-squish: .98; }
+  /* Hover only swells, with no squash or wobble, so it never reads as a press. Rows and fields, which never grow, fade. */
+  :is(.ui-button, .ui-choice, .ui-page, .ui-chip-remove, .ui-sort, .ui-toast-action, .ui-dropdown-button, .ui-card-link, .ui-drop, .ui-link):hover:not(:disabled, [aria-disabled=true], :has(:disabled)) {
+    scale: var(--ui-grow);
+  }
+  :is(.ui-button, .ui-choice, .ui-tab, .ui-page, .ui-side-item, .ui-option, .ui-row:is(a, button), .ui-card-link, .ui-chip-remove, .ui-sort, .ui-toast-action, .ui-dropdown-button, .ui-drop, .ui-crumbs a, .ui-step > a, .ui-link, .ui-select > select):active:not(:disabled, [aria-disabled=true], :has(:disabled)) {
+    scale: var(--ui-squish); animation: none; transition-duration: var(--ui-duration-press);
+  }
+  /* A segmented part holds still, because the pill is tied to it: a part that swells sends the pill after a moving target.
+     Its words answer the press instead. */
+  .ui-segmented > .ui-choice.ui-choice.ui-choice { scale: 1; animation: none; }
+  .ui-segmented > .ui-choice > span { transition: scale var(--ui-duration-liquid) var(--ui-ease-liquid); }
+  .ui-segmented > .ui-choice:active:not(:has(:disabled)) > span { scale: .93; transition-duration: var(--ui-duration-press); }
+
+  /* Icons swell under the pointer, squash when pressed, spring back */
+  /* Theirs only once movement is on, like the rest of an icon's moves */
+  :root[data-motion] .ui-icon { transition: scale var(--ui-duration-liquid) var(--ui-ease-liquid), rotate var(--ui-duration-liquid) var(--ui-ease-liquid); }
+  :root[data-motion] :is(button, a, label, summary, [role=option], [role=menuitem]):hover:not(:disabled, [aria-disabled=true]) .ui-icon, :root[data-motion] .ui-icon:hover { scale: 1.16; }
+  :root[data-motion] :is(button, a, label, summary, [role=option], [role=menuitem]):active:not(:disabled, [aria-disabled=true]) .ui-icon { scale: .8; transition-duration: var(--ui-duration-press); }
+
+  /* Checkbox, radio and switch */
+  .ui-checkbox, .ui-radio, .ui-switch { transition: background-color var(--ui-duration-slow) var(--ui-ease), scale var(--ui-duration-liquid) var(--ui-ease-liquid); }
+  .ui-check:hover > :is(.ui-checkbox, .ui-radio, .ui-switch):not(:disabled) { scale: 1.08; }
+  .ui-check:active > :is(.ui-checkbox, .ui-radio):not(:disabled) { scale: .86; transition-duration: var(--ui-duration-press); }
+  /* Without the script the thumb only glides. With it, it is one body of gel: see gel.ts and the end of this file */
+  .ui-switch::before { transition: inset-inline-start var(--ui-duration-lead) var(--ui-ease-lead), inset-inline-end var(--ui-duration-lead) var(--ui-ease-lead), background-color var(--ui-duration-slow) var(--ui-ease); }
+  .ui-check:active > .ui-switch:not(:disabled, :checked)::before, .ui-switch:active:not(:disabled, :checked)::before { inset-inline-end: 13px; }
+  .ui-check:active > .ui-switch:checked:not(:disabled)::before, .ui-switch:checked:active:not(:disabled)::before { inset-inline-start: 13px; }
+
+  /* Slider thumb: swells under the pointer and a little more in the hand */
+  .ui-slider::-webkit-slider-thumb { transition: scale var(--ui-duration-liquid) var(--ui-ease-liquid); }
+  .ui-slider::-moz-range-thumb { transition: scale var(--ui-duration-liquid) var(--ui-ease-liquid); }
+  .ui-slider:hover:not(:disabled)::-webkit-slider-thumb { scale: 1.1; }
+  .ui-slider:hover:not(:disabled)::-moz-range-thumb { scale: 1.1; }
+  .ui-slider:active:not(:disabled)::-webkit-slider-thumb { scale: 1.18; }
+  .ui-slider:active:not(:disabled)::-moz-range-thumb { scale: 1.18; }
+
+  .ui-progress::-webkit-progress-value { transition: inline-size var(--ui-duration-liquid) var(--ui-ease-liquid); }
+  .ui-toast { animation: ui-open var(--ui-duration-liquid) var(--ui-ease-liquid), ui-pour var(--ui-duration-liquid) var(--ui-ease-lead); }
+  .ui-toasts > .ui-toast { animation: ui-flow-in var(--ui-duration-liquid) var(--ui-ease-lead); }
+  /* With the script only a new one comes in (arrive.ts): the whole pile is shown again for each */
+  :root[data-motion] .ui-toasts > .ui-toast { animation: none; }
+  .ui-tooltip:popover-open { animation: ui-open var(--ui-duration-liquid) var(--ui-ease-liquid), ui-pour var(--ui-duration-liquid) var(--ui-ease-lead); }
+
+  :root[data-motion] :is(.ui-menu, .ui-popover, .ui-options):popover-open { transform-origin: 24px 0; animation: ui-open var(--ui-duration-liquid) var(--ui-ease-liquid), ui-pour var(--ui-duration-liquid) var(--ui-ease-lead); }
+  :root[data-motion] .ui-dialog:not(.ui-sheet):modal { animation: ui-open var(--ui-duration-liquid) var(--ui-ease-liquid), ui-pour var(--ui-duration-liquid) var(--ui-ease-lead); }
+  :root[data-motion] .ui-sheet:modal { animation: ui-flow-sheet var(--ui-duration-far) var(--ui-ease-far), ui-round-sheet var(--ui-duration-far) var(--ui-ease-lead); }
   /* A list that has just come: put it on the list, and its first ten rows rise one after another */
-  .ui-arrive > :nth-child(-n+10) { animation: ui-rise 320ms cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(40ms * (sibling-index() - 1)); }
+  .ui-arrive > :nth-child(-n+10) { animation: ui-rise var(--ui-duration-liquid) var(--ui-ease-liquid) backwards; animation-delay: calc(40ms * (sibling-index() - 1)); }
+
+  /* Segmented: one pill that flows to the picked part. It comes after the parts, which is what lets it be tied to them.
+     Where the browser can't tie it, the picked part keeps its own fill. */
+  @supports (anchor-scope: all) {
+    .ui-segmented { --ui-gel-fill: var(--ui-glass-drop, conic-gradient(var(--ui-accent-soft) 0 0)); position: relative; isolation: isolate; anchor-scope: --ui-picked; }
+    .ui-segmented > .ui-choice:has(:checked) { anchor-name: --ui-picked; }
+    .ui-segmented > .ui-choice:has(:checked), .ui-segmented > .ui-choice:has(:checked):is(:hover, :active):not(:has(:disabled)) { background: none; }
+    .ui-segmented:has(:checked)::after { content: ""; position: absolute; z-index: -1; position-anchor: --ui-picked; top: anchor(top); bottom: anchor(bottom); left: anchor(left); right: anchor(right); border-radius: var(--ui-radius-control); background: var(--ui-glass-drop, var(--ui-accent-soft)); }
+    /* Both edges on one clock, so it never waits stretched. The script moves it itself. */
+    .ui-segmented::after { transition: left var(--ui-duration-lead) var(--ui-ease-lead), right var(--ui-duration-lead) var(--ui-ease-lead), top var(--ui-duration-lead) var(--ui-ease-lead), bottom var(--ui-duration-lead) var(--ui-ease-lead); }
+    :root[data-motion] .ui-segmented::after { transition: none; }
+  }
+
+  /* Gel: the script writes the outline of the moving body in --ui-gel while it moves. The colour is painted far past the
+     element's own box and cut to that one outline, so the body can be any shape and is never made of several. */
+  :root[data-motion] .ui-switch.ui-switch::before { inset-inline: 3px 19px; color: var(--ui-card); transition: background-color var(--ui-duration-slow) var(--ui-ease), color var(--ui-duration-slow) var(--ui-ease); }
+  :root[data-motion] .ui-switch.ui-switch:checked::before { inset-inline: 19px 3px; color: var(--ui-on-accent); }
+  .ui-switch[style*="--ui-gel"]::before { border-image: var(--ui-gel-fill, conic-gradient(var(--ui-glass-bead, currentColor) 0 0)) fill 0 / 0 / 99px; clip-path: var(--ui-gel); }
+  .ui-segmented[style*="--ui-gel"]:has(:checked)::after { background: none; border-image: var(--ui-gel-fill) fill 0 / 0 / 9999px; clip-path: var(--ui-gel); }
+  .ui-slider[style*="--ui-gel"]::-webkit-slider-thumb { border-image: conic-gradient(var(--ui-slider-fill) 0 0) fill 0 / 0 / 9999px; clip-path: var(--ui-gel); transform-origin: calc(50% + var(--ui-gel-off)) 50%; }
+  .ui-slider[style*="--ui-gel"]::-moz-range-thumb { border-image: conic-gradient(var(--ui-slider-fill) 0 0) fill 0 / 0 / 9999px; clip-path: var(--ui-gel); transform-origin: calc(50% + var(--ui-gel-off)) 50%; }
 }
 
-/* Where the keyboard is: a tint laid over the control, never a ring or a border. Last, so it wins over hover.
-   --ui-focus is the tint; change it here and every control follows. */
-:where([class^="ui-"], [class*=" ui-"]):focus-visible { --ui-focus: var(--ui-accent-soft-pressed); background-image: linear-gradient(var(--ui-focus) 0 0) !important; }
-/* The plain elements inside a control, which would otherwise get the browser's own ring. */
-:is(.ui-select > select, .ui-step > a, .ui-crumbs a, .ui-choice > input, .ui-drop > input, .ui-table-box a:not([class])):focus-visible { outline: 2px solid transparent; outline-offset: -2px; }
-:is(.ui-step > a, .ui-crumbs a, .ui-table-box a:not([class])):focus-visible { background-image: linear-gradient(var(--ui-accent-soft-pressed) 0 0); color: var(--ui-ink); }
-/* These hide their own input, so the wrapper carries the unseen outline that forced colours show. */
-.ui-search:has(input:focus-visible), .ui-number:has(input:focus-visible), .ui-choice:has(:focus-visible), .ui-drop:has(:focus-visible), .ui-check:has(> :focus-visible) { outline: 2px solid transparent; }
-/* A box you type in shows this on a click too, so its tint is lighter. */
-.ui-input:focus-visible, .ui-select > select:focus-visible, .ui-search:has(input:focus-visible), .ui-number:has(input:focus-visible) { --ui-focus: var(--ui-accent-soft); background-image: linear-gradient(var(--ui-focus) 0 0) !important; }
-.ui-choice:has(:focus-visible), .ui-drop:has(:focus-visible) { --ui-focus: var(--ui-accent-soft-pressed); background-image: linear-gradient(var(--ui-focus) 0 0) !important; }
+/* Leaving. The browser closes a panel at once, so the keyboard and the pointer are back on the page; only its picture stays, as long as
+   arrive.ts has written on it, and goes back the way it came. Without that, or with less movement asked for, it is simply gone. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (overlay: auto) {
+    :root[data-motion] :is(.ui-dialog, .ui-menu, .ui-popover, .ui-options, .ui-tooltip[popover]) { --ui-leave: 0s; transition: opacity var(--ui-duration-fast) var(--ui-ease), display var(--ui-leave) allow-discrete, overlay var(--ui-leave) allow-discrete; }
+    :root[data-motion] .ui-dialog::backdrop { transition: background-color var(--ui-leave) var(--ui-ease), display var(--ui-leave) allow-discrete, overlay var(--ui-leave) allow-discrete; }
+    :root[data-motion] .ui-dialog:not([open])::backdrop { background-color: transparent; }
+    :root[data-motion] :is(.ui-dialog:not([open]), :is(.ui-menu, .ui-popover, .ui-options, .ui-tooltip[popover]):not(:popover-open)) { pointer-events: none; }
+    /* It keeps its own layout on the way. */
+    :root[data-motion] :is(.ui-sheet, .ui-sheet > form) { flex-direction: column; }
+  }
+}
+
+/* Glass: a look with `glass` in tokens/palettes.mjs sets --ui-glass-…; each control reads them and falls back to its solid
+   colour. Only what floats blurs what is behind it. Cards and the side menu lie on the wallpaper and are only see-through,
+   because glass on glass would blur nothing but the first pane. */
+
+/* The wallpaper: behind the whole page when the look is on <html>, and wherever .ui-wallpaper is. A layer of its own, so
+   scrolling never paints it again. */
+:root[data-palette]::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--ui-wallpaper, none); pointer-events: none; }
+:root[data-palette=glass] > body { background: none; }
+.ui-wallpaper { background: var(--ui-wallpaper, var(--ui-page)); color: var(--ui-ink); }
+
+/* Solid again for those who ask for less transparency or more contrast. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  [data-palette][data-palette] { --ui-wallpaper: initial; --ui-glass-panel: initial; --ui-glass-bar: initial; --ui-glass-card: initial; --ui-glass-dark: initial; --ui-glass-blur: initial; --ui-glass-drop: initial; --ui-glass-bead: initial; --ui-glass-scrim: initial; }
+  :root[data-palette=glass] > body { background: var(--ui-page); }
+}
+/* Without the blur, words behind a panel would run through its own. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-palette][data-palette] { --ui-glass-panel: initial; --ui-glass-bar: initial; --ui-glass-dark: initial; }
+}
+
+/* Where the keyboard is: the whole control takes a strong tint of the accent, and its words turn white (black in dark).
+   Never a ring or a border. Last, so it wins over hover. --ui-focus is the tint and --ui-on-focus the words on it: set
+   them on the page, and every control follows. They are checked at 3 to 1 against the page and 4.5 to 1 for the words. */
+:where([class^="ui-"], [class*=" ui-"]):focus-visible,
+.ui-select > select:focus-visible, .ui-step > a:focus-visible, .ui-crumbs a:focus-visible, .ui-table-box a:not([class]):focus-visible,
+.ui-choice:has(:focus-visible), .ui-drop:has(:focus-visible), .ui-check:has(> :focus-visible) {
+  /* What is drawn in ink, in grey or in the accent inside it follows from these. */
+  --ui-ink: var(--ui-on-focus); --ui-muted: var(--ui-on-focus); --ui-button-ink: var(--ui-on-focus) !important; --ui-line-control: var(--ui-on-focus);
+  background: var(--ui-focus) !important; color: var(--ui-on-focus);
+}
+/* A card or a row may hold a chip, which keeps its own tint and words. */
+:where([class^="ui-"], [class*=" ui-"]):focus-visible:not(.ui-card, .ui-row), .ui-crumbs a:focus-visible, .ui-step > a:focus-visible, .ui-table-box a:not([class]):focus-visible, .ui-choice:has(:focus-visible), .ui-drop:has(:focus-visible) { --ui-accent-text: var(--ui-on-focus); --ui-red: var(--ui-on-focus); }
+:is(.ui-card, .ui-row):focus-visible :is(.ui-chip, .ui-avatar) { --ui-ink: var(--ui-focus); background-color: var(--ui-on-focus); color: var(--ui-focus); }
+.ui-tab:focus-visible { --ui-accent-fill: var(--ui-on-focus); }
+.ui-link:focus-visible, .ui-option-danger:focus-visible { color: var(--ui-on-focus); }
+/* The arrow of a select is drawn beside it, not in it. */
+.ui-select:has(> select:focus-visible) { --ui-muted: var(--ui-on-focus); --ui-ink: var(--ui-on-focus); }
+
+/* A box you type in shows this on a click too, and has its cursor, so its tint is light and its words stay as they are. */
+.ui-input:focus-visible, .ui-search:has(input:focus-visible), .ui-number:has(input:focus-visible),
+input.ui-input:is([type=date], [type=time], [type=datetime-local], [type=month], [type=week]):focus-within { --ui-ink: inherit; --ui-muted: inherit; --ui-red: inherit; --ui-accent-text: inherit; background: var(--ui-accent-soft-hover) !important; color: var(--ui-ink); }
+.ui-input[aria-invalid=true]:focus-visible, .ui-number:has([aria-invalid=true]):has(input:focus-visible), input.ui-input[aria-invalid=true][type=date]:focus-within { background: var(--ui-red-pressed) !important; }
 /* Muted words are too faint on that tint, so the prompt in an empty box turns ink. */
 :is(.ui-input, .ui-search > input, .ui-number > input):focus-visible::placeholder { color: var(--ui-ink); }
-/* A filled accent or red control keeps its colour and takes a shade of the ink. */
-.ui-button:is(.ui-button-primary):focus-visible, .ui-choice:has(:checked):has(:focus-visible) { --ui-focus: color-mix(in srgb, var(--ui-ink) 30%, transparent); }
-.ui-button-danger:focus-visible, .ui-input[aria-invalid=true]:focus-visible { --ui-focus: var(--ui-red-pressed); }
-.ui-toast .ui-button:focus-visible, .ui-toast :where([class^="ui-"]):focus-visible { --ui-focus: color-mix(in srgb, var(--ui-on-inverse) 24%, transparent); }
-/* A date box takes the keyboard into its parts, where the browser doesn't call it focus-visible. */
-input.ui-input:is([type=date], [type=time], [type=datetime-local], [type=month], [type=week]):focus-within { --ui-focus: var(--ui-accent-soft); outline: 2px solid transparent; background-image: linear-gradient(var(--ui-focus) 0 0) !important; }
-/* What is wrong stays red under the keyboard. */
-.ui-select > select[aria-invalid=true]:focus-visible, .ui-number:has([aria-invalid=true]):has(input:focus-visible), .ui-dropdown-button[aria-invalid=true]:focus-visible, .ui-drop:has([aria-invalid=true]):has(:focus-visible), input.ui-input[aria-invalid=true][type=date]:focus-within { --ui-focus: var(--ui-red-pressed); }
-/* Words on the tint are ink, which is checked against it. */
-.ui-button-quiet:focus-visible { --ui-button-ink: var(--ui-ink); color: var(--ui-ink); }
-:is(.ui-tab, .ui-side-item, .ui-page, .ui-step > a, .ui-crumbs a):focus-visible, .ui-link:focus-visible, .ui-row:focus-visible .ui-row-detail, .ui-check:has(> :focus-visible) .ui-hint, .ui-drop:has(:focus-visible) .ui-hint { color: var(--ui-ink); }
-/* A small mark has no room for a tint of its own, so its whole line is lit. */
-.ui-check:has(> :focus-visible) { border-radius: var(--ui-radius-check); background: var(--ui-accent-soft-pressed); box-shadow: 0 0 0 var(--ui-space-6) var(--ui-accent-soft-pressed); }
-.ui-check > :is(.ui-checkbox, .ui-radio, .ui-switch):focus-visible { background-image: none !important; }
-:not(.ui-check) > :is(.ui-checkbox, .ui-radio, .ui-switch):focus-visible { --ui-focus: color-mix(in srgb, var(--ui-ink) 30%, transparent); }
-/* Where the computer forces its own colours, fills are taken away, so an empty box needs its edge back. */
+/* A whole panel that has the keyboard only gets the light tint too: what is in it is still to be read. */
+:is(.ui-dialog, .ui-menu, .ui-popover, .ui-options, .ui-table-box, .ui-side-menu):focus-visible { --ui-ink: inherit; --ui-muted: inherit; --ui-red: inherit; --ui-accent-text: inherit; --ui-line-control: inherit; background: linear-gradient(var(--ui-accent-soft) 0 0), var(--ui-glass-panel, var(--ui-float)) !important; color: var(--ui-ink); }
+
+/* A small mark has no room for a tint of its own, so its whole line is lit, and the mark takes the colour of the words. */
+.ui-check:has(> :focus-visible) { --ui-red: var(--ui-on-focus); --ui-accent-fill: var(--ui-on-focus); --ui-accent-hover: var(--ui-on-focus); --ui-accent-pressed: var(--ui-on-focus); --ui-on-accent: var(--ui-focus); --ui-card: var(--ui-focus); border-radius: var(--ui-radius-check); box-shadow: 0 0 0 var(--ui-space-6) var(--ui-focus); }
+.ui-check > :is(.ui-checkbox, .ui-radio, .ui-switch):focus-visible { background: var(--ui-on-focus) !important; }
+/* On its own, as in a table, it swells instead. */
+:not(.ui-check) > :is(.ui-checkbox, .ui-radio, .ui-switch):focus-visible { --ui-on-accent: var(--ui-on-focus); --ui-card: var(--ui-on-focus); box-shadow: 0 0 0 var(--ui-space-4) var(--ui-focus); }
+.ui-slider:focus-visible { --ui-slider-fill: var(--ui-on-focus) !important; --ui-control-pressed: color-mix(in srgb, var(--ui-on-focus) 35%, transparent); border-radius: var(--ui-radius-check); box-shadow: 0 0 0 var(--ui-space-4) var(--ui-focus); }
+
+/* A toast and a tooltip are dark already (light in dark), so there it is the other way round. */
+.ui-toast { --ui-focus: var(--ui-on-inverse); --ui-on-focus: var(--ui-inverse); }
+.ui-toast :focus-visible > .ui-icon { color: var(--ui-on-focus); }
+
+/* The browser's own ring goes. The unseen outline is the one that forced colours show. */
+:is(.ui-select > select, .ui-step > a, .ui-crumbs a, .ui-choice > input, .ui-drop > input, .ui-table-box a:not([class])):focus-visible { outline: 2px solid transparent; outline-offset: -2px; }
+.ui-search:has(input:focus-visible), .ui-number:has(input:focus-visible), .ui-choice:has(:focus-visible), .ui-drop:has(:focus-visible), .ui-check:has(> :focus-visible), input.ui-input:is([type=date], [type=time], [type=datetime-local], [type=month], [type=week]):focus-within { outline: 2px solid transparent; }
+/* Where the computer forces its own colours, fills are taken away. What only a fill tells is said with an edge or a system colour. */
 @media (forced-colors: active) {
-  .ui-checkbox, .ui-radio, .ui-switch { border: 1px solid ButtonText; }
-  :is(.ui-checkbox, .ui-radio, .ui-switch):checked { background: Highlight; }
+  .ui-checkbox, .ui-radio, .ui-switch, .ui-slider, .ui-progress, .ui-input, .ui-select > select, .ui-search, .ui-number, .ui-button, .ui-choice, .ui-dropdown-button, .ui-drop, .ui-card, .ui-dialog, .ui-menu, .ui-popover, .ui-options, .ui-tooltip, .ui-toast, .ui-notice { border: 1px solid ButtonText; }
+  :is(.ui-checkbox, .ui-radio, .ui-switch):is(:checked, :indeterminate[type=checkbox]) { forced-color-adjust: none; background: Highlight !important; }
+  :is(.ui-checkbox, .ui-radio, .ui-switch):is(:checked, :indeterminate[type=checkbox])::before { background: HighlightText; }
+  .ui-switch:not(:checked)::before { forced-color-adjust: none; background: ButtonText; }
+  .ui-choice:has(:checked), .ui-option:is([aria-selected=true], [data-active]), .ui-option:focus-visible, .ui-tab[aria-selected=true], :is(.ui-side-item, .ui-page)[aria-current], .ui-row[aria-pressed=true] { forced-color-adjust: none; background: Highlight !important; color: HighlightText; --ui-ink: HighlightText; --ui-muted: HighlightText; --ui-accent-text: HighlightText; }
+  .ui-slider { forced-color-adjust: none; --ui-slider-fill: Highlight !important; --ui-control-pressed: ButtonText; }
+  .ui-progress { forced-color-adjust: none; --ui-accent-fill: Highlight; background: Canvas; }
 }

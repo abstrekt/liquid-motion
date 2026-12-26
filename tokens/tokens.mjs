@@ -12,6 +12,8 @@ export const accents = {
   black: { main: '#0a0a0c', hover: '#2a2b31', pressed: '#44464f', tint: '#e6e7eb', dark: '#ffffff', 'dark-text': '#ffffff', 'dark-tint': '#393947', 'dark-hover': '#dcdde3', 'dark-pressed': '#c3c5ce' },
 };
 /** Worked out from the accent: [which colour, how strong]. The dark pressed one gets weaker, because a stronger one would leave the text too faint. */
+/** The tint where the keyboard is: how much of it is black (white in dark). The rest is the accent. */
+export const focusMix = .55;
 export const accentSoft = {
   soft: ['main', 18], 'soft-hover': ['main', 24], 'soft-pressed': ['main', 30],
   'dark-soft': ['dark', 20], 'dark-soft-hover': ['dark', 25], 'dark-soft-pressed': ['dark', 15],
@@ -32,6 +34,8 @@ export const colors = {
   ink: ['#0e1526', '#cdd6f4', 'Text'],
   muted: ['#56607a', '#a6adc8', 'Second text, hints, placeholders'],
   'on-accent': ['#ffffff', '#11111b', 'Text and icons on the accent'],
+  focus: ['{focus}', '{dark-focus}', 'The control that has the keyboard'],
+  'on-focus': ['#ffffff', '#11111b', 'Text and icons on that control'],
   'on-inverse': ['#ffffff', '#11111b', 'Text on a toast or tooltip'],
   'accent-text': ['{hover}', '{dark-text}', 'Links and quiet buttons'],
   'inverse-accent': ['{dark-text}', '{hover}', 'An action in a toast'],
@@ -48,8 +52,8 @@ export const colors = {
   'accent-soft-hover': ['{soft-hover}', '{dark-soft-hover}', 'A picked choice under the pointer'],
   'accent-soft-pressed': ['{soft-pressed}', '{dark-soft-pressed}', 'A picked choice while it is pressed'],
 
-  line: ['#e3e7f0', '#313244', 'Thin lines between rows'],
-  'line-strong': ['#c3c9d2', '#45475a', 'A stronger thin line, a scroll bar'],
+  line: ['#e3e7f0', '#313244', 'A quiet fill for your own shapes'],
+  'line-strong': ['#c3c9d2', '#45475a', 'A stronger quiet fill, a scroll bar'],
   'line-control': ['#7b86a0', '#9399b2', 'An empty checkbox, radio or switch'],
 
   green: ['#166534', '#a6e3a1', 'Good, in words or an icon'],
@@ -89,7 +93,9 @@ export const sizes = {
 /** name: a list of [x, y, blur, colour] */
 export const shadows = { float: [[0, 12, 32, 'shadow-far'], [0, 2, 6, 'shadow-near']] };
 export const layers = { sticky: 10, menu: 20, dialog: 30, toast: 40 };
-export const movement = { 'duration-fast': '120ms', 'duration-slow': '240ms', ease: 'cubic-bezier(.2, 0, 0, 1)' };
+export const movement = { 'duration-fast': '120ms', 'duration-slow': '240ms', ease: 'cubic-bezier(.2, 0, 0, 1)',
+  // Liquid: a short press, then a spring that runs a little past its place and settles.
+  'duration-press': '90ms', 'duration-liquid': '520ms', 'duration-lead': '260ms', 'ease-lead': 'cubic-bezier(.4, 0, .2, 1)', 'duration-far': '420ms', 'ease-far': 'cubic-bezier(.3, .6, .1, 1)', 'ease-liquid': 'linear(0, .12 3%, .39 8%, .72 15%, .95 22%, 1.07 29%, 1.11 36%, 1.08 44%, 1.02 53%, .985 62%, .98 70%, .995 82%, 1.004 90%, 1)' };
 
 export const fonts = {
   font: ['Geist', 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif'],
@@ -129,6 +135,7 @@ export const pairs = [
   ['ink', ['control+control', 'control-hover+control', 'control+control-hover', 'control-hover+control-hover'], 4.5],
   ['on-accent', ['accent-fill', 'accent-hover', 'accent-pressed'], 4.5],
   ['on-inverse', ['inverse'], 4.5],
+  ['on-focus', ['focus'], 4.5],
   ['inverse-accent', ['inverse'], 4.5],
   ['green', ['page', 'card', 'raised', 'float', 'green-tint'], 4.5],
   ['yellow', ['page', 'card', 'raised', 'float', 'yellow-tint'], 4.5],
@@ -138,4 +145,7 @@ export const pairs = [
   ['line-control', ['page', 'card', 'raised', 'float'], 3],
   ['accent-text', ['control+accent-soft', 'accent-soft', 'accent-soft-hover', 'accent-soft-pressed'], 3],
   ['accent-fill', ['page', 'card', 'raised', 'float'], 3],
+  // Where the keyboard is shows against whatever the control lies on, and on a filled button too.
+  ['focus', ['page', 'card', 'raised', 'float'], 3],
+  ['focus', ['accent-fill'], 1.5],
 ];

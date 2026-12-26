@@ -35,12 +35,25 @@ A palette changes the whole look: page, cards, text, lines and accent. Each one 
 | `blossom` | Very light, pale pink and berry |
 | `midnight` | Very dark navy and sky blue |
 | `espresso` | Very dark brown and caramel |
+| `glass` | Liquid Glass: see-through panels over a coloured wallpaper, light and dark. See below |
 
-From `clay` down, each has one look only: they look the same whatever `data-theme` says, and keep their own accent.
+From `clay` to `espresso`, each has one look only: they look the same whatever `data-theme` says, and keep their own accent.
 
 - Light or dark is still `data-theme`, on the page or on a part of it.
 - A palette brings its own accent. Add `data-accent` to use one of the six instead.
 - `data-palette` also works on a part of a page. `data-palette="default"` puts that part back to the look without a palette.
+
+### Liquid Glass
+
+```html
+<html data-palette="glass">
+```
+
+- **What is glass:** menus, popovers, dialogs, side sheets, option lists, toasts, tooltips and the top bar blur what is behind them. Cards and the side menu are see-through without a blur. Fields and buttons are as in the other palettes.
+- **The rim** of a panel bends what is behind it, once the panel has settled. This needs `<Motion />` or `startMotion()`, and Chrome or Edge. Other browsers show the blur alone.
+- **The wallpaper** lies behind the whole page, and `<body>` turns clear to show it. Set your own with `--ui-wallpaper`, a CSS background: `:root[data-palette=glass] { --ui-wallpaper: url(hills.jpg) center / cover; }`. Text that lies straight on it has only been checked on the colours that come with it.
+- **On a part of a page,** add `ui-wallpaper` to the part: `<section class="ui-wallpaper" data-palette="glass">`.
+- **It turns solid by itself** when the reader asks the computer for less transparency or more contrast.
 
 ### Light and dark together
 
@@ -123,11 +136,12 @@ Keep the words readable: white on `main`, `hover` and `pressed`, and near-black 
 | `--ui-accent-hover` | The same, under the pointer |
 | `--ui-accent-pressed` | The same, while it is pressed |
 | `--ui-accent-tint` | The background of a message or chip |
+| `--ui-focus`, `--ui-on-focus` | The fill of the control that has the keyboard, and the words on it |
 | `--ui-accent-soft` | A picked choice |
 | `--ui-accent-soft-hover` | A picked choice under the pointer |
 | `--ui-accent-soft-pressed` | A picked choice while it is pressed |
-| `--ui-line` | Thin lines between rows |
-| `--ui-line-strong` | A stronger thin line, a scroll bar |
+| `--ui-line` | A quiet fill for your own shapes; no control draws a line with it |
+| `--ui-line-strong` | A stronger quiet fill, a scroll bar |
 | `--ui-line-control` | An empty checkbox, radio or switch |
 | `--ui-green` | Good, in words or an icon |
 | `--ui-green-tint` | Its background |
@@ -173,4 +187,4 @@ Keep the words readable: white on `main`, `hover` and `pressed`, and near-black 
 
 Text styles are classes too: `ui-text-display`, `ui-text-title`, `ui-text-heading-1`, `ui-text-heading-2`, `ui-text-lead`, `ui-text-lead-strong`, `ui-text-body`, `ui-text-body-strong`, `ui-text-meta`, `ui-text-meta-strong`, `ui-text-small`, `ui-text-small-strong`, `ui-text-caption`, `ui-text-code`.
 
-The values are also in `unlined/tokens.json`, for tools that read them.
+The values are also in `@abstrekt/liquid-motion/tokens.json`, for tools that read them.

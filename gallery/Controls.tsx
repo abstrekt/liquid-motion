@@ -19,8 +19,8 @@ export function Basics() {
   const names = Object.keys(colors);
   return (
     <>
-      <section className="g-control" id="colours"><h3 className="ui-text-heading-2">Colours</h3><div className="g-states">{names.map((n) => <div key={n} className="g-swatch"><i style={{ background: `var(--ui-${n})`, boxShadow: /^(page|card|float|on-)/.test(n) ? 'inset 0 0 0 1px var(--ui-line)' : undefined }} />{n}</div>)}</div></section>
-      <section className="g-control" id="surfaces"><h3 className="ui-text-heading-2">Controls on every surface</h3><div className="g-surfaces">{['page', 'card', 'raised', 'float'].map((s) => <div key={s} style={{ background: `var(--ui-${s})`, boxShadow: '0 0 0 1px var(--ui-line)' }}><span className="ui-text-small">{s}</span><Button>Button</Button><Choices aria-label={s} options={fruit.slice(0, 2)} defaultValue="apple" /><TextBox aria-label={s} placeholder="Placeholder" /></div>)}</div></section>
+      <section className="g-control" id="colours"><h3 className="ui-text-heading-2">Colours</h3><div className="g-states">{names.map((n) => <div key={n} className="g-swatch"><i style={{ background: `var(--ui-${n})` }} />{n}</div>)}</div></section>
+      <section className="g-control" id="surfaces"><h3 className="ui-text-heading-2">Controls on every surface</h3><div className="g-surfaces">{['page', 'card', 'raised', 'float'].map((s) => <div key={s} style={{ background: `var(--ui-${s})` }}><span className="ui-text-small">{s}</span><Button>Button</Button><Choices aria-label={s} options={fruit.slice(0, 2)} defaultValue="apple" /><TextBox aria-label={s} placeholder="Placeholder" /></div>)}</div></section>
       <section className="g-control" id="text"><h3 className="ui-text-heading-2">Text</h3>{Object.entries(text as Record<string, [string, number, number, number]>).map(([k, [name, , size, line]]) => <div key={k} className={`ui-text-${k}`}>{name} {size}/{line}</div>)}</section>
       <section className="g-control" id="icons"><h3 className="ui-text-heading-2">Icons</h3><div className="g-icons">{(Object.keys(icons) as IconName[]).map((n) => <div key={n}><Icon name={n} />{n}</div>)}</div></section>
     </>

@@ -34,13 +34,13 @@ export function Combobox({ options, value, defaultValue = '', onValue, noMatch =
         className="ui-input" style={{ anchorName: anchor }} value={text ?? picked?.label ?? ''}
         onClick={show} onKeyDown={key} onBlur={(e) => { close(); onBlur?.(e); }} onChange={(e) => { setText(e.currentTarget.value); setAt(0); setOpen(true); }} />
       {name && <input type="hidden" name={name} value={now} />}
-      <div ref={list} popover="manual" id={`${id}-list`} role="listbox" aria-labelledby={label} aria-label={label ? undefined : rest['aria-label']} className="ui-options" style={{ positionAnchor: anchor }} onPointerDown={(e) => e.preventDefault()}>
+      <div ref={list} popover="manual" id={`${id}-list`} {...(shown.length > 0 && { role: 'listbox', 'aria-labelledby': label, 'aria-label': label ? undefined : rest['aria-label'] })} className="ui-options" style={{ positionAnchor: anchor }} onPointerDown={(e) => e.preventDefault()}>
         {shown.map((o, i) => (
           <div key={o.value} id={`${id}-${i}`} role="option" aria-selected={o.value === now} aria-disabled={o.disabled} data-active={i === at || undefined} className="ui-option" onClick={() => pick(o)}>
             <span className="ui-option-text">{o.label}{o.hint && <span className="ui-hint">{o.hint}</span>}</span>
           </div>
         ))}
-        {!shown.length && <div className="ui-options-none">{noMatch}</div>}
+        {!shown.length && <div className="ui-options-none" aria-hidden>{noMatch}</div>}
       </div>
       <span className="ui-hidden" role="status">{open && !shown.length ? noMatch : ''}</span>
     </span>

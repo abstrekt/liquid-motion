@@ -4,7 +4,7 @@ import './site.css';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  Avatar, Button, ButtonLink, Checkbox, Chip, Choices, CopyButton, Dropdown, Field, Icon, List, ListRow, Notice, Popover, Progress, Search, Segmented, Select, SideHeading, SideItem, SideMenu, startMotion, Switch, Tabs, TextBox, Toasts, TopBar, useToast,
+  Avatar, Button, ButtonLink, Checkbox, Chip, Choices, CopyButton, Dialog, Dropdown, Field, Icon, IconButton, List, ListRow, Menu, Notice, Popover, Progress, Search, Segmented, Select, SideHeading, SideItem, SideMenu, SideSheet, Slider, startMotion, Switch, Tabs, TextBox, Toasts, TopBar, useToast,
   type IconName,
 } from '../src/react/index.ts';
 import { icons } from '../src/react/icons.generated.ts';
@@ -12,20 +12,27 @@ import { icons } from '../src/react/icons.generated.ts';
 import { accents, colors } from '../tokens/tokens.mjs';
 // @ts-expect-error plain JavaScript, no types
 import { palettes } from '../tokens/palettes.mjs';
+import { DIALS, MOVES, PRESSES, TYPINGS, type Moves } from './dials.ts';
 import { demos, wholeCode, wholeHtml, type Demo, type Knob, type Values } from './demos.tsx';
 
+/** Two drops that are still joined. They pull apart and come back when the pointer is on the name. */
+const Mark = () => <svg className="s-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#4f5d95" /><path fill="#eef0f7" d="M15.5 11.5q2.2 2.2 4.2 1.2a5 5 0 1 1 0 6.6q-2-1-4.2 1.2a6.6 6.6 0 1 1 0-9Z" /></svg>;
 const REPO = 'https://github.com/abstrekt/unlined';
-const INSTALL = __ON_NPM__ ? 'npm install unlined' : 'npm install --allow-git=root git+https://github.com/abstrekt/unlined.git';
+const INSTALL = __ON_NPM__ ? 'npm install @abstrekt/liquid-motion' : 'npm install --allow-git=root git+https://github.com/abstrekt/unlined.git';
 const groups = [...new Set(demos.map((d) => d.group))];
 const PALETTES: [string, string][] = [['default', 'Default'], ...Object.entries(palettes as Record<string, { name: string }>).map(([id, p]) => [id, p.name] as [string, string])];
 
 // ---- the look of the whole page ----
 // An accent of '' is the palette's own.
-type Look = { theme: 'light' | 'dark' | 'auto'; palette: string; accent: string; corners: string; motion: boolean };
+type Look = { theme: 'light' | 'dark' | 'auto'; palette: string; accent: string; corners: string; motion: boolean } & Moves;
 const CORNERS: Record<string, [number, number, number]> = { Round: [99, 12, 20], Soft: [12, 10, 14], Square: [2, 2, 2] };
-const lookCode = ({ theme, palette, accent, corners }: Look) => {
+const lookCode = ({ theme, palette, accent, corners, ...rest }: Look) => {
   const attrs = [theme !== 'auto' && `data-theme="${theme}"`, palette !== 'default' && `data-palette="${palette}"`, accent && `data-accent="${accent}"`].filter(Boolean).join(' '), [c, f, p] = CORNERS[corners]!;
-  return [`<html${attrs && ` ${attrs}`}>`, corners !== 'Round' && `:root {\n  --ui-radius-control: ${c}px;\n  --ui-radius-field: ${f}px;\n  --ui-radius-panel: ${p}px;\n}`].filter(Boolean).join('\n\n');
+  const lines = [
+    ...(corners === 'Round' ? [] : [`--ui-radius-control: ${c}px`, `--ui-radius-field: ${f}px`, `--ui-radius-panel: ${p}px`]),
+    ...(Object.keys(MOVES) as (keyof Moves)[]).filter((k) => rest[k] !== MOVES[k]).map((k) => `--ui-${k}: ${rest[k]}`),
+  ];
+  return [`<html${attrs && ` ${attrs}`}>`, lines.length > 0 && `:root {\n${lines.map((l) => `  ${l};`).join('\n')}\n}`].filter(Boolean).join('\n\n');
 };
 function LookKnobs({ look, set }: { look: Look; set: (change: Partial<Look>) => void }) {
   return (
@@ -39,13 +46,46 @@ function LookKnobs({ look, set }: { look: Look; set: (change: Partial<Look>) => 
   );
 }
 
+/** Every setting of the movement, and one of each kind of thing that moves. */
+function Movement({ look, set }: { look: Look; set: (change: Partial<Look>) => void }) {
+  const [open, setOpen] = useState<'dialog' | 'sheet'>(), toast = useToast();
+  return (
+    <section className="s-yours" aria-labelledby="motion">
+      <div>
+        <h2 className="ui-text-heading-1" id="motion">Set how it moves</h2>
+        <p className="ui-muted">Press, type, slide and open things here. The whole page follows what you set.</p>
+        <div className="s-play">
+          <div className="s-row"><Button kind="primary">Press me</Button><Button>Or me</Button><IconButton icon="bell" label="Ring" /></div>
+          <TextBox aria-label="Type here" placeholder="Type here" />
+          <Segmented aria-label="Slide" options={['Day', 'Week', 'Year'].map((v) => ({ value: v, label: v }))} defaultValue="Day" />
+          <Slider aria-label="Drag" defaultValue={40} />
+          <Switch label="Switch" defaultChecked />
+          <div className="s-row">
+            <Button onClick={() => setOpen('dialog')}>Dialog</Button><Button onClick={() => setOpen('sheet')}>Side sheet</Button>
+            <Menu aria-label="Example menu" trigger={<Button>Menu</Button>} items={[{ label: 'Rename', icon: 'pencil' }, { label: 'Copy', icon: 'copy' }, 'line', { label: 'Delete', icon: 'trash-2', danger: true }]} />
+            <Button onClick={() => toast('Saved')}>Message</Button>
+          </div>
+        </div>
+        <Dialog open={open === 'dialog'} onClose={() => setOpen(undefined)} closeOutside title="It comes in as you set it" actions={<Button kind="primary" onClick={() => setOpen(undefined)}>Close</Button>}>And it leaves the same way, in about half the time.</Dialog>
+        <SideSheet open={open === 'sheet'} onClose={() => setOpen(undefined)} closeOutside title="A side sheet" actions={<Button kind="primary" onClick={() => setOpen(undefined)}>Close</Button>}>It slides in from the side.</SideSheet>
+      </div>
+      <div className="s-look">
+        {DIALS.map(({ name, label, hint, min, max }) => <Field key={name} label={`${label}: ${look[name]}`} hint={hint}><Slider min={min} max={max} step={.05} value={look[name]} onValue={(v) => set({ [name]: v })} /></Field>)}
+        <Field label="When pressed"><Select options={PRESSES} value={look.press} onValue={(press) => set({ press })} /></Field>
+        <Field label="While typing"><Select options={TYPINGS} value={look.typing} onValue={(typing) => set({ typing })} /></Field>
+        <div><Button size="small" icon="rotate-ccw" onClick={() => set(MOVES)}>Back to the usual</Button></div>
+      </div>
+    </section>
+  );
+}
+
 // ---- every palette side by side ----
 const SWATCHES = ['page', 'raised', 'ink', 'accent-fill', 'line-strong', 'green-tint', 'yellow-tint', 'red-tint', 'purple-tint'];
 function Palettes({ look, set }: { look: Look; set: (change: Partial<Look>) => void }) {
   return (
     <section className="s-palettes" aria-labelledby="palettes">
       <h2 className="ui-text-heading-1" id="palettes">Palettes</h2>
-      <p className="ui-muted">A whole look: page, cards, text, lines and accent. The first ones have a light and a dark side; the rest have one look each, from very light to very dark.</p>
+      <p className="ui-muted">A whole look: page, cards, text, fills and accent. Some have a light and a dark side. The others, from Clay to Espresso, have one look each. Liquid Glass is see-through, over a wallpaper.</p>
       <div className="s-palette-list">{PALETTES.map(([id, name]) => (
         <article key={id} className="s-palette" data-palette={id} data-theme={look.theme === 'auto' ? undefined : look.theme} aria-label={name}>
           <h3 className="ui-text-heading-2">{name}</h3>
@@ -97,7 +137,7 @@ function Code({ text }: { text: string }) {
 }
 
 // ---- one control to try ----
-const said: Record<string, string> = { off: 'Disabled', small: 'Small', busy: 'Busy', words: 'Words', kind: 'Kind', icon: 'Icon', hint: 'Hint', error: 'Error', closeOutside: 'A press outside closes it', showCaption: 'Show its name', many: 'More than one', long: 'A long list', slim: 'Slim', at: 'The work is at step', second: 'Payment is', partly: 'Some of them', pick: 'Rows can be picked', press: 'Rows can be pressed', remove: 'Can be removed', multiple: 'More than one file', value: 'Show the number', stay: 'It stays', external: 'Opens a new tab', done: 'Done, of 10', close: 'Can be closed', action: 'Button', wide: 'Wide' };
+const said: Record<string, string> = { off: 'Disabled', small: 'Small', busy: 'Busy', words: 'Words', kind: 'Kind', icon: 'Icon', hint: 'Hint', error: 'Error', closeOutside: 'A press outside closes it', loopOnly: 'Only the loop', showCaption: 'Show its name', many: 'More than one', long: 'A long list', slim: 'Slim', at: 'The work is at step', second: 'Payment is', partly: 'Some of them', pick: 'Rows can be picked', press: 'Rows can be pressed', remove: 'Can be removed', multiple: 'More than one file', value: 'Show the number', stay: 'It stays', external: 'Opens a new tab', done: 'Done, of 10', close: 'Can be closed', action: 'Button', wide: 'Wide' };
 const nameOf = (k: string) => said[k] ?? k[0]!.toUpperCase() + k.slice(1);
 function KnobField({ name, knob, value, onValue }: { name: string; knob: Knob; value: string | boolean; onValue: (v: string | boolean) => void }) {
   if (knob === 'switch') return <Switch label={nameOf(name)} checked={!!value} onValue={onValue} />;
@@ -164,8 +204,8 @@ function Head({ children }: { children: ReactNode }) {
   return (
     <section className="s-hero">
       <div className="s-words">
-        <h1 className="s-title">Controls without outlines</h1>
-        <p className="ui-text-lead ui-muted">A design system for any web page. Soft backgrounds do the work of lines. Use it as plain CSS or as React components, in light and dark.</p>
+        <h1 className="s-title">Liquid Motion</h1>
+        <p className="ui-text-lead ui-muted">A borderless liquid design system, for any web page. Soft backgrounds do the work of lines. Use it as plain CSS or as React components, in light and dark.</p>
         <div className="s-install"><code>{INSTALL}</code><CopyButton text={INSTALL} /></div>
         <div className="s-go"><ButtonLink href="#button" kind="primary" icon="arrow-down">Try the controls</ButtonLink><ButtonLink href={`${REPO}#readme`}>Read the docs</ButtonLink></div>
       </div>
@@ -175,7 +215,7 @@ function Head({ children }: { children: ReactNode }) {
 }
 
 function Page() {
-  const [look, setLook] = useState<Look>({ theme: 'auto', palette: 'default', accent: '', corners: 'Round', motion: true }), set = (change: Partial<Look>) => setLook((old) => ({ ...old, ...change }));
+  const [look, setLook] = useState<Look>({ theme: 'auto', palette: 'default', accent: '', corners: 'Round', motion: true, ...MOVES }), set = (change: Partial<Look>) => setLook((old) => ({ ...old, ...change }));
   const [at, setAt] = useState('');
   useEffect(() => {
     const root = document.documentElement, [c, f, p] = CORNERS[look.corners]!;
@@ -183,6 +223,7 @@ function Page() {
     if (look.accent) root.dataset.accent = look.accent; else delete root.dataset.accent;
     if (look.palette === 'default') delete root.dataset.palette; else root.dataset.palette = look.palette;
     for (const [k, v] of [['control', c], ['field', f], ['panel', p]] as const) root.style.setProperty(`--ui-radius-${k}`, `${v}px`);
+    for (const k of Object.keys(MOVES) as (keyof Moves)[]) root.style.setProperty(`--ui-${k}`, String(look[k]));
   }, [look]);
   useEffect(() => (look.motion ? startMotion() : undefined), [look.motion]);
   useEffect(() => {
@@ -204,9 +245,10 @@ function Page() {
   return (
     <>
       <a className="s-skip ui-button" href="#button">Go to the controls</a>
-      <TopBar start={<a className="s-logo" href="#top" aria-label="Unlined, to the top"><svg viewBox="0 0 32 16" width="36" height="18" aria-hidden><rect width="32" height="16" rx="8" fill="var(--ui-accent-fill)" /><circle cx="24" cy="8" r="5" fill="var(--ui-on-accent)" /></svg><span>Unlined</span></a>} end={<><Popover side="end" title="Make it yours" width={360} trigger={<Button icon="settings">Look</Button>}><LookKnobs look={look} set={set} /></Popover><ButtonLink href={REPO} kind="quiet">GitHub</ButtonLink></>} />
+      <TopBar start={<a className="s-logo" href="#top" aria-label="Liquid Motion, to the top"><Mark /><span>Liquid Motion</span></a>} end={<><Popover side="end" title="Make it yours" width={360} trigger={<Button icon="settings">Look</Button>}><LookKnobs look={look} set={set} /></Popover><ButtonLink href={REPO} kind="quiet">GitHub</ButtonLink></>} />
       <main id="top">
         <Head><Sample /></Head>
+        <Movement look={look} set={set} />
         <Palettes look={look} set={set} />
         <Mixes />
         <section className="s-yours" aria-labelledby="yours">

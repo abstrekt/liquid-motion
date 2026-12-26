@@ -1,10 +1,10 @@
 /* Dialog: <dialog class="ui-dialog"> */
 .ui-dialog {
   width: 440px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); margin: auto; padding: var(--ui-space-24); border: 0; border-radius: var(--ui-radius-panel); overflow: auto;
-  background: var(--ui-float); color: var(--ui-ink); font: var(--ui-text-body); box-shadow: var(--ui-shadow-float); z-index: var(--ui-layer-dialog);
+  background: var(--ui-glass-panel, var(--ui-float)); -webkit-backdrop-filter: var(--ui-glass-blur, none); backdrop-filter: var(--ui-glass-blur, none); color: var(--ui-ink); font: var(--ui-text-body); box-shadow: var(--ui-shadow-float); z-index: var(--ui-layer-dialog);
   transition: opacity var(--ui-duration-fast) var(--ui-ease);
 
-  &::backdrop { background: var(--ui-scrim); }
+  &::backdrop { background: var(--ui-glass-scrim, var(--ui-scrim)); }
   @starting-style { &[open] { opacity: 0; } }
 }
 .ui-dialog-wide { width: 640px; }
@@ -15,15 +15,15 @@
 
 /* Side sheet: <dialog class="ui-dialog ui-sheet"> */
 .ui-sheet { width: 420px; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; border-radius: var(--ui-radius-panel) 0 0 var(--ui-radius-panel); }
-.ui-sheet[open], .ui-sheet[open] > form { display: flex; flex-direction: column; }
-.ui-sheet[open] > form { flex: 1; min-height: 0; }
+.ui-sheet[open], .ui-sheet > form { display: flex; flex-direction: column; }
+.ui-sheet > form { flex: 1; min-height: 0; }
 .ui-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-12); }
 .ui-sheet .ui-dialog-body { flex: 1; min-height: 0; margin-inline: calc(var(--ui-space-24) * -1); padding: var(--ui-space-4) var(--ui-space-24); overflow-y: auto; }
 
 /* What opens next to its button: menu, popover, the list of a combobox */
 .ui-menu, .ui-popover, .ui-options {
   max-width: min(420px, calc(100vw - 32px)); max-height: 360px; margin: var(--ui-space-6) 0; border: 0; border-radius: var(--ui-radius-panel); overflow-y: auto;
-  background: var(--ui-float); color: var(--ui-ink); font: var(--ui-text-body); box-shadow: var(--ui-shadow-float); z-index: var(--ui-layer-menu);
+  background: var(--ui-glass-panel, var(--ui-float)); -webkit-backdrop-filter: var(--ui-glass-blur, none); backdrop-filter: var(--ui-glass-blur, none); color: var(--ui-ink); font: var(--ui-text-body); box-shadow: var(--ui-shadow-float); z-index: var(--ui-layer-menu);
 
   &[popover] { inset: auto; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
   &[popover][data-side=end] { position-area: block-end span-inline-start; }
@@ -48,24 +48,30 @@
 .ui-option-danger, .ui-option-danger > .ui-icon { color: var(--ui-red); }
 .ui-option-danger:is(:hover, :focus-visible):not(:disabled, [aria-disabled=true]) { background: var(--ui-red-tint); }
 .ui-option-danger:active:not(:disabled, [aria-disabled=true]) { background: var(--ui-red-hover); }
-.ui-divider { height: 1px; margin: var(--ui-space-6) var(--ui-space-12); border: 0; background: var(--ui-line); }
+/* No line: a divider is only room between two groups */
+.ui-divider { height: var(--ui-space-2); margin: var(--ui-space-6) var(--ui-space-12); border: 0; background: none; }
+/* Two lit rows next to each other never touch */
+.ui-option + .ui-option { margin-top: var(--ui-space-2); }
 .ui-options-none { padding: var(--ui-space-10) var(--ui-space-12); color: var(--ui-muted); }
 
+.ui-dropdown-panel:has(> .ui-dropdown-search) { scroll-padding-top: 60px; }
 .ui-dropdown-panel { width: max(320px, anchor-size(width)); }
 .ui-dropdown-panel .ui-option { min-height: var(--ui-height-field); padding-block: var(--ui-space-4); }
 .ui-dropdown-panel .ui-hint { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
-.ui-dropdown-search { position: sticky; top: calc(var(--ui-space-6) * -1); z-index: 1; margin: calc(var(--ui-space-6) * -1) 0 0; padding: var(--ui-space-6) 0; background: var(--ui-float); }
+.ui-dropdown-search { position: sticky; top: calc(var(--ui-space-6) * -1); z-index: 1; margin: calc(var(--ui-space-6) * -1) 0 0; padding: var(--ui-space-6) 0; background: var(--ui-glass-panel, var(--ui-float)); -webkit-backdrop-filter: var(--ui-glass-blur, none); backdrop-filter: var(--ui-glass-blur, none); }
 
 /* Tooltip. On plain HTML: <span class="ui-tooltip-spot"><button aria-describedby="t">…</button><span class="ui-tooltip" role="tooltip" id="t">…</span></span> */
-.ui-tooltip { max-width: 280px; padding: var(--ui-space-6) var(--ui-space-10); border: 0; border-radius: var(--ui-space-10); background: var(--ui-inverse); color: var(--ui-on-inverse); font: var(--ui-text-small); overflow-wrap: anywhere; }
+.ui-tooltip { max-width: 280px; padding: var(--ui-space-6) var(--ui-space-10); border: 0; border-radius: var(--ui-space-10); background: var(--ui-glass-dark, var(--ui-inverse)); -webkit-backdrop-filter: var(--ui-glass-blur, none); backdrop-filter: var(--ui-glass-blur, none); color: var(--ui-on-inverse); font: var(--ui-text-small); overflow-wrap: anywhere; }
 .ui-tooltip[popover] { inset: auto; margin: var(--ui-space-6); position-area: block-start; position-try-fallbacks: flip-block; }
 .ui-tooltip-spot { position: relative; display: inline-flex; }
 .ui-tooltip-spot > .ui-tooltip:not([popover]) { position: absolute; bottom: calc(100% + 6px); left: 50%; translate: -50% 0; width: max-content; z-index: var(--ui-layer-menu); visibility: hidden; }
+/* Over the gap between the two, so the pointer can move onto the words */
+.ui-tooltip-spot > .ui-tooltip:not([popover])::after { content: ""; position: absolute; inset: 100% 0 auto; height: 6px; }
 .ui-tooltip-spot:has(> :hover, > :focus-visible) > .ui-tooltip { visibility: visible; }
 
 /* Toasts, at the bottom right */
 .ui-toasts { position: fixed; inset: auto 24px 24px auto; display: flex; flex-direction: column; align-items: flex-end; gap: var(--ui-space-8); width: max-content; max-width: min(480px, calc(100vw - 48px)); margin: 0; padding: 0; border: 0; background: none; overflow: visible; z-index: var(--ui-layer-toast); pointer-events: none; }
-.ui-toast { display: flex; align-items: center; gap: var(--ui-space-12); max-width: 100%; padding: var(--ui-space-10) var(--ui-space-10) var(--ui-space-10) var(--ui-space-16); border-radius: var(--ui-radius-field); background: var(--ui-inverse); color: var(--ui-on-inverse); font: var(--ui-text-body); box-shadow: var(--ui-shadow-float); overflow-wrap: anywhere; pointer-events: auto; animation: ui-appear var(--ui-duration-slow) var(--ui-ease); }
+.ui-toast { display: flex; align-items: center; gap: var(--ui-space-12); max-width: 100%; padding: var(--ui-space-10) var(--ui-space-10) var(--ui-space-10) var(--ui-space-16); border-radius: var(--ui-radius-field); background: var(--ui-glass-dark, var(--ui-inverse)); -webkit-backdrop-filter: var(--ui-glass-blur, none); backdrop-filter: var(--ui-glass-blur, none); color: var(--ui-on-inverse); font: var(--ui-text-body); box-shadow: var(--ui-shadow-float); overflow-wrap: anywhere; pointer-events: auto; animation: ui-appear var(--ui-duration-slow) var(--ui-ease); }
 .ui-toast-text { flex: 1; min-width: 0; padding-inline-end: var(--ui-space-6); }
 .ui-toast-action {
   display: inline-grid; place-items: center; flex: none; min-width: 28px; min-height: 28px; padding: var(--ui-space-2) var(--ui-space-8); border: 0; border-radius: var(--ui-space-8); background: none; color: var(--ui-inverse-accent); font: var(--ui-text-body-strong); cursor: pointer;
