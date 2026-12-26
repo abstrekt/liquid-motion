@@ -12,7 +12,7 @@ import { icons } from '../src/react/icons.generated.ts';
 import { accents, colors } from '../tokens/tokens.mjs';
 // @ts-expect-error plain JavaScript, no types
 import { palettes } from '../tokens/palettes.mjs';
-import { DIALS, MOVES, PRESSES, TYPINGS, type Moves } from './dials.ts';
+import { DIALS, MOVES, PRESSES, redrawLoading, TYPINGS, type Moves } from './dials.ts';
 import { demos, wholeCode, wholeHtml, type Demo, type Knob, type Values } from './demos.tsx';
 
 /** Two drops that are still joined. They pull apart and come back when the pointer is on the name. */
@@ -225,6 +225,7 @@ function Page() {
     for (const [k, v] of [['control', c], ['field', f], ['panel', p]] as const) root.style.setProperty(`--ui-radius-${k}`, `${v}px`);
     for (const k of Object.keys(MOVES) as (keyof Moves)[]) root.style.setProperty(`--ui-${k}`, String(look[k]));
   }, [look]);
+  useEffect(redrawLoading, [look.press]);
   useEffect(() => (look.motion ? startMotion() : undefined), [look.motion]);
   useEffect(() => {
     // The one nearest the top of the window is the open one.

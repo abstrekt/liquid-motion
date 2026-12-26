@@ -8,3 +8,10 @@ export const PRESSES = [{ value: 'rings', label: 'Rings and water' }, { value: '
 export const TYPINGS = [{ value: 'swell', label: 'Swelling edge' }, { value: 'ripple', label: 'Rings per key' }, { value: 'follow', label: 'Pool that follows' }, { value: 'none', label: 'No typing effect' }];
 export type Moves = Record<(typeof DIALS)[number]['name'], number> & { press: string; typing: string };
 export const MOVES: Moves = { liquid: 1.25, viscosity: 2.6, speed: 1, press: 'rings', typing: 'none' };
+/** Safari keeps the old movement of a loading shape when `--ui-press` changes under it, so take the shapes out and put them back. */
+export function redrawLoading() {
+  const all = [...document.querySelectorAll<HTMLElement>('.ui-skeleton')];
+  for (const e of all) e.style.display = 'none';
+  void document.body.offsetHeight;
+  for (const e of all) e.style.display = '';
+}

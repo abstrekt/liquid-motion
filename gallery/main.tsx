@@ -6,7 +6,7 @@ import { createRoot } from 'react-dom/client';
 import { Button, Motion, Segmented, Select, Slider, SideItem, SideMenu, TextBox, Toasts, TopBar } from '../src/react/index.ts';
 // @ts-expect-error plain JavaScript, no types
 import { palettes } from '../tokens/palettes.mjs';
-import { PRESSES, TYPINGS } from '../site/dials.ts';
+import { PRESSES, redrawLoading, TYPINGS } from '../site/dials.ts';
 // @ts-expect-error plain JavaScript, no types
 import { accents } from '../tokens/tokens.mjs';
 import { groups, icon } from './Controls.tsx';
@@ -19,6 +19,7 @@ function Gallery() {
   useEffect(() => { const root = document.documentElement; if (theme === 'auto') delete root.dataset.theme; else root.dataset.theme = theme; if (accent === 'own') delete root.dataset.accent; else root.dataset.accent = accent; if (palette === 'default') delete root.dataset.palette; else root.dataset.palette = palette; }, [theme, accent, palette]);
   const [liquid, setLiquid] = useState(dial('liquid')), [viscosity, setViscosity] = useState(dial('viscosity')), [speed, setSpeed] = useState(dial('speed')), [press, setPress] = useState(asked.get('press') ?? 'rings'), [typing, setTyping] = useState(asked.get('typing') ?? 'swell');
   useEffect(() => { const { style } = document.documentElement; style.setProperty('--ui-liquid', String(liquid)); style.setProperty('--ui-viscosity', String(viscosity)); style.setProperty('--ui-speed', String(speed)); style.setProperty('--ui-press', press); style.setProperty('--ui-typing', typing); }, [liquid, viscosity, speed, press, typing]);
+  useEffect(redrawLoading, [press]);
   // What moves for ever (spinners, skeletons) rests while it is out of sight, or it would cost every frame of whatever is being tried.
   useEffect(() => {
     const seen = new IntersectionObserver((list) => { for (const { target, isIntersecting } of list) target.classList.toggle('g-away', !isIntersecting); }, { rootMargin: '80px' });

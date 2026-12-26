@@ -15,6 +15,7 @@
 - **Messages stay in reach:** a toast shows above an open dialog, waits while the pointer or the keyboard is on it, and one with `stay` is never pushed out.
 - **More for screen readers and keyboards:** a checkbox in a `Field` is linked to its error, a menu opens on Arrow Down, page buttons keep the keyboard on the first and last page.
 - **The live page has everything:** all settings of the movement, and examples of the button link, page outline and long wait.
+- **Loading shapes follow `--ui-press`:** `Skeleton` and `PageOutline` move as rings, gel, bending water, a splash or a slow spread, and follow the three dials.
 - **A switch's thumb** takes the shape of the chosen `--ui-press` as it crosses.
 - **A segmented pill** goes a few pixels past its new place and comes back.
 - **Everything that opens follows `--ui-press`:** side sheets, dialogs, menus, popovers, option lists, tooltips, toasts and `.ui-arrive` rows each come in as the chosen liquid. This needs `<Motion />` or `startMotion()`; without it they open with one plain movement.

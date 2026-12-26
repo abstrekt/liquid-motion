@@ -1,7 +1,7 @@
 import { useRef, useState, type ReactElement } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import { Button, Checkbox, CountUp, Dialog, Icon, Menu, Popover, SideSheet, Toasts, useToast, Motion, Segmented, SideEnd, SideItem, SideMenu, Slider, startMotion, Switch, Tabs, TextArea, TextBox, NumberBox, Search, useGlide } from '../../src/react/index.ts';
+import { Button, Checkbox, CountUp, Dialog, Icon, Menu, Popover, SideSheet, Toasts, useToast, Motion, PageOutline, Segmented, SideEnd, SideItem, SideMenu, Slider, startMotion, Switch, Tabs, TextArea, TextBox, NumberBox, Search, useGlide } from '../../src/react/index.ts';
 import { icons, type IconName } from '../../src/react/icons.generated.ts';
 import { iconMoves, LONGEST, ownMoves, playIcon } from '../../src/react/movement.ts';
 import { countText } from '../../src/react/Motion.tsx';
@@ -467,4 +467,12 @@ it('the rows of a list that has just come rise in their own way for every kind',
     await view.unmount();
   }
   expect(ways.size).toBe(KINDS.length);
+});
+
+it.each([['rings', 'ui-loading-rings'], ['gel', 'ui-loading-gel'], ['bend', 'ui-loading-bend'], ['splash', 'ui-loading-splash'], ['spread', 'ui-loading-spread'], ['none', 'ui-sweep']])('what is loading moves as %s, and follows the speed', async (press, name) => {
+  await show(<div style={{ '--ui-press': press, '--ui-speed': 2 } as React.CSSProperties}><PageOutline label="Loading" shape="list" /></div>);
+  const outline = document.querySelector('.ui-outline')!, all = moving(outline) as CSSAnimation[];
+  expect(all.map((a) => a.animationName)).toContain(name);
+  expect(all.filter((a) => !a.animationName.startsWith(name === 'ui-sweep' ? 'ui-sweep' : 'ui-loading-'))).toEqual([]);
+  expect(all[0]!.effect!.getComputedTiming().duration).toBeCloseTo((press === 'bend' ? 1.3 : 1) * (1300 + 200 * 2.6) / 2, 0);
 });

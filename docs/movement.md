@@ -127,6 +127,17 @@ The kind also gives the side menu pill and the segmented pill their way of movin
 | `spread` | A narrow tongue goes first and opens out. It does not go past its place |
 | `none` | As one drop, with nothing after |
 
+What is still loading (`Skeleton`, `PageOutline`) moves in the kind too. This is CSS alone, so it needs no `<Motion />`. In a page outline every row starts a little after the one above it.
+
+| `--ui-press` | How a loading shape moves |
+|---|---|
+| `rings` | Two soft rings run out from its middle |
+| `gel` | It is squeezed flat and wobbles back |
+| `bend` | It leans slowly to one side, then to the other |
+| `splash` | A drop falls in, the water heaps up and sinks back |
+| `spread` | A tone flows out from the middle and fades |
+| `none` | A light sweeps over it, as in a browser without `style()` queries |
+
 And it says how things open, when `<Motion />` or `startMotion()` runs. A side sheet slides in from its edge, a dialog rises, a toast comes from the right, and a menu, popover, option list or tooltip pours out of its button. The words inside hold still; only the outline moves:
 
 | `--ui-press` | How a panel comes in |
