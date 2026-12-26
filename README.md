@@ -4,9 +4,11 @@
 
 **A borderless liquid design system.**
 
-Controls have a soft background instead of an outline, and move like liquid. 45 controls, as plain CSS classes and as React components, in light and dark, with 15 themes and six accent colours.
+Controls have a soft background instead of an outline, and move like liquid. 49 controls, as plain CSS classes and as React components, in light and dark, with 16 themes, six accent colours and six motions.
 
 **[Try every control](https://abstrekt.github.io/unlined/)**: change its options, colours and corners, and copy the code.
+
+**[See it in an app](https://abstrekt.github.io/unlined/trip/)**: a trip planner with made-up trips, built with these controls.
 
 ![The same page in light and dark: a side menu, a search box, a table with a picked row, and page numbers](docs/images/hero.png)
 
@@ -23,15 +25,15 @@ This package was called **Unlined** before: versions 0.3.2 and 0.4.0 are on npm 
 Under its new name the package is not on npm yet, so install it from GitHub. npm 12 asks for `--allow-git=root` for any package that doesn't come from npm:
 
 ```bash
-npm install --allow-git=root git+https://github.com/abstrekt/unlined.git
+npm install @abstrekt/liquid-motion
 ```
 
 ## The package
 
 | | |
 |---|---|
-| npm | `@abstrekt/liquid-motion`, not published yet |
-| Version | 0.4.0, see [what changed](CHANGELOG.md) |
+| npm | [`@abstrekt/liquid-motion`](https://www.npmjs.com/package/@abstrekt/liquid-motion) |
+| Version | 0.5.0, see [what changed](CHANGELOG.md) |
 | Needs | Nothing for the CSS. React 19 for the React controls |
 | Types | Included |
 | Download | About 140 kB, fonts and icons included |

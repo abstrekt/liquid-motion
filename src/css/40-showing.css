@@ -102,6 +102,14 @@
 }
 @keyframes ui-sweep { to { background-position: 0 0; } }
 
+/* Loading shapes taken from the real thing, which lies under them unseen until it is ready */
+.ui-skeleton-for { position: relative; }
+.ui-skeleton-shapes { --ui-lean: 1; position: absolute; inset: 0; pointer-events: none; }
+.ui-skeleton-shapes > span { position: absolute; }
+.ui-skeleton-waits { opacity: 0; }
+.ui-skeleton-waits * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: no-preference) { .ui-skeleton-real:not(.ui-skeleton-waits) { transition: opacity .2s; } }
+
 /* A whole page that is still loading, drawn in the shape of what will come */
 .ui-outline { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ui-space-16); align-content: start; width: 100%; }
 .ui-outline-row { display: flex; align-items: center; gap: var(--ui-space-12); }

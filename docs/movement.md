@@ -50,7 +50,7 @@ All of it needs the script:
 | Slider ball, switch thumb, segmented pill, side menu pill, the line under a tab | The front leaves first and the back follows |
 | Radio dot | Two drops run together into it; one that loses its place splits and drains |
 | Checkbox and chip ticks | The tick runs in along its own line, short end first |
-| Buttons, choices, page numbers, menu options, rows and cards you press | Liquid answers where it was pressed, in the kind `--ui-press` names (see [Five settings](#five-settings)). By default a drop falls in: two soft rings run out, and the water under them moves faintly, bounces off the edge and dies down. Pressed again, the next drop falls into the same water. From the keyboard it falls in the middle. Not where a marker already moves to what was pressed: tabs, side menus, segmented choices, switches, sliders |
+| Buttons, choices, page numbers, menu options, rows and cards you press | Liquid answers where it was pressed, in the kind `--ui-press` names (see [Six settings](#six-settings)). By default a drop falls in: two soft rings run out, and the water under them moves faintly, bounces off the edge and dies down. Pressed again, the next drop falls into the same water. From the keyboard it falls in the middle. Not where a marker already moves to what was pressed: tabs, side menus, segmented choices, switches, sliders |
 | Radio, checkbox | One soft wave runs out of it, and it gives like jelly |
 | Menus, dialogs, popovers | Flow out of a rounded drop into their shape |
 | Icons | Play their own move |
@@ -86,14 +86,42 @@ The control itself never moves or changes size, so nothing slips away from under
 
 In plain HTML an icon made with a CSS class has no separate lines, so it moves as a whole.
 
-## Five settings
+## Motions
 
-Set them on the page, on a part of it or on one control. The gallery has all five at the top, with a button to press and a box to type in, so you can try values first.
+Pick a motion the way you pick a theme. Each is a template: the same motion for the press, the typing, the loading shapes and everything that opens or slides, and one name sets them all:
+
+```html
+<html data-palette="glass" data-moves="gel">
+```
+
+| `data-moves` | What it is like | Press and loading | Typing | Liquid | Viscosity | Speed |
+|---|---|---|---|---|---|---|
+| `water` (what it starts with) | Rings run out from where you press | `rings` | `ripple` | 1.25 | 2.6 | 1 |
+| `gel` | Soft and thick. It gives, then settles | `gel` | `swell` | 1.4 | 3.6 | .9 |
+| `stream` | Water that bends as it runs | `bend` | `follow` | 1.5 | 1.4 | 1.1 |
+| `splash` | A drop falls and the water jumps | `splash` | `ripple` | 1.6 | 1 | 1.2 |
+| `ink` | Spreads slowly and calmly | `spread` | `follow` | .8 | 3.6 | .8 |
+| `still` | Hardly moves, with no effects | `none` | `none` | .3 | 2.6 | 1.2 |
+
+It works on the page, on a part of it or on one control.
+
+## Six settings
+
+A motion is made of six settings, and each can be changed on its own. Set them on the page, on a part of it or on one control. The gallery has them at the top, with a button to press and a box to type in, so you can try values first. Yours win over the motion's.
 
 ```css
 :root { --ui-press: gel; --ui-speed: 1.3; }
 .toolbar { --ui-press: none; }
 ```
+
+To let people pick for themselves, put `<MotionSettings />` on your settings page, beside the theme. It shows the motions, with the six settings folded away under "Fine-tune". It sets the page and remembers the choice in the browser. Where the app starts, before the first draw, bring the choice back:
+
+```ts
+import { applyMoves, keptMoves } from '@abstrekt/liquid-motion';
+applyMoves(keptMoves());
+```
+
+The motion is kept, and only the settings that differ from it. `movesOf({ motion: 'gel', speed: 2 })` gives all six, and `MOTIONS` is the list, for a picker of your own. `applyMoves(moves, element)` sets a part of the page, or the page of another window. With `value` and `onValue`, `MotionSettings` keeps nothing and you store the choice yourself.
 
 | Setting | From | To | Default |
 |---|---|---|---|
@@ -101,7 +129,8 @@ Set them on the page, on a part of it or on one control. The gallery has all fiv
 | `--ui-viscosity` | `.25`, water: quick, and it wobbles | `4`, honey: slow, a long tail, no wobble | `2.6` |
 | `--ui-speed` | `.25`: four times slower | `3`: three times faster | `1` |
 | `--ui-press` | One of the names below | | `rings` |
-| `--ui-typing` | One of the names below | | `none` |
+| `--ui-typing` | One of the names below | | `ripple` |
+| `--ui-loading` | The names of `--ui-press` | | `rings` |
 
 Speed changes how long everything takes, and viscosity also how much it wobbles. A slider's ball you drag stays under your finger at any speed; only its tail gets shorter or longer.
 
@@ -127,9 +156,9 @@ The kind also gives the side menu pill and the segmented pill their way of movin
 | `spread` | A narrow tongue goes first and opens out. It does not go past its place |
 | `none` | As one drop, with nothing after |
 
-What is still loading (`Skeleton`, `PageOutline`) moves in the kind too. This is CSS alone, so it needs no `<Motion />`. In a page outline every row starts a little after the one above it.
+What is still loading (`Skeleton`, `PageOutline`) moves in the kind `--ui-loading` names. This is CSS alone, so it needs no `<Motion />`. In a page outline every row starts a little after the one above it.
 
-| `--ui-press` | How a loading shape moves |
+| `--ui-loading` | How a loading shape moves |
 |---|---|
 | `rings` | Two soft rings run out from its middle |
 | `gel` | It is squeezed flat and wobbles back |
@@ -138,7 +167,7 @@ What is still loading (`Skeleton`, `PageOutline`) moves in the kind too. This is
 | `spread` | A tone flows out from the middle and fades |
 | `none` | A light sweeps over it, as in a browser without `style()` queries |
 
-And it says how things open, when `<Motion />` or `startMotion()` runs. A side sheet slides in from its edge, a dialog rises, a toast comes from the right, and a menu, popover, option list or tooltip pours out of its button. The words inside hold still; only the outline moves:
+`--ui-press` also says how things open, when `<Motion />` or `startMotion()` runs. A side sheet slides in from its edge, a dialog rises, a toast comes from the right, and a menu, popover, option list or tooltip pours out of its button. The words inside hold still; only the outline moves:
 
 | `--ui-press` | How a panel comes in |
 |---|---|

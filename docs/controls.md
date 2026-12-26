@@ -32,6 +32,7 @@ Each one in React and in plain HTML. `npm run gallery` in this repository shows 
 | Combobox | `<Combobox options>`: type to narrow a long list | needs a script; `<input class="ui-input" list="…">` is close |
 | Choice | `<Choices options>` for one, `<MultiChoices options>` for any number. Return presses a choice and doesn't send the form | `<div class="ui-choices" role="radiogroup"><label class="ui-choice"><input type="radio" name="a">Day</label></div>` |
 | Segmented choice | `<Segmented options>` | the same, with `ui-segmented` |
+| Motion settings | `<MotionSettings />`, see [movement](movement.md#motions) | None: it needs the script |
 | Slider | `<Slider min max valueText={(v) => v + '%'}>` | `<input type="range" class="ui-slider" oninput="this.style.setProperty('--ui-value', this.value + '%')">` |
 | Checkbox | `<Checkbox label hint partly>` | `<label class="ui-check"><input type="checkbox" class="ui-checkbox">Remember me</label>` |
 | Radio | `<RadioGroup options>`, each with a `hint` if needed | `<label class="ui-check"><input type="radio" class="ui-radio" name="a">By post</label>` |
@@ -64,6 +65,7 @@ Each one in React and in plain HTML. `npm run gallery` in this repository shows 
 | Avatar | `<Avatar name src size="large">` | `<span class="ui-avatar">AL</span>` |
 | Progress | `<Progress label value max valueText>`. Without `value` the bar keeps moving | `<progress class="ui-progress" value="4" max="10" aria-label="…">` |
 | Loading shape | `<Skeleton width height>` | `<span class="ui-skeleton">` |
+| Matching outline | `<SkeletonFor loading={!data}>…</SkeletonFor>` around the real thing, drawn with sample values while it loads. The shapes are taken from it, so nothing jumps | None: it needs the script |
 | Page outline | `<PageOutline shape label>`, shaped `page`, `list`, `cards`, `table` or `form` | `<div class="ui-outline" role="status">` of `ui-skeleton` shapes |
 | Long wait | `<LongWait title>`, or `<Loop />` for the loop alone | `<div class="ui-wait">` with an `<svg class="ui-loop">` |
 | Empty view | `<EmptyView title actions icon>` | `<section class="ui-view">` |

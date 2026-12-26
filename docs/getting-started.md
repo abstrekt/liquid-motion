@@ -1,10 +1,8 @@
 # Getting started
 
 ```bash
-npm install --allow-git=root git+https://github.com/abstrekt/unlined.git
+npm install @abstrekt/liquid-motion
 ```
-
-The new name, `@abstrekt/liquid-motion`, is not on npm yet, so this takes it from GitHub.
 
 Load the CSS once, where your app starts. There are two files:
 

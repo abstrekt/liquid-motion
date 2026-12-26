@@ -66,7 +66,7 @@ export function arrive(el: HTMLElement): void {
   const watch = new ResizeObserver(() => {
     if (!el.offsetWidth || (el.offsetWidth === w && el.offsetHeight === h)) return;
     const at = way.map((a) => a.currentTime);
-    if (way[0]!.playState === 'finished') return watch.disconnect();
+    if (way[0]!.playState === 'finished' || at.includes(null)) return watch.disconnect(); // there already, or stopped on its way
     [w, h] = [el.offsetWidth, el.offsetHeight]; way = comeIn(el, false, from); way.forEach((a, i) => { a.currentTime = at[i]!; }); follow();
   });
   const follow = () => { const last = way[1]!; last.onfinish = last.oncancel = () => { if (last === way[1]) watch.disconnect(); }; };

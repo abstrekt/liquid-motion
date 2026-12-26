@@ -304,8 +304,8 @@ it.each(['ripple', 'follow'])('typing with %s shows in a box that has the keyboa
     expect(getComputedStyle(host).backgroundColor).not.toBe(rest);
   }
 });
-it('typing does nothing unless it is asked for, nor for a reader who wants less movement', async () => {
-  await show(<><Motion /><TextBox aria-label="Plain" /><div style={{ '--ui-typing': 'swell' } as React.CSSProperties}><TextBox aria-label="Calm" /></div></>);
+it('typing does nothing when it is set to none, nor for a reader who wants less movement', async () => {
+  await show(<><Motion /><div style={{ '--ui-typing': 'none' } as React.CSSProperties}><TextBox aria-label="Plain" /></div><div style={{ '--ui-typing': 'swell' } as React.CSSProperties}><TextBox aria-label="Calm" /></div></>);
   const plain = page.getByLabelText('Plain').element() as HTMLElement, calm = page.getByLabelText('Calm').element() as HTMLElement;
   await userEvent.type(plain, 'a'); expect(answer(plain)).toBe('');
   askForLess(); await userEvent.type(calm, 'a'); expect(answer(calm)).toBe('');
@@ -444,6 +444,18 @@ it.each(Object.keys(opening))('%s comes in differently for every kind, in one ou
   }
   expect(ways.size).toBe(KINDS.length);
 });
+it('a panel that is stopped on its way and then grows makes no mistake', async () => {
+  const wrong: string[] = [], hear = (e: ErrorEvent) => { wrong.push(e.message); e.preventDefault(); };
+  window.addEventListener('error', hear);
+  await show(<><Motion /><Dialog open onClose={() => undefined} title="Rename"><p id="more">Hi</p></Dialog></>);
+  const el = document.querySelector('dialog')!;
+  await vi.waitFor(() => el.getAnimations().find((a) => a.id === 'ui-arrive')!.cancel());
+  document.querySelector<HTMLElement>('#more')!.style.height = '200px';
+  await new Promise((r) => setTimeout(r, 300));
+  window.removeEventListener('error', hear);
+  expect(wrong).toEqual([]);
+});
+
 it('a panel just opens for whoever wants less movement', async () => {
   askForLess();
   await show(<><Motion /><Opens what="sheet" /></>);
@@ -470,7 +482,7 @@ it('the rows of a list that has just come rise in their own way for every kind',
 });
 
 it.each([['rings', 'ui-loading-rings'], ['gel', 'ui-loading-gel'], ['bend', 'ui-loading-bend'], ['splash', 'ui-loading-splash'], ['spread', 'ui-loading-spread'], ['none', 'ui-sweep']])('what is loading moves as %s, and follows the speed', async (press, name) => {
-  await show(<div style={{ '--ui-press': press, '--ui-speed': 2 } as React.CSSProperties}><PageOutline label="Loading" shape="list" /></div>);
+  await show(<div style={{ '--ui-loading': press, '--ui-speed': 2 } as React.CSSProperties}><PageOutline label="Loading" shape="list" /></div>);
   const outline = document.querySelector('.ui-outline')!, all = moving(outline) as CSSAnimation[];
   expect(all.map((a) => a.animationName)).toContain(name);
   expect(all.filter((a) => !a.animationName.startsWith(name === 'ui-sweep' ? 'ui-sweep' : 'ui-loading-'))).toEqual([]);

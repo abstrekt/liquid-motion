@@ -4,15 +4,15 @@ import './site.css';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  Avatar, Button, ButtonLink, Checkbox, Chip, Choices, CopyButton, Dialog, Dropdown, Field, Icon, IconButton, List, ListRow, Menu, Notice, Popover, Progress, Search, Segmented, Select, SideHeading, SideItem, SideMenu, SideSheet, Slider, startMotion, Switch, Tabs, TextBox, Toasts, TopBar, useToast,
+  applyMoves, Avatar, Button, ButtonLink, Checkbox, Chip, Choices, CopyButton, Dialog, Dropdown, Field, Icon, IconButton, List, ListRow, Menu, MotionSettings, movesOf, MOVES, type Moves, Notice, Popover, Progress, Search, Segmented, Select, SideHeading, SideItem, SideMenu, SideSheet, Slider, startMotion, Switch, Tabs, TextBox, Toasts, TopBar, useToast,
   type IconName,
 } from '../src/react/index.ts';
 import { icons } from '../src/react/icons.generated.ts';
+import { changed } from '../src/react/moves.ts';
 // @ts-expect-error plain JavaScript, no types
 import { accents, colors } from '../tokens/tokens.mjs';
 // @ts-expect-error plain JavaScript, no types
 import { palettes } from '../tokens/palettes.mjs';
-import { DIALS, MOVES, PRESSES, redrawLoading, TYPINGS, type Moves } from './dials.ts';
 import { demos, wholeCode, wholeHtml, type Demo, type Knob, type Values } from './demos.tsx';
 
 /** Two drops that are still joined. They pull apart and come back when the pointer is on the name. */
@@ -24,13 +24,14 @@ const PALETTES: [string, string][] = [['default', 'Default'], ...Object.entries(
 
 // ---- the look of the whole page ----
 // An accent of '' is the palette's own.
-type Look = { theme: 'light' | 'dark' | 'auto'; palette: string; accent: string; corners: string; motion: boolean } & Moves;
+type Look = { theme: 'light' | 'dark' | 'auto'; palette: string; accent: string; corners: string; moving: boolean } & Moves;
 const CORNERS: Record<string, [number, number, number]> = { Round: [99, 12, 20], Soft: [12, 10, 14], Square: [2, 2, 2] };
 const lookCode = ({ theme, palette, accent, corners, ...rest }: Look) => {
-  const attrs = [theme !== 'auto' && `data-theme="${theme}"`, palette !== 'default' && `data-palette="${palette}"`, accent && `data-accent="${accent}"`].filter(Boolean).join(' '), [c, f, p] = CORNERS[corners]!;
+  const { motion, ...own } = changed(rest);
+  const attrs = [theme !== 'auto' && `data-theme="${theme}"`, palette !== 'default' && `data-palette="${palette}"`, accent && `data-accent="${accent}"`, motion && `data-moves="${motion}"`].filter(Boolean).join(' '), [c, f, p] = CORNERS[corners]!;
   const lines = [
     ...(corners === 'Round' ? [] : [`--ui-radius-control: ${c}px`, `--ui-radius-field: ${f}px`, `--ui-radius-panel: ${p}px`]),
-    ...(Object.keys(MOVES) as (keyof Moves)[]).filter((k) => rest[k] !== MOVES[k]).map((k) => `--ui-${k}: ${rest[k]}`),
+    ...Object.entries(own).map(([k, v]) => `--ui-${k}: ${v}`),
   ];
   return [`<html${attrs && ` ${attrs}`}>`, lines.length > 0 && `:root {\n${lines.map((l) => `  ${l};`).join('\n')}\n}`].filter(Boolean).join('\n\n');
 };
@@ -41,7 +42,7 @@ function LookKnobs({ look, set }: { look: Look; set: (change: Partial<Look>) => 
       <Field label="Accent"><Choices options={[...(look.palette === 'default' ? [] : [{ value: '', label: 'Its own' }]), ...((palettes as Record<string, { only?: string }>)[look.palette]?.only ? [] : Object.keys(accents).map((a) => ({ value: a, label: a[0]!.toUpperCase() + a.slice(1) })))]} value={look.accent || (look.palette === 'default' ? 'electric' : '')} onValue={(a) => set({ accent: look.palette === 'default' && a === 'electric' ? '' : a })} className="s-accents" /></Field>
       <Field label="Theme"><Segmented options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }, { value: 'auto', label: 'Auto' }]} value={look.theme} onValue={(theme) => set({ theme: theme as Look['theme'] })} /></Field>
       <Field label="Corners"><Segmented options={Object.keys(CORNERS).map((c) => ({ value: c, label: c }))} value={look.corners} onValue={(corners) => set({ corners })} /></Field>
-      <Switch label="Movement" hint="Icons play when you point at them." checked={look.motion} onValue={(motion) => set({ motion })} />
+      <Switch label="Movement" hint="Icons play when you point at them." checked={look.moving} onValue={(moving) => set({ moving })} />
     </div>
   );
 }
@@ -69,12 +70,7 @@ function Movement({ look, set }: { look: Look; set: (change: Partial<Look>) => v
         <Dialog open={open === 'dialog'} onClose={() => setOpen(undefined)} closeOutside title="It comes in as you set it" actions={<Button kind="primary" onClick={() => setOpen(undefined)}>Close</Button>}>And it leaves the same way, in about half the time.</Dialog>
         <SideSheet open={open === 'sheet'} onClose={() => setOpen(undefined)} closeOutside title="A side sheet" actions={<Button kind="primary" onClick={() => setOpen(undefined)}>Close</Button>}>It slides in from the side.</SideSheet>
       </div>
-      <div className="s-look">
-        {DIALS.map(({ name, label, hint, min, max }) => <Field key={name} label={`${label}: ${look[name]}`} hint={hint}><Slider min={min} max={max} step={.05} value={look[name]} onValue={(v) => set({ [name]: v })} /></Field>)}
-        <Field label="When pressed"><Select options={PRESSES} value={look.press} onValue={(press) => set({ press })} /></Field>
-        <Field label="While typing"><Select options={TYPINGS} value={look.typing} onValue={(typing) => set({ typing })} /></Field>
-        <div><Button size="small" icon="rotate-ccw" onClick={() => set(MOVES)}>Back to the usual</Button></div>
-      </div>
+      <MotionSettings value={look} onValue={set} />
     </section>
   );
 }
@@ -207,7 +203,7 @@ function Head({ children }: { children: ReactNode }) {
         <h1 className="s-title">Liquid Motion</h1>
         <p className="ui-text-lead ui-muted">A borderless liquid design system, for any web page. Soft backgrounds do the work of lines. Use it as plain CSS or as React components, in light and dark.</p>
         <div className="s-install"><code>{INSTALL}</code><CopyButton text={INSTALL} /></div>
-        <div className="s-go"><ButtonLink href="#button" kind="primary" icon="arrow-down">Try the controls</ButtonLink><ButtonLink href={`${REPO}#readme`}>Read the docs</ButtonLink></div>
+        <div className="s-go"><ButtonLink href="#button" kind="primary" icon="arrow-down">Try the controls</ButtonLink><ButtonLink href="trip/">See it in an app</ButtonLink><ButtonLink href={`${REPO}#readme`}>Read the docs</ButtonLink></div>
       </div>
       {children}
     </section>
@@ -215,7 +211,7 @@ function Head({ children }: { children: ReactNode }) {
 }
 
 function Page() {
-  const [look, setLook] = useState<Look>({ theme: 'auto', palette: 'default', accent: '', corners: 'Round', motion: true, ...MOVES }), set = (change: Partial<Look>) => setLook((old) => ({ ...old, ...change }));
+  const [look, setLook] = useState<Look>({ theme: 'light', palette: 'glass', accent: 'violet', corners: 'Round', moving: true, ...movesOf({ motion: 'splash' }) }), set = (change: Partial<Look>) => setLook((old) => ({ ...old, ...change }));
   const [at, setAt] = useState('');
   useEffect(() => {
     const root = document.documentElement, [c, f, p] = CORNERS[look.corners]!;
@@ -223,10 +219,9 @@ function Page() {
     if (look.accent) root.dataset.accent = look.accent; else delete root.dataset.accent;
     if (look.palette === 'default') delete root.dataset.palette; else root.dataset.palette = look.palette;
     for (const [k, v] of [['control', c], ['field', f], ['panel', p]] as const) root.style.setProperty(`--ui-radius-${k}`, `${v}px`);
-    for (const k of Object.keys(MOVES) as (keyof Moves)[]) root.style.setProperty(`--ui-${k}`, String(look[k]));
+    applyMoves(look);
   }, [look]);
-  useEffect(redrawLoading, [look.press]);
-  useEffect(() => (look.motion ? startMotion() : undefined), [look.motion]);
+  useEffect(() => (look.moving ? startMotion() : undefined), [look.moving]);
   useEffect(() => {
     // The one nearest the top of the window is the open one.
     const all = [...document.querySelectorAll('.s-try')], seen = new Set<Element>();
