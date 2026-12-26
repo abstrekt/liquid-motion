@@ -10,6 +10,8 @@ The page follows the computer's setting. To set it yourself:
 
 `data-theme` also works on a part of a page, such as a dark panel on a light page.
 
+If you build with Vite, set `build.cssTarget` as in [Getting started](getting-started.md#vite-and-react). Without it, the built app gives that part the page's colours: a dark part stays light, or gets white words on pale buttons. The dev server doesn't show this.
+
 ## Palettes
 
 A palette changes the whole look: page, cards, text, lines and accent. Each one has a light and a dark side.

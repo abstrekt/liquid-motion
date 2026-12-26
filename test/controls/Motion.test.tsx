@@ -368,6 +368,19 @@ it('a segmented pill goes a little past its place and comes back, inside its tra
   }
 });
 
+it("a switch's thumb is painted once while its gel is drawn, so see-through paint shows nothing behind it", async () => {
+  await show(<div><Motion /><Switch label="Email me" /></div>);
+  const toggle = document.querySelector<HTMLInputElement>('.ui-switch')!, ground = () => getComputedStyle(toggle, '::before').backgroundColor;
+  const seen: string[] = [], watch = new MutationObserver(() => { if (toggle.style.getPropertyValue('--ui-gel')) seen.push(ground()); });
+  watch.observe(toggle, { attributeFilter: ['style'] });
+  await userEvent.click(toggle);
+  await vi.waitFor(() => { expect(seen.length).toBeGreaterThan(5); expect(toggle.style.getPropertyValue('--ui-gel')).toBe(''); }, { interval: 16, timeout: 5000 });
+  watch.disconnect();
+  expect(new Set(seen)).toEqual(new Set(['rgba(0, 0, 0, 0)']));
+  // Landed, its own fill is back at once: fading in, the thumb would blink.
+  expect(ground()).toBe(getComputedStyle(toggle, '::before').color);
+});
+
 it("a switch's thumb has a shape of its own for every kind, inside its track, both ways", async () => {
   await show(<div><Motion />{kinds.map((k) => <div key={k} style={{ '--ui-press': k } as React.CSSProperties}><Switch label={`Turn ${k}`} /></div>)}</div>);
   const seen = new Set<string>();

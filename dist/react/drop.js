@@ -9,7 +9,7 @@ import { reducedMotion } from './reduced.js';
 import { fit, outline, stretch } from './skin.js';
 import { DRY, grid, RUN, STEP, still } from './water.js';
 /** What is only pressed. Where a marker moves to what was pressed (tabs, side menus, segmented choices, switches, sliders), that is the answer already. */
-const SURFACE = '.ui-button, .ui-choice, .ui-page, .ui-option, .ui-card-link, .ui-chip-remove, .ui-sort, .ui-toast-action, .ui-dropdown-button, .ui-row:is(a, button)';
+const SURFACE = '.ui-button, .ui-choice, .ui-tab, .ui-page, .ui-option, .ui-card-link, .ui-chip-remove, .ui-sort, .ui-toast-action, .ui-dropdown-button, .ui-row:is(a, button)';
 /** The longest any of it is seen after the last press, in seconds at a viscosity of 1. */
 const LONGEST = 2.4;
 /** How far a moving edge may leave the control's box, in pixels. */

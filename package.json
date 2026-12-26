@@ -1,6 +1,6 @@
 {
   "name": "@abstrekt/liquid-motion",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Liquid Motion: A borderless liquid design system. Controls with soft backgrounds and springy movement, as plain CSS classes and React components.",
   "keywords": [
     "design-system",

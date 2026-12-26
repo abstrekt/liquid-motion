@@ -1835,9 +1835,11 @@ svg.ui-icon > g, svg.ui-icon > g > * { transform-box: view-box; }
 
   /* Gel: the script writes the outline of the moving body in --ui-gel while it moves. The colour is painted far past the
      element's own box and cut to that one outline, so the body can be any shape and is never made of several. */
-  :root[data-motion] .ui-switch.ui-switch::before { inset-inline: 3px 19px; color: var(--ui-card); transition: background-color var(--ui-duration-slow) var(--ui-ease), color var(--ui-duration-slow) var(--ui-ease); }
+  :root[data-motion] .ui-switch.ui-switch::before { inset-inline: 3px 19px; color: var(--ui-card); transition: color var(--ui-duration-slow) var(--ui-ease); }
   :root[data-motion] .ui-switch.ui-switch:checked::before { inset-inline: 19px 3px; color: var(--ui-on-accent); }
-  .ui-switch[style*="--ui-gel"]::before { border-image: var(--ui-gel-fill, conic-gradient(var(--ui-glass-bead, currentColor) 0 0)) fill 0 / 0 / 99px; clip-path: var(--ui-gel); }
+  /* The gel is all the paint there is while it is drawn: glass's is see-through, and the thumb's own fill would show under it as a second, paler shape.
+     That fill is never faded back, or the thumb would blink where it lands. */
+  .ui-switch[style*="--ui-gel"]::before { background: none; border-image: var(--ui-gel-fill, conic-gradient(var(--ui-glass-bead, currentColor) 0 0)) fill 0 / 0 / 99px; clip-path: var(--ui-gel); }
   .ui-segmented[style*="--ui-gel"]:has(:checked)::after { background: none; border-image: var(--ui-gel-fill) fill 0 / 0 / 9999px; clip-path: var(--ui-gel); }
   .ui-slider[style*="--ui-gel"]::-webkit-slider-thumb { border-image: conic-gradient(var(--ui-slider-fill) 0 0) fill 0 / 0 / 9999px; clip-path: var(--ui-gel); transform-origin: calc(50% + var(--ui-gel-off)) 50%; }
   .ui-slider[style*="--ui-gel"]::-moz-range-thumb { border-image: conic-gradient(var(--ui-slider-fill) 0 0) fill 0 / 0 / 9999px; clip-path: var(--ui-gel); transform-origin: calc(50% + var(--ui-gel-off)) 50%; }
