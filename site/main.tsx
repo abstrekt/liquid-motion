@@ -17,8 +17,8 @@ import { demos, wholeCode, wholeHtml, type Demo, type Knob, type Values } from '
 
 /** Two drops that are still joined. They pull apart and come back when the pointer is on the name. */
 const Mark = () => <svg className="s-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#4f5d95" /><path fill="#eef0f7" d="M15.5 11.5q2.2 2.2 4.2 1.2a5 5 0 1 1 0 6.6q-2-1-4.2 1.2a6.6 6.6 0 1 1 0-9Z" /></svg>;
-const REPO = 'https://github.com/abstrekt/unlined';
-const INSTALL = __ON_NPM__ ? 'npm install @abstrekt/liquid-motion' : 'npm install --allow-git=root git+https://github.com/abstrekt/unlined.git';
+const REPO = 'https://github.com/abstrekt/liquid-motion';
+const INSTALL = __ON_NPM__ ? 'npm install @abstrekt/liquid-motion' : 'npm install --allow-git=root git+https://github.com/abstrekt/liquid-motion.git';
 const groups = [...new Set(demos.map((d) => d.group))];
 const PALETTES: [string, string][] = [['default', 'Default'], ...Object.entries(palettes as Record<string, { name: string }>).map(([id, p]) => [id, p.name] as [string, string])];
 

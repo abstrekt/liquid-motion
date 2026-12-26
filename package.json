@@ -14,12 +14,12 @@
   "license": "MIT",
   "publishConfig": { "access": "public" },
   "author": "abstrekt",
-  "homepage": "https://abstrekt.github.io/unlined/",
+  "homepage": "https://abstrekt.github.io/liquid-motion/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/abstrekt/unlined.git"
+    "url": "git+https://github.com/abstrekt/liquid-motion.git"
   },
-  "bugs": "https://github.com/abstrekt/unlined/issues",
+  "bugs": "https://github.com/abstrekt/liquid-motion/issues",
   "type": "module",
   "sideEffects": [
     "*.css"

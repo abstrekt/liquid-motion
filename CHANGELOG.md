@@ -28,7 +28,7 @@
 - **More room** between segments, menu options and select options, so two fills never touch.
 - New tokens: `--ui-duration-press`, `--ui-duration-liquid`, `--ui-ease-liquid`, `--ui-duration-far`, `--ui-ease-far`.
 - **Fixed:** a panel that was stopped on its way in and then changed size left an error in the console.
-- **The page to try it all** has a sample app now, a trip planner: https://abstrekt.github.io/unlined/trip/
+- **The page to try it all** has a sample app now, a trip planner: https://abstrekt.github.io/liquid-motion/trip/
 
 ## 0.4.0
 
@@ -46,7 +46,7 @@ Changed:
 
 ## 0.3.2
 
-New: a page to try every control, change its options and copy the code: https://abstrekt.github.io/unlined/
+New: a page to try every control, change its options and copy the code: https://abstrekt.github.io/liquid-motion/
 
 Fixed:
 

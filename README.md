@@ -6,9 +6,9 @@
 
 Controls have a soft background instead of an outline, and move like liquid. 49 controls, as plain CSS classes and as React components, in light and dark, with 16 themes, six accent colours and six motions.
 
-**[Try every control](https://abstrekt.github.io/unlined/)**: change its options, colours and corners, and copy the code.
+**[Try every control](https://abstrekt.github.io/liquid-motion/)**: change its options, colours and corners, and copy the code.
 
-**[See it in an app](https://abstrekt.github.io/unlined/trip/)**: a trip planner with made-up trips, built with these controls.
+**[See it in an app](https://abstrekt.github.io/liquid-motion/trip/)**: a trip planner with made-up trips, built with these controls.
 
 ![The same page in light and dark: a side menu, a search box, a table with a picked row, and page numbers](docs/images/hero.png)
 
