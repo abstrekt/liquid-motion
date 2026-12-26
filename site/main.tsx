@@ -204,7 +204,7 @@ function Head({ children }: { children: ReactNode }) {
         <h1 className="s-title">Liquid Motion</h1>
         <p className="ui-text-lead ui-muted">A borderless liquid design system, for any web page. Soft backgrounds do the work of lines. Use it as plain CSS or as React components, in light and dark.</p>
         <div className="s-install"><code>{INSTALL}</code><CopyButton text={INSTALL} /></div>
-        <div className="s-go"><ButtonLink href="#button" kind="primary" icon="arrow-down">Try the controls</ButtonLink><ButtonLink href="trip/">See it in an app</ButtonLink><ButtonLink href={`${REPO}#readme`}>Read the docs</ButtonLink></div>
+        <div className="s-go"><ButtonLink href="#button" kind="primary" icon="arrow-down">Try the controls</ButtonLink><ButtonLink href="home/">See it in an app</ButtonLink><ButtonLink href={`${REPO}#readme`}>Read the docs</ButtonLink></div>
       </div>
       {children}
     </section>

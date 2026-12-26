@@ -1,0 +1,68 @@
+body { margin: 0; font-family: var(--ui-font); }
+main { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(400px, 1fr); min-height: 100dvh; }
+.r { --pad: clamp(22px, 2.8vw, 40px); position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 32px; padding: var(--pad); background: var(--ui-page); color: var(--ui-ink); transition: background .8s, color .8s; }
+.r h2 { margin: 0; font-size: clamp(30px, 3.2vw, 48px); line-height: 1.02; letter-spacing: -.045em; font-weight: 600; } .r p { margin: 6px 0 0; color: var(--ui-muted); font-size: 16px; }
+.r svg { display: block; } .r svg :is(path, circle, rect) { transition: fill .8s, stroke .8s, opacity .6s; }
+/* Paper colours, light and dark with the room. */
+.r { --paper: light-dark(#fbf4e4, #a99f95); --red: light-dark(#cf6344, #96503f); --green: light-dark(#6f9468, #47644f); --yellow: light-dark(#edb949, #b28a45); --blue: light-dark(#5d8ba6, #3d5d78); --wood: light-dark(#b98457, #5c4238); --dark: light-dark(#33302f, #17161c); --steel: light-dark(#8da3ad, #56687a); }
+.g-paper { fill: var(--paper); } .g-shade { fill: color-mix(in srgb, var(--paper), #6b5136 18%); } .g-red { fill: var(--red); } .g-green { fill: var(--green); } .g-yellow { fill: var(--yellow); } .g-blue { fill: var(--blue); } .g-wood { fill: var(--wood); } .g-dark { fill: var(--dark); } .g-steel { fill: var(--steel); } .g-groove { fill: none; stroke: #fff3; stroke-width: 2; }
+
+/* Kitchen: lamps over a counter, and what you got stands on it. */
+.r-kitchen { grid-template-rows: 1fr auto auto; gap: 0; }
+.r-kitchen > header { grid-area: 1 / 1; }
+.lamps { position: absolute; z-index: -1; top: 0; right: 4%; width: 46%; height: calc(100% - 128px); overflow: visible; cursor: pointer; }
+.lamp { transform-box: view-box; animation: sway 5s ease-in-out infinite alternate; } .cord { stroke: var(--dark); stroke-width: 2.5; } .shade { fill: var(--red); } .bulb { fill: light-dark(#fff1bd, #6b5a4a); } .beam { fill: #ffe08a; opacity: 0; } [data-on=true] .beam { opacity: .34; }
+.goods { grid-area: 2 / 1 / 3 / 3; display: flex; justify-content: flex-end; gap: 14px; height: 62px; padding-right: 6%; } .goods svg { width: 60px; height: 62px; transform-origin: 50% 100%; animation: land .5s cubic-bezier(.3, 1.7, .5, 1); }
+.counter { grid-area: 3 / 1 / 4 / 3; display: grid; grid-template-columns: inherit; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; margin: 0 calc(var(--pad) * -1) calc(var(--pad) * -1); padding: 24px 84px 24px var(--pad); min-height: 128px; box-sizing: border-box; background: var(--top); border-top: 10px solid var(--wood); --top: light-dark(#ead3ae, #33262f); transition: background .8s, border-color .8s; }
+.counter .ui-input { width: 100%; } .list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; font-size: 17px; }
+
+/* Living room: paper screens slide off the view. */
+.window { position: relative; overflow: hidden; border: 9px solid var(--wood); border-radius: 14px; box-sizing: border-box; transition: border-color .8s; } .window .sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.window i { position: absolute; inset-block: 0; width: 50%; box-sizing: border-box; pointer-events: none; transition: translate .62s cubic-bezier(.5, 0, .2, 1); border: 5px solid var(--wood); background: linear-gradient(var(--wood) 0 0) 33% 0 / 3px 100% no-repeat, linear-gradient(var(--wood) 0 0) 66% 0 / 3px 100% no-repeat, repeating-linear-gradient(transparent 0 47px, var(--wood) 47px 50px), light-dark(#f8efdcee, #b9ab99e6); }
+.window i:first-of-type { left: 0; } .window i:nth-of-type(2) { right: 0; } .window[data-open=true] i:first-of-type { translate: -88%; } .window[data-open=true] i:nth-of-type(2) { translate: 88%; }
+.over { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.r-living { grid-template-rows: auto 1fr auto; } .r-living > header { grid-area: 1 / 2; } .r-living .window { grid-area: 1 / 1 / 4 / 2; margin-bottom: 20px; }
+.r-living .ui-side-menu { grid-area: 2 / 2; width: 100%; box-sizing: border-box; align-self: center; margin-inline: -12px; background: none; padding: 0; overflow: visible; gap: 0; }
+.player { grid-area: 3 / 2; display: flex; align-items: center; gap: 20px; } .player .ui-button { min-width: 92px; justify-content: center; } .record { width: 96px; } .arm { fill: none; stroke: var(--paper); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transform-origin: 94px 16px; rotate: -24deg; transition: rotate .5s; } [data-on=true] > .arm { rotate: 0deg; }
+.disk { transform-origin: 46px 35px; animation: spin 2.4s linear infinite paused; } [data-on=true] > .disk { animation-play-state: running; }
+.disc { cursor: grab; touch-action: none; outline: none; } .disc:active { cursor: grabbing; } .disc:focus-visible circle:nth-of-type(2) { stroke: #fff; stroke-width: 4; } .sky:not([aria-hidden]) .disc:hover circle:nth-of-type(2) { r: 24px; } .disc circle { transition: r .4s; }
+.sky :is(path, circle, g) { transition: none !important; }
+.cloud { animation: drift 34s linear infinite; } .cloud.slow { animation-duration: 52s; animation-delay: -24s; } .river { animation: flow 5s linear infinite; } .tree { transform-origin: 20px 150px; animation: sway 6s ease-in-out infinite alternate; pointer-events: none; } .star { animation: blink 3s ease-in-out infinite alternate; } .bird { animation: fly 19s linear infinite; }
+.petal { animation: fall 9s linear infinite; pointer-events: none; }
+
+/* Bathroom: the button is the water in the tub, and it rises. */
+.r-bath { grid-template-rows: auto 1fr auto; background: linear-gradient(var(--line) 0 0) 0 0 / 100% 2px no-repeat, repeating-linear-gradient(90deg, transparent 0 62px, var(--line) 62px 64px), repeating-linear-gradient(transparent 0 62px, var(--line) 62px 64px), var(--ui-page); --line: color-mix(in srgb, var(--ui-ink) 5%, transparent); }
+.r-bath > header { grid-area: 1 / 1; } .r-bath .round { grid-area: 2 / 1; align-self: center; height: 100%; max-height: 150px; aspect-ratio: 1; border-radius: 50%; border-color: var(--paper); }
+.round i:first-of-type { width: 100%; inset-block: 0; border: 0; background: repeating-linear-gradient(var(--paper) 0 13px, color-mix(in srgb, var(--paper), #6b5136 18%) 13px 16px); } .round[data-open=true] i:first-of-type { translate: 0 -84%; }
+.r-bath .ui-segmented { grid-area: 3 / 1; width: 100%; display: flex; background: light-dark(#dfe7ea, #2a3560); } .r-bath .ui-segmented > * { flex: 1; }
+.tub { grid-area: 1 / 2 / 4 / 3; position: relative; align-self: end; margin-bottom: 14px; }
+.basin { position: relative; display: flex; align-items: flex-end; height: 196px; box-sizing: border-box; padding: 0 12px 12px; border-radius: 16px 16px 84px 84px; background: var(--paper); transition: background .8s; } .basin::before { content: ""; position: absolute; inset: 0 -12px auto; height: 14px; border-radius: 9px; background: var(--paper); filter: brightness(.93); } .tub::before, .tub::after { content: ""; position: absolute; z-index: -1; bottom: -14px; left: 21%; width: 20px; height: 32px; border-radius: 0 0 9px 9px; background: var(--wood); } .tub::after { left: auto; right: 21%; }
+/* The water stays still under the pointer and the press. Only its rings move. */
+.basin .ui-button.ui-button { --ui-grow: 1; --ui-squish: 1; --ui-liquid: 2; width: 100%; height: 58px; justify-content: center; border-radius: 26px 26px 72px 72px; transition: height 1.2s cubic-bezier(.3, .9, .3, 1.08), background-color .8s; } [data-full] .ui-button.ui-button { height: 136px; border-radius: 14px 14px 72px 72px; }
+.duck { position: absolute; left: 24px; bottom: 58px; width: 56px; cursor: pointer; opacity: 0; transition: bottom 1.2s cubic-bezier(.3, .9, .3, 1.08), opacity .3s; animation: bob 3s ease-in-out infinite alternate; pointer-events: none; } [data-full] .duck { bottom: 140px; opacity: 1; pointer-events: auto; }
+.tap { position: absolute; z-index: 1; right: -12px; bottom: 206px; width: 74px; overflow: visible; } .pour { fill: var(--ui-accent-fill, var(--blue)); transform-origin: 0 30px; scale: 1 0; } [data-on=true] > .pour { animation: pour 1.4s; }
+.steam { position: absolute; left: 0; bottom: 206px; width: 74%; height: 100px; opacity: 0; transition: opacity 1.2s, translate 2s; pointer-events: none; } .steam path { fill: none; stroke: light-dark(#fff, #c9d4f0); stroke-width: 9; stroke-linecap: round; animation: rise 4s ease-in-out infinite; } .steam[data-level="1"] { opacity: .45; } .steam[data-level="2"] { opacity: .95; } .steam[data-out=true] { translate: -40px; }
+
+/* Bedroom: the switches, and a cat that sleeps when the home does. */
+.r-bed > header { grid-area: 1 / 2; } .switches { grid-area: 1 / 1 / 3 / 2; display: grid; gap: 24px; align-content: center; font-size: 18px; } .switches label { display: flex; justify-content: space-between; align-items: center; gap: 16px; cursor: pointer; } .switches .ui-switch { zoom: 1.15; }
+.bed { grid-area: 2 / 2; align-self: end; width: 100%; max-height: 240px; margin-bottom: calc(var(--pad) * -1); overflow: visible; } .b-wood { fill: #8d5f4a; } .b-sheet, .b-pillow { fill: #d9cbd3; } .b-quilt { fill: #b8586a; } .b-stripe { fill: #dc8a6f; } .b-cat { fill: #f0b35c; }
+.cat { cursor: pointer; transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 2.6s ease-in-out infinite alternate; } .tail { fill: none; stroke: #f0b35c; stroke-width: 10; stroke-linecap: round; transform-box: fill-box; transform-origin: 100% 100%; animation: flick 2.2s ease-in-out infinite alternate; } .eyes { fill: #2b2233; } .lids { fill: none; stroke: #2b2233; stroke-width: 2.2; stroke-linecap: round; opacity: 0; } [data-asleep=true] .eyes { opacity: 0; } [data-asleep=true] .lids { opacity: 1; } [data-asleep=true] .tail { animation-play-state: paused; }
+.zzz { fill: #f2ead2; font: 600 20px var(--ui-font); opacity: 0; transition: opacity 1s 1.4s; } .zzz text:nth-child(2) { font-size: 25px; } .zzz text:nth-child(3) { font-size: 31px; } [data-asleep=true] .zzz { opacity: 1; } .zzz text { animation: breathe 2.6s ease-in-out infinite alternate; }
+
+/* The button in the middle, where the four rooms meet. */
+.middle { position: fixed; z-index: 1; inset: 50% auto auto 50%; translate: -50% -50%; padding: 10px; border-radius: 50%; background: var(--ui-page); --ui-liquid: 2; }
+.middle .ui-button { width: 112px; height: 112px; padding: 0 14px; justify-content: center; border-radius: 50%; font-size: 18px; line-height: 1.15; white-space: normal; text-align: center; }
+
+@keyframes sway { from { rotate: -1deg; } to { rotate: 1deg; } } @keyframes land { from { scale: 1 0; } } @keyframes spin { to { rotate: 360deg; } } @keyframes drift { from { translate: -140px; } to { translate: 340px; } } @keyframes flow { to { translate: 60px; } } @keyframes blink { from { opacity: .25; } } @keyframes fly { from { translate: -40px 70px; } to { translate: 360px 30px; } }
+@keyframes fall { from { offset-distance: 0%; opacity: 1; } 85% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } } @keyframes bob { from { translate: 0 2px; rotate: -3deg; } to { translate: 10px -3px; rotate: 3deg; } } @keyframes pour { 0% { scale: 1 0; } 15%, 80% { scale: 1 3.4; } 100% { scale: 1 0; } } @keyframes rise { 0% { translate: 0 24px; opacity: 0; } 50% { opacity: 1; } 100% { translate: 0 -24px; opacity: 0; } } @keyframes breathe { to { scale: 1 1.04; } } @keyframes flick { from { rotate: -8deg; } to { rotate: 12deg; } }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .counter { grid-template-columns: 4fr 6fr; gap: 20px; padding-right: 72px; } .list { gap: 14px 10px; font-size: 16px; }
+  .r-bath { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 24px; }
+}
+@media (max-width: 760px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; padding-bottom: 116px; background: #1f1c2b; }
+  .r-kitchen { min-height: 430px; } .counter { padding-right: var(--pad); gap: 18px; grid-template-columns: 1fr; } .lamps { height: 210px; width: 56%; } .goods { justify-content: flex-start; padding: 0; margin-top: 110px; }
+  .r-living, .r-bed { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .r-living > *, .r-bed > * { grid-area: auto !important; } .r-living .window { height: 260px; margin: 0; } .r-bath { min-height: 440px; gap: 22px 20px; } .r-bath .ui-segmented { grid-area: 3 / 1 / 4 / 3; } .tub { grid-area: 1 / 2 / 3 / 3; } .bed { margin-top: 20px; }
+  .middle { inset: auto auto 14px 50%; translate: -50% 0; padding: 6px; } .middle .ui-button { width: 88px; height: 88px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .r *, .r { animation: none !important; transition: none !important; } .petal, .bird { display: none; } }

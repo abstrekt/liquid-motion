@@ -4,6 +4,7 @@
 - **A press on a tab moves like liquid too**, in the motion you picked. Before, only the line under the tabs moved.
 - **No second shape behind a switch's thumb.** In Liquid Glass, a paler copy showed under the thumb while it slid.
 - The theming guide says which Vite setting a part with its own light or dark theme needs.
+- **The sample app is new:** a home in four rooms, with lamps, windows, a sun to drag and sounds: https://abstrekt.github.io/liquid-motion/home/
 
 ## 0.5.1
 - **Liquid Glass is glass from the first moment.** A panel that grew while it opened, such as a long menu, was nearly white until it had settled.

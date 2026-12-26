@@ -1,58 +1,78 @@
-<img src="docs/brand/icon.svg" width="72" alt="" />
+<p align="center">
+  <img src="docs/brand/social.png" width="720" alt="Liquid Motion, a borderless liquid design system" />
+</p>
 
-# Liquid Motion
+<h3 align="center">“Apple gave you Liquid Glass.<br />I give you Liquid Motion.”</h3>
 
-[![npm](https://img.shields.io/npm/v/@abstrekt/liquid-motion?color=5b46c9&label=npm)](https://www.npmjs.com/package/@abstrekt/liquid-motion) [![React 19](https://img.shields.io/badge/React-19-5b46c9)](#your-first-control) [![Plain CSS too](https://img.shields.io/badge/plain_CSS-works_too-5b46c9)](docs/controls.md) [![MIT](https://img.shields.io/badge/licence-MIT-5b46c9)](LICENSE)
+<p align="center">
+  <a href="https://www.npmjs.com/package/@abstrekt/liquid-motion"><img src="https://img.shields.io/npm/v/@abstrekt/liquid-motion?color=5b46c9&label=npm" alt="npm version" /></a>
+  <a href="docs/controls.md"><img src="https://img.shields.io/badge/works_with-any_framework-5b46c9" alt="Works with any framework" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-5b46c9" alt="MIT licence" /></a>
+</p>
 
-**A borderless liquid design system.**
+<p align="center">
+  <a href="https://abstrekt.github.io/liquid-motion/"><b>Try every control</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://abstrekt.github.io/liquid-motion/home/"><b>Play with the sample app</b></a>
+  &nbsp;·&nbsp;
+  <a href="#quick-start"><b>Quick start</b></a>
+</p>
 
-Controls have a soft background instead of an outline, and move like liquid. 49 controls, as plain CSS classes and as React components, in light and dark, with 16 themes, six accent colours and six motions.
+Controls have a soft background instead of an outline, and move like drops of liquid. You get 49 of them as plain CSS classes, for any framework, with ready-made React components if you want them.
 
-**[Try every control](https://abstrekt.github.io/liquid-motion/)**: change its options, colours and corners, and copy the code.
+<table>
+  <tr>
+    <td width="50%" valign="top"><b>💧 Moves like liquid</b><br />Knobs stretch, markers pour across, chips take a drop. Readers who ask for less movement get none.</td>
+    <td width="50%" valign="top"><b>🎚️ Pick a motion like a theme</b><br />Water, Gel, Stream, Splash, Ink or Still. One choice sets how things press, type, load, open and slide.</td>
+  </tr>
+  <tr>
+    <td valign="top"><b>🎨 16 themes, 6 accents</b><br />Light and dark, Liquid Glass included. Corners and font are CSS variables.</td>
+    <td valign="top"><b>💀 Loading shapes that match</b><br />Wrap your content in <code>&lt;SkeletonFor&gt;</code> and the shapes stand where it will.</td>
+  </tr>
+  <tr>
+    <td valign="top"><b>🧩 Any framework</b><br />One CSS file and no build step: plain HTML, Vue, React, anything. <code>startMotion()</code> adds the full movement.</td>
+    <td valign="top"><b>✅ Checked by tests</b><br />Contrast in every theme and accent, keyboard use, target sizes and axe rules.</td>
+  </tr>
+</table>
 
-**[See it in an app](https://abstrekt.github.io/liquid-motion/trip/)**: a trip planner with made-up trips, built with these controls.
+<p align="center">
+  <a href="https://abstrekt.github.io/liquid-motion/home/">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/abstrekt/liquid-motion/main/docs/images/home.png" />
+      <img src="docs/images/home.gif" width="900" alt="The sample app, a home in four rooms: the sun is dragged down to night, the lamps go off, and Good night closes the windows and empties the bath" />
+    </picture>
+  </a>
+  <br /><b><a href="https://abstrekt.github.io/liquid-motion/home/">Open it and drag the sun</a></b>, with the sound on.
+</p>
 
-[![The sample app, a trip planner for Lisbon, in the Liquid Glass theme](docs/images/app.png)](https://abstrekt.github.io/liquid-motion/trip/)
-
-- **Works anywhere.** One CSS file, no build step needed. Use it from plain HTML, Vue or anything else that makes HTML.
-- **React when you want it.** Typed components with keyboard support, no dependencies besides React.
-- **Yours in a few lines.** Accent, corners and font are CSS variables.
-- **Moves like liquid.** Controls spring on hover and press with the stylesheet alone; one line turns on the full movement. Still for readers who ask for less movement.
-- **Pick a motion like a theme.** Water, gel, stream, splash, ink or still: one choice sets how things press, type, load, open and slide.
-- **Loading shapes that match.** Wrap the real content in `<SkeletonFor>`, and its shapes stand where the content will.
-- **Checked by tests.** Contrast in every theme and accent, keyboard use, target sizes, and accessibility rules (axe).
-
-This package was called **Unlined** before: versions 0.3.2 and 0.4.0 are on npm as [`unlined`](https://www.npmjs.com/package/unlined). To move, install it as below and change the package name in your imports. Class names (`ui-`) and CSS variables (`--ui-`) are the same.
-
-## Install
+## Quick start
 
 ```bash
 npm install @abstrekt/liquid-motion
 ```
 
-## The package
+**HTML and CSS**, in any framework:
 
-| | |
-|---|---|
-| npm | [`@abstrekt/liquid-motion`](https://www.npmjs.com/package/@abstrekt/liquid-motion) |
-| Version | 0.5.0, see [what changed](CHANGELOG.md) |
-| Needs | Nothing for the CSS. React 19 for the React controls |
-| Types | Included |
-| Download | About 220 kB, fonts and icons included |
-| Licence | MIT |
+```html
+<link rel="stylesheet" href="node_modules/@abstrekt/liquid-motion/dist/base.css" />
+<link rel="stylesheet" href="node_modules/@abstrekt/liquid-motion/dist/styles.css" />
 
-| Import | What you get |
-|---|---|
-| `@abstrekt/liquid-motion` | The React controls |
-| `@abstrekt/liquid-motion/styles.css` | Colours, font, icons and every control |
-| `@abstrekt/liquid-motion/base.css` | Page background, text and box sizes |
-| `@abstrekt/liquid-motion/motion` | `startMotion()`, for pages without React |
-| `@abstrekt/liquid-motion/tokens.css`, `icons.css`, `fonts.css` | Parts of `styles.css`, one by one |
-| `@abstrekt/liquid-motion/tokens.json` | The colours, sizes and text styles as data |
+<div class="ui-field">
+  <label class="ui-label" for="email">Email</label>
+  <input class="ui-input" id="email" type="email" />
+</div>
+<button class="ui-button ui-button-primary">Save changes</button>
+```
 
-## Your first control
+To add the full movement:
 
-**React** (19 or later):
+```js
+import { startMotion } from '@abstrekt/liquid-motion/motion';
+
+startMotion();
+```
+
+**With React** (19 or later), ready-made components:
 
 ```tsx
 import '@abstrekt/liquid-motion/base.css';   // page background and text. Leave it out if your page has its own
@@ -69,26 +89,17 @@ export default function App() {
 }
 ```
 
-**Plain HTML**, or any other framework:
-
-```html
-<link rel="stylesheet" href="node_modules/@abstrekt/liquid-motion/dist/base.css" />
-<link rel="stylesheet" href="node_modules/@abstrekt/liquid-motion/dist/styles.css" />
-
-<div class="ui-field">
-  <label class="ui-label" for="email">Email</label>
-  <input class="ui-input" id="email" type="email" />
-</div>
-<button class="ui-button ui-button-primary">Save changes</button>
-```
+[examples/plain.html](examples/plain.html) is a whole page without any framework.
 
 ## Make it yours
 
-![The same page in light and dark: a side menu, a search box, a table with a picked row, and page numbers](docs/images/hero.png)
+One line on the page sets the theme, accent and motion:
 
 ```html
 <html data-theme="dark" data-palette="glass" data-accent="rose" data-moves="gel">
 ```
+
+Two variables set corners and font:
 
 ```css
 :root {
@@ -96,6 +107,22 @@ export default function App() {
   --ui-font: "Inter", system-ui, sans-serif;
 }
 ```
+
+![The same page in light and dark: a side menu, a search box, a table with a picked row, and page numbers](docs/images/hero.png)
+
+<details>
+<summary><b>Everything you can import</b></summary>
+
+| Import | What you get |
+|---|---|
+| `@abstrekt/liquid-motion` | The React controls |
+| `@abstrekt/liquid-motion/styles.css` | Colours, font, icons and every control |
+| `@abstrekt/liquid-motion/base.css` | Page background, text and box sizes |
+| `@abstrekt/liquid-motion/motion` | `startMotion()`, for pages without React |
+| `@abstrekt/liquid-motion/tokens.css`, `icons.css`, `fonts.css` | Parts of `styles.css`, one by one |
+| `@abstrekt/liquid-motion/tokens.json` | The colours, sizes and text styles as data |
+
+</details>
 
 ## Docs
 
@@ -106,9 +133,8 @@ export default function App() {
 | [Theming](docs/theming.md) | Light and dark, accents, your own colours, corners and font |
 | [Movement](docs/movement.md) | The six motions, their settings, icons that play, and how to turn it on |
 | [Accessibility and browsers](docs/accessibility.md) | What is tested, what is not, and what is left to you |
+| [Changelog](CHANGELOG.md) | What changed, including the rename from `unlined` |
 | [Contributing](CONTRIBUTING.md) | Run the gallery, the tests and the build |
-
-[examples/plain.html](examples/plain.html) is a whole page without any framework.
 
 ## Licence
 
