@@ -73,9 +73,9 @@ main, .s-foot { width: min(1320px, 100%); margin-inline: auto; padding-inline: 4
 }
 @media (max-width: 480px) { .s-logo { gap: 8px; font-size: 16px; white-space: nowrap; } .s-invite { flex-direction: column; align-items: stretch; } .s-group { font-size: 32px; line-height: 40px; } }
 
-/* The name's mark is a liquid too: the small drop pulls away and springs back. Browsers that can't shape a path in CSS keep it still. */
+/* The name's mark is a switch while its ball moves: pointed at, the ball gathers, stretches and comes to rest. Browsers that can't shape a path in CSS keep it still. */
 @media (prefers-reduced-motion: no-preference) {
-  .s-mark path { d: path('M15.5 11.5q2.2 2.2 4.2 1.2a5 5 0 1 1 0 6.6q-2-1-4.2 1.2a6.6 6.6 0 1 1 0-9Z'); }
-  .s-logo:is(:hover, :focus-visible) .s-mark path { animation: s-drop 900ms var(--ui-ease-trail); }
+  .s-mark path + path { d: path('M17.42 12.67C15.49 14.52 14.67 14.37 13.28 13.62A2.7 2.7 0 1 0 13.28 18.38C14.67 17.63 15.49 17.48 17.42 19.33A4.6 4.6 0 1 0 17.42 12.67Z'); }
+  .s-logo:is(:hover, :focus-visible) .s-mark path + path { animation: s-drop 900ms var(--ui-ease-liquid); }
 }
-@keyframes s-drop { 45% { d: path('M14.9 11.5q3.3 3.6 5.9 1.8a4.4 4.4 0 1 1 0 5.4q-2.6-1.8-5.9 1.8a6.2 6.2 0 1 1 0-9Z'); } }
+@keyframes s-drop { 30% { d: path('M18.71 11.62C17.32 12.15 17.24 12.14 15.98 12.02A4 4 0 1 0 15.98 19.98C17.24 19.86 17.32 19.85 18.71 20.38A4.7 4.7 0 1 0 18.71 11.62Z'); } 65% { d: path('M16.97 13.64C15.29 16.37 13.43 15.64 12.44 14.61A2 2 0 1 0 12.44 17.39C13.43 16.36 15.29 15.63 16.97 18.36A4.5 4.5 0 1 0 16.97 13.64Z'); } }

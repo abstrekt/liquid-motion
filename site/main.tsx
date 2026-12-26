@@ -16,7 +16,7 @@ import { palettes } from '../tokens/palettes.mjs';
 import { demos, wholeCode, wholeHtml, type Demo, type Knob, type Values } from './demos.tsx';
 
 /** Two drops that are still joined. They pull apart and come back when the pointer is on the name. */
-const Mark = () => <svg className="s-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#4f5d95" /><path fill="#eef0f7" d="M15.5 11.5q2.2 2.2 4.2 1.2a5 5 0 1 1 0 6.6q-2-1-4.2 1.2a6.6 6.6 0 1 1 0-9Z" /></svg>;
+const Mark = () => <svg className="s-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5b46c9" /><path fill="#f1eefc" d="M4.5 16a7 7 0 0 1 7-7h9a7 7 0 0 1 0 14h-9a7 7 0 0 1-7-7Z" /><path fill="#5b46c9" d="M17.42 12.67C15.49 14.52 14.67 14.37 13.28 13.62A2.7 2.7 0 1 0 13.28 18.38C14.67 17.63 15.49 17.48 17.42 19.33A4.6 4.6 0 1 0 17.42 12.67Z" /></svg>;
 const REPO = 'https://github.com/abstrekt/liquid-motion';
 const INSTALL = __ON_NPM__ ? 'npm install @abstrekt/liquid-motion' : 'npm install --allow-git=root git+https://github.com/abstrekt/liquid-motion.git';
 const groups = [...new Set(demos.map((d) => d.group))];
