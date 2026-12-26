@@ -1,6 +1,6 @@
 {
   "name": "@abstrekt/liquid-motion",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Liquid Motion: A borderless liquid design system. Controls with soft backgrounds and springy movement, as plain CSS classes and React components.",
   "keywords": [
     "design-system",
@@ -12,7 +12,9 @@
     "accessibility"
   ],
   "license": "MIT",
-  "publishConfig": { "access": "public" },
+  "publishConfig": {
+    "access": "public"
+  },
   "author": "abstrekt",
   "homepage": "https://abstrekt.github.io/liquid-motion/",
   "repository": {

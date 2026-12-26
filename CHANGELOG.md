@@ -1,5 +1,8 @@
 # Changes
 
+## 0.5.1
+- **Liquid Glass is glass from the first moment.** A panel that grew while it opened, such as a long menu, was nearly white until it had settled.
+
 ## 0.5.0
 - **Motions, picked like a theme:** `data-moves` is `water`, `gel`, `stream`, `splash`, `ink` or `still`. Each is a template: one motion for the press (which also says how things open and slide), the typing and the loading shapes, with its own thickness and speed. Each of the six settings can still be set on its own.
 - **Loading shapes that match what comes:** put the real thing in `<SkeletonFor loading>`, and its shapes are taken from it.

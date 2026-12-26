@@ -426,6 +426,20 @@ it('on the glass look a panel gets a rim that bends once it has settled, which g
     }
   } finally { if (palette) document.documentElement.dataset.palette = palette; else delete document.documentElement.dataset.palette; }
 });
+it('a glass panel that grows on its way in gets its glass only at the end, so it is never tinted twice', async () => {
+  const [ui, sel] = opening.popover!, { palette } = document.documentElement.dataset;
+  try {
+    document.documentElement.dataset.palette = 'glass';
+    const { view, el } = await openIt(ui, sel, 'gel'), first = comesIn(el)[0]!;
+    el.append(Object.assign(document.createElement('div'), { style: 'height: 90px' }));
+    await vi.waitFor(() => expect(comesIn(el)[0]).not.toBe(first));
+    await new Promise((r) => setTimeout(r, 120));
+    expect(comesIn(el)[0]!.playState).toBe('running'); expect(el.style.backdropFilter).toBe('');
+    comesIn(el).forEach((a) => a.finish());
+    await vi.waitFor(() => expect(el.style.backdropFilter).toMatch(/ui-glass-/));
+    await view.unmount();
+  } finally { if (palette) document.documentElement.dataset.palette = palette; else delete document.documentElement.dataset.palette; }
+});
 it.each(Object.keys(opening))('%s comes in differently for every kind, in one outline that never changes its number of points, and leaves nothing behind', async (what) => {
   const [ui, sel] = opening[what]!, ways = new Set<string>();
   for (const kind of KINDS) {

@@ -40,9 +40,10 @@ function LookKnobs({ look, set }: { look: Look; set: (change: Partial<Look>) => 
     <div className="s-look">
       <Field label="Palette"><Choices options={PALETTES.map(([value, label]) => ({ value, label }))} value={look.palette} onValue={(palette) => set({ palette, accent: '' })} /></Field>
       <Field label="Accent"><Choices options={[...(look.palette === 'default' ? [] : [{ value: '', label: 'Its own' }]), ...((palettes as Record<string, { only?: string }>)[look.palette]?.only ? [] : Object.keys(accents).map((a) => ({ value: a, label: a[0]!.toUpperCase() + a.slice(1) })))]} value={look.accent || (look.palette === 'default' ? 'electric' : '')} onValue={(a) => set({ accent: look.palette === 'default' && a === 'electric' ? '' : a })} className="s-accents" /></Field>
+      <MotionSettings value={look} onValue={set} />
       <Field label="Theme"><Segmented options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }, { value: 'auto', label: 'Auto' }]} value={look.theme} onValue={(theme) => set({ theme: theme as Look['theme'] })} /></Field>
       <Field label="Corners"><Segmented options={Object.keys(CORNERS).map((c) => ({ value: c, label: c }))} value={look.corners} onValue={(corners) => set({ corners })} /></Field>
-      <Switch label="Movement" hint="Icons play when you point at them." checked={look.moving} onValue={(moving) => set({ moving })} />
+      <Switch label="Moving icons" hint="They play when you point at them." checked={look.moving} onValue={(moving) => set({ moving })} />
     </div>
   );
 }
@@ -241,7 +242,7 @@ function Page() {
   return (
     <>
       <a className="s-skip ui-button" href="#button">Go to the controls</a>
-      <TopBar start={<a className="s-logo" href="#top" aria-label="Liquid Motion, to the top"><Mark /><span>Liquid Motion</span></a>} end={<><Popover side="end" title="Make it yours" width={360} trigger={<Button icon="settings">Look</Button>}><LookKnobs look={look} set={set} /></Popover><ButtonLink href={REPO} kind="quiet">GitHub</ButtonLink></>} />
+      <TopBar start={<a className="s-logo" href="#top" aria-label="Liquid Motion, to the top"><Mark /><span>Liquid Motion</span></a>} end={<><Popover side="end" title="Make it yours" width={440} trigger={<Button icon="settings">Look</Button>}><LookKnobs look={look} set={set} /></Popover><ButtonLink href={REPO} kind="quiet">GitHub</ButtonLink></>} />
       <main id="top">
         <Head><Sample /></Head>
         <Movement look={look} set={set} />

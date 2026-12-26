@@ -101,7 +101,10 @@ export function startGlass() {
             return unglaze(el);
         if (!getComputedStyle(el).getPropertyValue('--ui-glass-panel'))
             return;
-        await Promise.allSettled(el.getAnimations().map((a) => a.finished));
+        // A panel that grows on its way starts a new movement in place of the old one, so look again until nothing moves. Glass that
+        // came too early would lie under the colour of the way in, and the panel would be nearly white.
+        for (let on = el.getAnimations(); on.length > 0; on = el.getAnimations().filter((a) => a.playState !== 'finished'))
+            await Promise.allSettled(on.map((a) => a.finished));
         if (el.isConnected && el.matches(':popover-open, :modal'))
             glaze(el);
     };
