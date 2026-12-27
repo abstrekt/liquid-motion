@@ -42,6 +42,9 @@ export const iconMoves = {
     'circle-x': [[[0], beat, 440], [[1], 'draw', 220, 100], [[2], 'draw', 220, 220]], info: [[[0], beat, 440], [[1], 'draw', 280, 80], [[2], pop, 280, 240, '50% 33%']], 'triangle-alert': [['*', swing(9, -7, 4), 480, 0, '50% 85%']],
     clock: [[[1], spin(360), 600]], eye: [[[0, 1], through('scaleY(.1)'), 420]], heart: [['*', beat, 460]], lock: [[[1], nudge(0, -3), 440]], sparkles: [[[0], through('scale(.6) rotate(25deg)'), 520, 0, '46% 54%'], [[1, 2], pop, 380, 180, '83% 17%'], [[3], pop, 300, 280, '17% 83%']],
     star: [['*', spin(72), 520]], flag: [['*', [still, { transform: 'skewY(8deg)' }, { transform: 'skewY(-5deg)' }, still], 560, 0, '17% 50%']], tag: [['*', swing(-12, 8, -4), 520, 0, '31% 31%']],
+    // speaking and listening
+    mic: [[[2], nudge(0, -2.4), 440], [[1], 'draw', 340, 100]], 'audio-lines': inTurn([0, 1, 2, 3, 4, 5], through('scaleY(.4)'), 380, 50, MIDDLE), square: [['*', beat, 440]],
+    'volume-2': [[[1], 'draw', 240, 60], [[2], 'draw', 280, 180]], play: [['*', nudge(2.6, 0), 420]], 'message-circle': [['*', swing(-8, 6, -3), 520, 0, '15% 90%']],
     // things
     calendar: [[[0, 1], nudge(0, -1.6), 400], [[3], 'draw', 320, 100]], 'chart-column': inTurn([3, 2, 1], from('scaleY(.1)'), 380, 80, '50% 71%'), 'trending-up': [[[1], 'draw', 460], [[0], pop, 280, 340, '79% 42%']],
     'file-text': inTurn([2, 3, 4], 'draw', 240, 110), folder: [['*', through('skewX(-9deg)'), 440, 0, '50% 85%']], image: [[[1], from('translateY(5px)', .2), 480], [[2], 'draw', 440, 60]], inbox: [[[0], from('translateY(-5px)', .2), 460]],

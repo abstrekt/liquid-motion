@@ -1,0 +1,63 @@
+/* Scrolls inside its panel; -more fades the lower edge while there is more below */
+.ui-scroller { position: relative; min-width: 0; min-height: 0; overflow-y: auto; border-radius: var(--ui-radius-field); scrollbar-width: thin; scrollbar-color: var(--ui-line-control) transparent; }
+.ui-scroller-more { mask-image: linear-gradient(to top, transparent, black 56px); }
+.ui-scroller-inner { display: flex; flex-direction: column; gap: var(--ui-space-16); padding-bottom: var(--ui-space-2); }
+
+/* A chat: .ui-messages > .ui-message (-mine) > .ui-message-text */
+.ui-messages { display: flex; flex-direction: column; gap: var(--ui-space-16); }
+.ui-message { display: flex; flex-direction: column; gap: var(--ui-space-10); color: var(--ui-ink); font: var(--ui-text-body); }
+.ui-message-over { color: var(--ui-muted); font: var(--ui-text-small); }
+.ui-message-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ui-message-mine { align-items: flex-end; gap: var(--ui-space-4); }
+.ui-message-mine > .ui-message-text { max-width: 88%; padding: var(--ui-space-8) var(--ui-space-16); border-radius: var(--ui-radius-panel); background: var(--ui-accent-soft); }
+
+/* Things to press next */
+.ui-suggestions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--ui-space-8); }
+.ui-suggestion {
+  display: inline-flex; align-items: center; gap: var(--ui-space-8); max-width: 100%; min-height: var(--ui-height-choice); margin: 0; padding: var(--ui-space-8) var(--ui-space-16); border: 0; border-radius: var(--ui-radius-panel);
+  background: var(--ui-accent-soft); color: var(--ui-accent-text); font: var(--ui-text-small-strong); text-align: start; cursor: pointer;
+  transition: background-color var(--ui-duration-fast) var(--ui-ease);
+
+  &:is(:hover, :active):not(:disabled) { background: var(--ui-accent-soft-hover); color: var(--ui-ink); }
+  &:disabled { opacity: .5; cursor: default; }
+  small { display: block; font: var(--ui-text-small); }
+}
+
+/* The box a message is typed in: one line at rest, -on once something is typed */
+.ui-message-form { display: flex; flex-direction: column; gap: var(--ui-space-6); min-width: 0; }
+.ui-message-box {
+  display: grid; grid-template: "text tools" auto / minmax(0, 1fr) auto; align-items: center; gap: var(--ui-space-8); padding: var(--ui-space-6) var(--ui-space-6) var(--ui-space-6) var(--ui-space-16); border-radius: var(--ui-radius-panel); background: var(--ui-control);
+  transition: background-color var(--ui-duration-fast) var(--ui-ease);
+
+  &:is(:hover, :active):not(:has(textarea:disabled)) { background: var(--ui-control-hover); }
+  &:has(textarea:disabled) { opacity: .5; }
+  > textarea { grid-area: text; width: 100%; min-width: 0; max-height: 144px; margin: 0; padding: 0; border: 0; outline: 0; background: none; color: var(--ui-ink); font: var(--ui-text-body); resize: none; field-sizing: content; }
+  > textarea::placeholder { color: var(--ui-muted); opacity: 1; }
+}
+.ui-message-box-on { grid-template: "text text" auto "foot tools" auto / minmax(0, 1fr) auto; padding-top: var(--ui-space-12); }
+.ui-message-tools { grid-area: tools; display: flex; align-items: center; gap: var(--ui-space-4); }
+.ui-message-foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-8); min-width: 0; color: var(--ui-muted); font: var(--ui-text-small); }
+.ui-message-about {
+  display: inline-flex; align-items: center; gap: var(--ui-space-4); min-height: 28px; margin: 0; padding: 0 var(--ui-space-10); border: 0; border-radius: var(--ui-radius-control);
+  background: var(--ui-accent-soft); color: var(--ui-ink); font: var(--ui-text-small-strong); font-variant-numeric: tabular-nums; cursor: pointer;
+
+  &:is(:hover, :active) { background: var(--ui-accent-soft-hover); }
+}
+
+/* Tabs in a panel as tall as its place, with a foot that stays */
+.ui-tab-card { display: flex; flex-direction: column; gap: var(--ui-space-16); min-height: 0; }
+.ui-tab-card > div:has(> .ui-tabs) { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.ui-tab-card .ui-tabs { flex: none; }
+.ui-tab-card .ui-tab-panel { flex: 1; display: flex; flex-direction: column; min-height: 0; padding-top: var(--ui-space-16); }
+.ui-tab-card .ui-tab-panel > .ui-scroller { flex: 1; }
+.ui-tab-card-foot { flex: none; }
+
+/* Voice: how loud, the words as they are heard, and the line of a spoken conversation */
+.ui-sound-bars { display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-2); width: 20px; height: 20px; --ui-level: 0; }
+.ui-sound-bars > i { --ui-bar: 1; width: 2px; height: 100%; border-radius: var(--ui-radius-control); background: currentColor; transform: scaleY(calc(.15 + .85 * var(--ui-level) * var(--ui-bar))); transition: transform var(--ui-duration-fast) linear; }
+.ui-live-words { color: var(--ui-ink); font: var(--ui-text-body); overflow-wrap: anywhere; }
+.ui-live-words > span { color: var(--ui-muted); }
+.ui-voice-bar { display: flex; align-items: center; gap: var(--ui-space-12); min-width: 0; padding: var(--ui-space-8) var(--ui-space-8) var(--ui-space-8) var(--ui-space-16); border-radius: var(--ui-radius-panel); background: var(--ui-accent-soft); color: var(--ui-ink); font: var(--ui-text-body); }
+.ui-voice-bar-mark { display: inline-flex; flex: none; color: var(--ui-accent-text); }
+.ui-voice-bar-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ui-voice-bar-actions { display: flex; flex: none; gap: var(--ui-space-4); }

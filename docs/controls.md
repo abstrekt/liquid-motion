@@ -7,7 +7,7 @@ Each one in React and in plain HTML. `npm run gallery` in this repository shows 
 - They take everything the HTML element takes: `disabled`, `name`, `ref`, `className`, `aria-label`.
 - `onValue` gives the new value itself. `onChange` still gives the event.
 - With `value` the project holds the value; with `defaultValue`, or neither, the control does.
-- `icon` takes one of the [61 names](../tokens/icons.mjs), or an element of your own.
+- `icon` takes one of the [67 names](../tokens/icons.mjs), or an element of your own.
 - With a router, put the class on its link: `<NavLink className="ui-side-item">`.
 
 ## Actions and input
@@ -75,6 +75,24 @@ Each one in React and in plain HTML. `npm run gallery` in this repository shows 
 | Chart colours | `var(--ui-chart-1)` to `var(--ui-chart-8)` | the same |
 
 Use the chart colours in their order. Every series also needs its name or value in words: four of them are too light on white to stand alone.
+
+## Chat and voice
+
+The app gives every text. A question with choices is a `Notice` with `actions`, put `under` a message.
+
+| Control | React | Plain HTML |
+|---|---|---|
+| Messages | `<Messages messages mineLabel theirsLabel waiting />` | `<div class="ui-messages"><div class="ui-message ui-message-mine"><div class="ui-message-text">` |
+| Suggestions | `<Suggestions items onPick />` | `<div class="ui-suggestions"><button class="ui-suggestion">` |
+| Message box | `<MessageBox value onValue onSend sendLabel foot about tools />` | `<div class="ui-message-box"><textarea>`, `-on` once something is typed |
+| Tabs in a panel | `<TabPanel tabs foot />` | None: it needs the script |
+| Scrolls in its panel | `<Scroller aria-label>` | `<div class="ui-scroller"><div class="ui-scroller-inner">` |
+| Voice button | `<VoiceButton label on level />` | None: it needs the script |
+| How loud | `<SoundBars level />` | None: it needs the script |
+| Words as they are heard | `<LiveWords sure guess empty />` | `<p class="ui-live-words">sure <span>guess</span></p>` |
+| Spoken conversation | `<VoiceBar level actions>Listening</VoiceBar>` | `<div class="ui-voice-bar">` |
+
+Listening and speaking themselves are in `@abstrekt/liquid-motion/voice`: see [voice](voice.md).
 
 ## Over the page
 

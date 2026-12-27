@@ -4,6 +4,7 @@ export declare const icons: {
     'arrow-left': string;
     'arrow-right': string;
     'arrow-up': string;
+    'audio-lines': string;
     bell: string;
     calendar: string;
     'chart-column': string;
@@ -40,16 +41,20 @@ export declare const icons: {
     'log-out': string;
     mail: string;
     menu: string;
+    'message-circle': string;
+    mic: string;
     minus: string;
     monitor: string;
     moon: string;
     'pencil-line': string;
+    play: string;
     plus: string;
     'rotate-ccw': string;
     search: string;
     settings: string;
     'share-2': string;
     sparkles: string;
+    square: string;
     star: string;
     sun: string;
     tag: string;
@@ -59,6 +64,7 @@ export declare const icons: {
     upload: string;
     user: string;
     users: string;
+    'volume-2': string;
     x: string;
 };
 export type IconName = keyof typeof icons;

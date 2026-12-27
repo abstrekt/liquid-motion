@@ -1,5 +1,11 @@
 # Changes
 
+## 0.6.0
+- **Chat:** `Messages`, `Suggestions` (buttons for what to do next), `MessageBox`, `TabPanel` (tabs in a panel with a foot that stays) and `Scroller` (fades while there is more below).
+- **Voice controls:** `VoiceButton`, `SoundBars`, `LiveWords` (words as they are heard, the newest paler) and `VoiceBar`.
+- **Listening and speaking:** `@abstrekt/liquid-motion/voice` has the microphone, dictation with words while you speak, and a spoken conversation you can interrupt. It sends nothing anywhere; your app brings the speech programs. See [voice](docs/voice.md).
+- Six icons: `audio-lines`, `message-circle`, `mic`, `play`, `square`, `volume-2`.
+
 ## 0.5.2
 - **A press on a tab moves like liquid too**, in the motion you picked. Before, only the line under the tabs moved.
 - **No second shape behind a switch's thumb.** In Liquid Glass, a paler copy showed under the thumb while it slid.
