@@ -139,6 +139,7 @@ export function build(out) {
   writeFileSync(join(out, 'tokens.json'), JSON.stringify({ accents: t.accents, palettes, colors: t.colors, sizes: t.sizes, text: t.text }, null, 2) + '\n');
 
   writeFileSync(join(root, 'src/react/icons.generated.ts'), iconsTs());
+  cpSync(join(root, 'src/react/voice/recorder.js'), join(out, 'voice-recorder.js'));
   execFileSync(process.execPath, [join(modules, 'typescript/bin/tsc'), '-p', join(root, 'tsconfig.build.json'), '--outDir', join(out, 'react')], { stdio: 'inherit' });
 }
 

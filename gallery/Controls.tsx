@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   Avatar, Breadcrumbs, CountUp, Dropdown, SideEnd, Button, ButtonLink, Card, CardLink, Checkbox, Chip, Choices, Combobox, CopyButton, DateBox, Dialog, EmptyView, ErrorView, Field, FileDrop, Icon, IconButton, KeyValueList, Link, List, ListRow,
-  Menu, MultiChoices, Notice, NumberBox, Pagination, Popover, Progress, RadioGroup, LongWait, outlineShapes, PageOutline, Search, Segmented, Select, SideHeading, SideItem, SideMenu, SideSheet, Skeleton, Slider, Steps, Switch, Table, Tabs, TextArea, TextBox, Tooltip, TopBar, useToast,
+  Menu, MultiChoices, Notice, NumberBox, Pagination, Popover, Progress, RadioGroup, LiveWords, LongWait, MessageBox, Messages, outlineShapes, PageOutline, Search, Segmented, Select, SideHeading, SideItem, SideMenu, SideSheet, Skeleton, Slider, SoundBars, Suggestions, TabPanel, VoiceBar, VoiceButton, Steps, Switch, Table, Tabs, TextArea, TextBox, Tooltip, TopBar, useToast,
 } from '../src/react/index.ts';
 import { icons, type IconName } from '../src/react/icons.generated.ts';
 // @ts-expect-error plain JavaScript, no types
@@ -193,6 +193,23 @@ export function Patterns() {
     </>
   );
 }
+const said = [{ id: 1, mine: true, text: 'Which map is the oldest?', over: 'Page 3' }, { id: 2, text: 'The one from 1513. It was drawn on gazelle skin.\nOnly a part of it was kept.' }];
+const next = [{ value: 'open', label: 'Open that map', icon: 'image' as const }, { value: 'print', label: 'Print all the maps', icon: 'layers' as const, note: 'Takes a few minutes' }, { value: 'off', label: 'Compare two maps', disabled: true }];
+export function Chat() {
+  const [text, setText] = useState('And who drew it?');
+  return (
+    <>
+      <Control id="messages" name="Messages" more={<><State name="Rest" width={360}><Messages aria-label="What was said" mineLabel="You" theirsLabel="Answer" messages={said} /></State><State name="Waiting" width={360}><Messages aria-label="What was said, waiting" mineLabel="You" theirsLabel="Answer" messages={said.slice(0, 1)} waiting="Looking it up…" /></State><State name="More below" width={360}><div style={{ height: 120, display: 'grid' }}><Messages aria-label="What was said, long" mineLabel="You" theirsLabel="Answer" messages={[{ id: 1, text: `${long}. ${long}. ${long}. ${long}.` }]} /></div></State></>} />
+      <Control id="suggestions" name="Suggestions" on="button" draw={(k) => <Suggestions key={k} aria-label="What to do next" items={next.slice(0, 1)} onPick={nothing} />} more={<State name="Several" width={420}><Suggestions aria-label="More to do next" items={next} onPick={nothing} /></State>} />
+      <Control id="message-box" name="Message box" more={<><State name="Empty" width={380}><MessageBox aria-label="Message" placeholder="Ask about this page" sendLabel="Send" value="" onValue={nothing} onSend={nothing} tools={<VoiceButton label="Speak" />} /></State><State name="Typed" width={380}><MessageBox aria-label="Message, typed" sendLabel="Send" value={text} onValue={setText} onSend={nothing} foot="Enter sends" about={{ text: 'Page 3', removeLabel: 'Leave out page 3', onRemove: nothing }} tools={<VoiceButton label="Speak" />} /></State><State name="Busy" width={380}><MessageBox aria-label="Message, on its way" sendLabel="Send" value="And who drew it?" onValue={nothing} onSend={nothing} busy /></State><State name="Error" width={380}><MessageBox aria-label="Message, not sent" sendLabel="Send" value="And who drew it?" onValue={nothing} onSend={nothing} error="The message wasn't sent. Send it again." /></State></>} />
+      <Control id="tab-panel" name="Tabs in a panel" more={<State name="Rest" width={400}><div style={{ height: 340, display: 'grid' }}><TabPanel aria-label="About this page" tabs={[{ value: 'talk', label: 'Talk', content: <Messages aria-label="Talk so far" mineLabel="You" theirsLabel="Answer" messages={said} />, whole: true }, { value: 'notes', label: 'Notes', content: long }]} foot={<MessageBox aria-label="Message in the panel" placeholder="Ask about this page" sendLabel="Send" value="" onValue={nothing} onSend={nothing} />} /></div></State>} />
+      <Control id="voice-button" name="Voice button" on="button" draw={(k) => <VoiceButton key={k} label="Speak" />} more={<><State name="Listening"><VoiceButton label="Stop" on level={0.2} /></State><State name="Conversation"><VoiceButton label="Talk out loud" icon="audio-lines" /></State></>} />
+      <Control id="sound-bars" name="Sound bars" more={[0, 0.05, 0.2, 0.6].map((l) => <State key={l} name={`${l}`}><SoundBars level={l} /></State>)} />
+      <Control id="live-words" name="Words as they are heard" more={<><State name="Heard" width={360}><LiveWords sure="Which map is the" guess="oldest one" /></State><State name="Before" width={360}><LiveWords sure="" guess="" empty="Speak now." /></State></>} />
+      <Control id="voice-bar" name="Spoken conversation" more={<><State name="Listening" width={380}><VoiceBar level={0.2} actions={<Button size="small">End</Button>}>Listening</VoiceBar></State><State name="Thinking" width={380}><VoiceBar icon="sparkles" actions={<Button size="small">End</Button>}>Thinking</VoiceBar></State></>} />
+    </>
+  );
+}
 export function Movement() {
   const [again, setAgain] = useState(0);
   return (
@@ -202,5 +219,5 @@ export function Movement() {
     </>
   );
 }
-export const groups = [['basics', 'Basics', Basics], ['actions', 'Actions and input', Actions], ['moving', 'Moving around', Moving], ['showing', 'Showing things', Showing], ['over', 'Over the page', Over], ['movement', 'Movement', Movement], ['patterns', 'Patterns', Patterns]] as const;
-export const icon = { basics: 'layers', actions: 'pencil-line', moving: 'menu', showing: 'chart-column', over: 'copy', movement: 'sparkles', patterns: 'file-text' } as const;
+export const groups = [['basics', 'Basics', Basics], ['actions', 'Actions and input', Actions], ['moving', 'Moving around', Moving], ['showing', 'Showing things', Showing], ['chat', 'Chat and voice', Chat], ['over', 'Over the page', Over], ['movement', 'Movement', Movement], ['patterns', 'Patterns', Patterns]] as const;
+export const icon = { basics: 'layers', actions: 'pencil-line', moving: 'menu', showing: 'chart-column', chat: 'message-circle', over: 'copy', movement: 'sparkles', patterns: 'file-text' } as const;

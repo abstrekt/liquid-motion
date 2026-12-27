@@ -1028,6 +1028,7 @@ span.ui-icon { background: currentColor; mask: var(--ui-icon) center / contain n
 .ui-icon-arrow-left { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 19-7-7 7-7'/%3E%3Cpath d='M19 12H5'/%3E%3C/svg%3E"); }
 .ui-icon-arrow-right { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E"); }
 .ui-icon-arrow-up { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 7-7 7 7'/%3E%3Cpath d='M12 19V5'/%3E%3C/svg%3E"); }
+.ui-icon-audio-lines { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10v3'/%3E%3Cpath d='M6 6v11'/%3E%3Cpath d='M10 3v18'/%3E%3Cpath d='M14 8v7'/%3E%3Cpath d='M18 5v13'/%3E%3Cpath d='M22 10v3'/%3E%3C/svg%3E"); }
 .ui-icon-bell { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.268 21a2 2 0 0 0 3.464 0'/%3E%3Cpath d='M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326'/%3E%3C/svg%3E"); }
 .ui-icon-calendar { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v3'/%3E%3Cpath d='M16 2v3'/%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cpath d='M3 9h18'/%3E%3C/svg%3E"); }
 .ui-icon-chart-column { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v16a2 2 0 0 0 2 2h16'/%3E%3Cpath d='M18 17V9'/%3E%3Cpath d='M13 17V5'/%3E%3Cpath d='M8 17v-3'/%3E%3C/svg%3E"); }
@@ -1064,16 +1065,20 @@ span.ui-icon { background: currentColor; mask: var(--ui-icon) center / contain n
 .ui-icon-log-out { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 17 5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3C/svg%3E"); }
 .ui-icon-mail { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7'/%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3C/svg%3E"); }
 .ui-icon-menu { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16'/%3E%3Cpath d='M4 12h16'/%3E%3Cpath d='M4 19h16'/%3E%3C/svg%3E"); }
+.ui-icon-message-circle { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/%3E%3C/svg%3E"); }
+.ui-icon-mic { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19v3'/%3E%3Cpath d='M19 10v2a7 7 0 0 1-14 0v-2'/%3E%3Crect x='9' y='2' width='6' height='13' rx='3'/%3E%3C/svg%3E"); }
 .ui-icon-minus { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E"); }
 .ui-icon-monitor { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='14' x='2' y='3' rx='2'/%3E%3Cline x1='8' x2='16' y1='21' y2='21'/%3E%3Cline x1='12' x2='12' y1='17' y2='21'/%3E%3C/svg%3E"); }
 .ui-icon-moon { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401'/%3E%3C/svg%3E"); }
 .ui-icon-pencil-line { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 21h8'/%3E%3Cpath d='m15 5 4 4'/%3E%3Cpath d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z'/%3E%3C/svg%3E"); }
+.ui-icon-play { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z'/%3E%3C/svg%3E"); }
 .ui-icon-plus { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='M12 5v14'/%3E%3C/svg%3E"); }
 .ui-icon-rotate-ccw { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E"); }
 .ui-icon-search { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E"); }
 .ui-icon-settings { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
 .ui-icon-share-2 { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5' r='3'/%3E%3Ccircle cx='6' cy='12' r='3'/%3E%3Ccircle cx='18' cy='19' r='3'/%3E%3Cline x1='8.59' x2='15.42' y1='13.51' y2='17.49'/%3E%3Cline x1='15.41' x2='8.59' y1='6.51' y2='10.49'/%3E%3C/svg%3E"); }
 .ui-icon-sparkles { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z'/%3E%3Cpath d='M20 2v4'/%3E%3Cpath d='M22 4h-4'/%3E%3Ccircle cx='4' cy='20' r='2'/%3E%3C/svg%3E"); }
+.ui-icon-square { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3C/svg%3E"); }
 .ui-icon-star { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z'/%3E%3C/svg%3E"); }
 .ui-icon-sun { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2'/%3E%3Cpath d='M12 20v2'/%3E%3Cpath d='m4.93 4.93 1.41 1.41'/%3E%3Cpath d='m17.66 17.66 1.41 1.41'/%3E%3Cpath d='M2 12h2'/%3E%3Cpath d='M20 12h2'/%3E%3Cpath d='m6.34 17.66-1.41 1.41'/%3E%3Cpath d='m19.07 4.93-1.41 1.41'/%3E%3C/svg%3E"); }
 .ui-icon-tag { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/%3E%3Ccircle cx='7.5' cy='7.5' r='.5' fill='currentColor'/%3E%3C/svg%3E"); }
@@ -1083,6 +1088,7 @@ span.ui-icon { background: currentColor; mask: var(--ui-icon) center / contain n
 .ui-icon-upload { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12'/%3E%3Cpath d='m17 8-5-5-5 5'/%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3C/svg%3E"); }
 .ui-icon-user { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E"); }
 .ui-icon-users { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Cpath d='M16 3.128a4 4 0 0 1 0 7.744'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3C/svg%3E"); }
+.ui-icon-volume-2 { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z'/%3E%3Cpath d='M16 9a5 5 0 0 1 0 6'/%3E%3Cpath d='M19.364 18.364a9 9 0 0 0 0-12.728'/%3E%3C/svg%3E"); }
 .ui-icon-x { --ui-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E"); }
 
 /* Shared by every control */
@@ -1639,6 +1645,70 @@ textarea.ui-input { min-height: 96px; resize: vertical; field-sizing: content; }
 .ui-keyvalue dd { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .ui-keyvalue > div { flex-direction: column; gap: var(--ui-space-2); } }
 
+/* Scrolls inside its panel; -more fades the lower edge while there is more below */
+.ui-scroller { position: relative; min-width: 0; min-height: 0; overflow-y: auto; border-radius: var(--ui-radius-field); scrollbar-width: thin; scrollbar-color: var(--ui-line-control) transparent; }
+.ui-scroller-more { mask-image: linear-gradient(to top, transparent, black 56px); }
+.ui-scroller-inner { display: flex; flex-direction: column; gap: var(--ui-space-16); padding-bottom: var(--ui-space-2); }
+
+/* A chat: .ui-messages > .ui-message (-mine) > .ui-message-text */
+.ui-messages { display: flex; flex-direction: column; gap: var(--ui-space-16); }
+.ui-message { display: flex; flex-direction: column; gap: var(--ui-space-10); color: var(--ui-ink); font: var(--ui-text-body); }
+.ui-message-over { color: var(--ui-muted); font: var(--ui-text-small); }
+.ui-message-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ui-message-mine { align-items: flex-end; gap: var(--ui-space-4); }
+.ui-message-mine > .ui-message-text { max-width: 88%; padding: var(--ui-space-8) var(--ui-space-16); border-radius: var(--ui-radius-panel); background: var(--ui-accent-soft); }
+
+/* Things to press next */
+.ui-suggestions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--ui-space-8); }
+.ui-suggestion {
+  display: inline-flex; align-items: center; gap: var(--ui-space-8); max-width: 100%; min-height: var(--ui-height-choice); margin: 0; padding: var(--ui-space-8) var(--ui-space-16); border: 0; border-radius: var(--ui-radius-panel);
+  background: var(--ui-accent-soft); color: var(--ui-accent-text); font: var(--ui-text-small-strong); text-align: start; cursor: pointer;
+  transition: background-color var(--ui-duration-fast) var(--ui-ease);
+
+  &:is(:hover, :active):not(:disabled) { background: var(--ui-accent-soft-hover); color: var(--ui-ink); }
+  &:disabled { opacity: .5; cursor: default; }
+  small { display: block; font: var(--ui-text-small); }
+}
+
+/* The box a message is typed in: one line at rest, -on once something is typed */
+.ui-message-form { display: flex; flex-direction: column; gap: var(--ui-space-6); min-width: 0; }
+.ui-message-box {
+  display: grid; grid-template: "text tools" auto / minmax(0, 1fr) auto; align-items: center; gap: var(--ui-space-8); padding: var(--ui-space-6) var(--ui-space-6) var(--ui-space-6) var(--ui-space-16); border-radius: var(--ui-radius-panel); background: var(--ui-control);
+  transition: background-color var(--ui-duration-fast) var(--ui-ease);
+
+  &:is(:hover, :active):not(:has(textarea:disabled)) { background: var(--ui-control-hover); }
+  &:has(textarea:disabled) { opacity: .5; }
+  > textarea { grid-area: text; width: 100%; min-width: 0; max-height: 144px; margin: 0; padding: 0; border: 0; outline: 0; background: none; color: var(--ui-ink); font: var(--ui-text-body); resize: none; field-sizing: content; }
+  > textarea::placeholder { color: var(--ui-muted); opacity: 1; }
+}
+.ui-message-box-on { grid-template: "text text" auto "foot tools" auto / minmax(0, 1fr) auto; padding-top: var(--ui-space-12); }
+.ui-message-tools { grid-area: tools; display: flex; align-items: center; gap: var(--ui-space-4); }
+.ui-message-foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-8); min-width: 0; color: var(--ui-muted); font: var(--ui-text-small); }
+.ui-message-about {
+  display: inline-flex; align-items: center; gap: var(--ui-space-4); min-height: 28px; margin: 0; padding: 0 var(--ui-space-10); border: 0; border-radius: var(--ui-radius-control);
+  background: var(--ui-accent-soft); color: var(--ui-ink); font: var(--ui-text-small-strong); font-variant-numeric: tabular-nums; cursor: pointer;
+
+  &:is(:hover, :active) { background: var(--ui-accent-soft-hover); }
+}
+
+/* Tabs in a panel as tall as its place, with a foot that stays */
+.ui-tab-card { display: flex; flex-direction: column; gap: var(--ui-space-16); min-height: 0; }
+.ui-tab-card > div:has(> .ui-tabs) { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.ui-tab-card .ui-tabs { flex: none; }
+.ui-tab-card .ui-tab-panel { flex: 1; display: flex; flex-direction: column; min-height: 0; padding-top: var(--ui-space-16); }
+.ui-tab-card .ui-tab-panel > .ui-scroller { flex: 1; }
+.ui-tab-card-foot { flex: none; }
+
+/* Voice: how loud, the words as they are heard, and the line of a spoken conversation */
+.ui-sound-bars { display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-2); width: 20px; height: 20px; --ui-level: 0; }
+.ui-sound-bars > i { --ui-bar: 1; width: 2px; height: 100%; border-radius: var(--ui-radius-control); background: currentColor; transform: scaleY(calc(.15 + .85 * var(--ui-level) * var(--ui-bar))); transition: transform var(--ui-duration-fast) linear; }
+.ui-live-words { color: var(--ui-ink); font: var(--ui-text-body); overflow-wrap: anywhere; }
+.ui-live-words > span { color: var(--ui-muted); }
+.ui-voice-bar { display: flex; align-items: center; gap: var(--ui-space-12); min-width: 0; padding: var(--ui-space-8) var(--ui-space-8) var(--ui-space-8) var(--ui-space-16); border-radius: var(--ui-radius-panel); background: var(--ui-accent-soft); color: var(--ui-ink); font: var(--ui-text-body); }
+.ui-voice-bar-mark { display: inline-flex; flex: none; color: var(--ui-accent-text); }
+.ui-voice-bar-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ui-voice-bar-actions { display: flex; flex: none; gap: var(--ui-space-4); }
+
 /* Dialog: <dialog class="ui-dialog"> */
 .ui-dialog {
   width: 440px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); margin: auto; padding: var(--ui-space-24); border: 0; border-radius: var(--ui-radius-panel); overflow: auto;
@@ -1947,13 +2017,13 @@ svg.ui-icon > g, svg.ui-icon > g > * { transform-box: view-box; }
 .ui-select:has(> select:focus-visible) { --ui-muted: var(--ui-on-focus); --ui-ink: var(--ui-on-focus); }
 
 /* A box you type in shows this on a click too, and has its cursor, so its tint is light and its words stay as they are. */
-.ui-input:focus-visible, .ui-search:has(input:focus-visible), .ui-number:has(input:focus-visible),
+.ui-input:focus-visible, .ui-message-box:has(textarea:focus-visible), .ui-search:has(input:focus-visible), .ui-number:has(input:focus-visible),
 input.ui-input:is([type=date], [type=time], [type=datetime-local], [type=month], [type=week]):focus-within { --ui-ink: inherit; --ui-muted: inherit; --ui-red: inherit; --ui-accent-text: inherit; background: var(--ui-accent-soft-hover) !important; color: var(--ui-ink); }
 .ui-input[aria-invalid=true]:focus-visible, .ui-number:has([aria-invalid=true]):has(input:focus-visible), input.ui-input[aria-invalid=true][type=date]:focus-within { background: var(--ui-red-pressed) !important; }
 /* Muted words are too faint on that tint, so the prompt in an empty box turns ink. */
-:is(.ui-input, .ui-search > input, .ui-number > input):focus-visible::placeholder { color: var(--ui-ink); }
+:is(.ui-input, .ui-message-box > textarea, .ui-search > input, .ui-number > input):focus-visible::placeholder { color: var(--ui-ink); }
 /* A whole panel that has the keyboard only gets the light tint too: what is in it is still to be read. */
-:is(.ui-dialog, .ui-menu, .ui-popover, .ui-options, .ui-table-box, .ui-side-menu):focus-visible { --ui-ink: inherit; --ui-muted: inherit; --ui-red: inherit; --ui-accent-text: inherit; --ui-line-control: inherit; background: linear-gradient(var(--ui-accent-soft) 0 0), var(--ui-glass-panel, var(--ui-float)) !important; color: var(--ui-ink); }
+:is(.ui-dialog, .ui-menu, .ui-popover, .ui-options, .ui-table-box, .ui-side-menu, .ui-scroller):focus-visible { --ui-ink: inherit; --ui-muted: inherit; --ui-red: inherit; --ui-accent-text: inherit; --ui-line-control: inherit; background: linear-gradient(var(--ui-accent-soft) 0 0), var(--ui-glass-panel, var(--ui-float)) !important; color: var(--ui-ink); }
 
 /* A small mark has no room for a tint of its own, so its whole line is lit, and the mark takes the colour of the words. */
 .ui-check:has(> :focus-visible) { --ui-red: var(--ui-on-focus); --ui-accent-fill: var(--ui-on-focus); --ui-accent-hover: var(--ui-on-focus); --ui-accent-pressed: var(--ui-on-focus); --ui-on-accent: var(--ui-focus); --ui-card: var(--ui-focus); border-radius: var(--ui-radius-check); box-shadow: 0 0 0 var(--ui-space-6) var(--ui-focus); }
@@ -1968,10 +2038,10 @@ input.ui-input:is([type=date], [type=time], [type=datetime-local], [type=month],
 
 /* The browser's own ring goes. The unseen outline is the one that forced colours show. */
 :is(.ui-select > select, .ui-step > a, .ui-crumbs a, .ui-choice > input, .ui-drop > input, .ui-table-box a:not([class])):focus-visible { outline: 2px solid transparent; outline-offset: -2px; }
-.ui-search:has(input:focus-visible), .ui-number:has(input:focus-visible), .ui-choice:has(:focus-visible), .ui-drop:has(:focus-visible), .ui-check:has(> :focus-visible), input.ui-input:is([type=date], [type=time], [type=datetime-local], [type=month], [type=week]):focus-within { outline: 2px solid transparent; }
+.ui-search:has(input:focus-visible), .ui-message-box:has(textarea:focus-visible), .ui-number:has(input:focus-visible), .ui-choice:has(:focus-visible), .ui-drop:has(:focus-visible), .ui-check:has(> :focus-visible), input.ui-input:is([type=date], [type=time], [type=datetime-local], [type=month], [type=week]):focus-within { outline: 2px solid transparent; }
 /* Where the computer forces its own colours, fills are taken away. What only a fill tells is said with an edge or a system colour. */
 @media (forced-colors: active) {
-  .ui-checkbox, .ui-radio, .ui-switch, .ui-slider, .ui-progress, .ui-input, .ui-select > select, .ui-search, .ui-number, .ui-button, .ui-choice, .ui-dropdown-button, .ui-drop, .ui-card, .ui-dialog, .ui-menu, .ui-popover, .ui-options, .ui-tooltip, .ui-toast, .ui-notice { border: 1px solid ButtonText; }
+  .ui-checkbox, .ui-radio, .ui-switch, .ui-slider, .ui-progress, .ui-input, .ui-select > select, .ui-search, .ui-number, .ui-message-box, .ui-suggestion, .ui-button, .ui-choice, .ui-dropdown-button, .ui-drop, .ui-card, .ui-dialog, .ui-menu, .ui-popover, .ui-options, .ui-tooltip, .ui-toast, .ui-notice { border: 1px solid ButtonText; }
   :is(.ui-checkbox, .ui-radio, .ui-switch):is(:checked, :indeterminate[type=checkbox]) { forced-color-adjust: none; background: Highlight !important; }
   :is(.ui-checkbox, .ui-radio, .ui-switch):is(:checked, :indeterminate[type=checkbox])::before { background: HighlightText; }
   .ui-switch:not(:checked)::before { forced-color-adjust: none; background: ButtonText; }

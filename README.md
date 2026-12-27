@@ -126,6 +126,8 @@ Two variables set corners and font:
 | `@abstrekt/liquid-motion/styles.css` | Colours, font, icons and every control |
 | `@abstrekt/liquid-motion/base.css` | Page background, text and box sizes |
 | `@abstrekt/liquid-motion/motion` | `startMotion()`, for pages without React |
+| `@abstrekt/liquid-motion/voice` | The microphone, dictation and a spoken conversation, for pages with or without React |
+| `@abstrekt/liquid-motion/voice-recorder.js` | The file the microphone needs, to serve from your own address |
 | `@abstrekt/liquid-motion/tokens.css`, `icons.css`, `fonts.css` | Parts of `styles.css`, one by one |
 | `@abstrekt/liquid-motion/tokens.json` | The colours, sizes and text styles as data |
 
