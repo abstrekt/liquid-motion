@@ -21,7 +21,7 @@ export function focusOf(accent, dark) {
 /** Every colour of one accent, with the soft ones worked out. 'own' is the palette's accent, or the default one. */
 export function accentColors(name, palette) {
   const own = name === 'own' ? palettes[palette]?.accent ?? Object.values(accents)[0] : accents[name];
-  return { ...own, ...Object.fromEntries(Object.entries(accentSoft).map(([key, [from, strength]]) => [key, `${own[from]}/${strength}`])), focus: focusOf(own.main, false).color, 'dark-focus': focusOf(own.dark, true).color };
+  return { ...own, ...Object.fromEntries(Object.entries(accentSoft).map(([key, [from, strength]]) => [key, `${(name === 'own' && palettes[palette]?.soft) || own[from]}/${strength}`])), focus: focusOf(own.main, false).color, 'dark-focus': focusOf(own.dark, true).color };
 }
 /** The value of a named colour in a theme ('light' or 'dark'), an accent and a palette (none is the default look). */
 export function resolve(name, theme, accent = 'own', palette) {

@@ -33,7 +33,7 @@ Controls have a soft background instead of an outline, and move like drops of li
     <td width="50%" valign="top"><b>🎚️ Pick a motion like a theme</b><br />Water, Gel, Stream, Splash, Ink or Still. One choice sets how things press, type, load, open and slide.</td>
   </tr>
   <tr>
-    <td valign="top"><b>🎨 16 themes, 6 accents</b><br />Light and dark, Liquid Glass included. Corners and font are CSS variables.</td>
+    <td valign="top"><b>🎨 22 themes, 6 accents</b><br />Light and dark, Liquid Glass included. Corners and font are CSS variables.</td>
     <td valign="top"><b>💀 Loading shapes that match</b><br />Wrap your content in <code>&lt;SkeletonFor&gt;</code> and the shapes stand where it will.</td>
   </tr>
   <tr>

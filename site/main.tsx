@@ -82,7 +82,7 @@ function Palettes({ look, set }: { look: Look; set: (change: Partial<Look>) => v
   return (
     <section className="s-palettes" aria-labelledby="palettes">
       <h2 className="ui-text-heading-1" id="palettes">Palettes</h2>
-      <p className="ui-muted">A whole look: page, cards, text, fills and accent. Some have a light and a dark side. The others, from Clay to Espresso, have one look each. Liquid Glass is see-through, over a wallpaper.</p>
+      <p className="ui-muted">A whole look: page, cards, text, fills and accent. Some have a light and a dark side. The others, from Clay to Cobalt, have one look each. Liquid Glass is see-through, over a wallpaper.</p>
       <div className="s-palette-list">{PALETTES.map(([id, name]) => (
         <article key={id} className="s-palette" data-palette={id} data-theme={look.theme === 'auto' ? undefined : look.theme} aria-label={name}>
           <h3 className="ui-text-heading-2">{name}</h3>
