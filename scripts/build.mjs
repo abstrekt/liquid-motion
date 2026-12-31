@@ -15,10 +15,10 @@ const color = (value) => { const { rgb, a } = parse(value); return a === 1 ? val
 const themed = (light, dark) => (light === dark ? light : `light-dark(${light}, ${dark})`);
 const block = (selector, lines) => `${selector} {\n${lines.map((l) => `  ${l};\n`).join('')}}\n`;
 
-/** An accent the usual mix doesn't suit brings its own tint for the keyboard. `initial` leaves it to the mix, also inside a part that has its own. */
-const ownFocus = (a) => [['focus', a.main, false], ['dark-focus', a.dark, true]].map(([name, from, dark]) => { const f = focusOf(from, dark); return `--ui-own-${name}: ${f.usual ? 'initial' : f.color}`; });
+/** An accent the usual mix doesn't suit brings its own tint for the keyboard, and a palette can name what its picked tint is mixed from. `initial` leaves it to the mix, also inside a part that has its own. */
+const ownFocus = (a, soft) => [`--ui-own-soft: ${soft ?? 'initial'}`, ...[['focus', a.main, false], ['dark-focus', a.dark, true]].map(([name, from, dark]) => { const f = focusOf(from, dark); return `--ui-own-${name}: ${f.usual ? 'initial' : f.color}`; })];
 const workedOutSoft = () => [
-  ...Object.entries(t.accentSoft).map(([k, [from, strength]]) => `--ui-brand-${k}: color-mix(in srgb, var(--ui-brand-${from}) ${strength}%, transparent)`),
+  ...Object.entries(t.accentSoft).map(([k, [from, strength]]) => `--ui-brand-${k}: color-mix(in srgb, var(--ui-own-soft, var(--ui-brand-${from})) ${strength}%, transparent)`),
   ...[['focus', 'main', '#11111b'], ['dark-focus', 'dark', '#ffffff']].map(([k, from, away]) => `--ui-brand-${k}: var(--ui-own-${k}, color-mix(in srgb, var(--ui-brand-${from}) ${Math.round(100 - t.focusMix * 100)}%, ${away}))`),
 ];
 /** What a see-through look sets. `initial` leaves them empty again, so another look on a part of its page is solid. */
@@ -53,7 +53,7 @@ function paletteRules(line, workedOut) {
       if (wrong.length) throw new Error(`Palette ${name} can't set ${wrong.join(', ')}`);
       return [
         block(`[data-palette=${name}]`, [...(p.only ? [`color-scheme: ${p.only}`] : []), ...Object.entries(p.colors).map(line), ...glassOf(p)]),
-        block(`[data-palette=${name}]${p.only ? '' : ':where(:not([data-accent]))'}`, [...Object.entries(p.accent).map(([k, v]) => `--ui-brand-${k}: ${v}`), ...ownFocus(p.accent)]),
+        block(`[data-palette=${name}]${p.only ? '' : ':where(:not([data-accent]))'}`, [...Object.entries(p.accent).map(([k, v]) => `--ui-brand-${k}: ${v}`), ...ownFocus(p.accent, p.soft)]),
       ];
     }),
     block(':where([data-palette])', [...GLASS.map((name) => `--ui-${name}: initial`), ...workedOutSoft(), ...workedOut]),

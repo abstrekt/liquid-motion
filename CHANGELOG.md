@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.0
+- **Six dark themes:** `data-palette` is also `onyx` (true black and lime), `slate` (a softer dark grey with pale violet), `plum` (deep plum and pink), `lagoon` (petrol and aqua), `ember` (dark rust and orange) or `cobalt` (strong blue and yellow). Each has one look and keeps its own accent.
+
 ## 0.6.0
 - **Chat:** `Messages`, `Suggestions` (buttons for what to do next), `MessageBox`, `TabPanel` (tabs in a panel with a foot that stays) and `Scroller` (fades while there is more below).
 - **Voice controls:** `VoiceButton`, `SoundBars`, `LiveWords` (words as they are heard, the newest paler) and `VoiceBar`.

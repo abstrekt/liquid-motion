@@ -37,9 +37,15 @@ A palette changes the whole look: page, cards, text, lines and accent. Each one 
 | `blossom` | Very light, pale pink and berry |
 | `midnight` | Very dark navy and sky blue |
 | `espresso` | Very dark brown and caramel |
+| `onyx` | True black and lime, for OLED screens |
+| `slate` | A softer dark: mid grey and pale violet |
+| `plum` | Deep plum and pink |
+| `lagoon` | Deep petrol and aqua |
+| `ember` | Dark rust and orange |
+| `cobalt` | Strong dark blue and yellow |
 | `glass` | Liquid Glass: see-through panels over a coloured wallpaper, light and dark. See below |
 
-From `clay` to `espresso`, each has one look only: they look the same whatever `data-theme` says, and keep their own accent.
+From `clay` to `cobalt`, each has one look only: they look the same whatever `data-theme` says, and keep their own accent.
 
 - Light or dark is still `data-theme`, on the page or on a part of it.
 - A palette brings its own accent. Add `data-accent` to use one of the six instead.

@@ -5,6 +5,7 @@
 // `only` marks a look with one set of colours: a mid tone that is neither light nor dark, or a very light or very
 // dark one. It keeps its own accent (the others are too faint on a mid page) and does not follow data-theme.
 // `glass` and `wallpaper` make its surfaces see-through: see the glass entry at the end and src/css/65-glass.css.
+// `soft` is the colour a picked choice is tinted with, where the accent itself would turn grey on the page (yellow on blue).
 // `inkContrast` asks more of the ink and muted text than the usual 4.5.
 
 const accent = (main, hover, pressed, tint, dark, darkText, darkTint, darkPressed) =>
@@ -162,6 +163,30 @@ export const palettes = {
     '#15100d', '#0f0b09', '#1f1814', '#261e19', '#ece2d8', '#15100d', '#000000/55', '#000000/40', '#ece2d8', '#b7a697',
     '#f0d6bd/8', '#f0d6bd/12', '#f0d6bd/17', '#30261f', '#473930', '#8f7d6f',
     '#bccf98', '#222817', '#e8c27c', '#312410', '#efa192', '#351b15', '#40211a', '#49261e', '#d4b6da', '#2b1e31'])),
+  onyx: one('Onyx', 'dark', accent('#475f02', '#394d00', '#293900', '#e7f6c9', '#c2f433', '#cdf857', '#24300b', '#e1fd8e'), named([
+    '#000000', '#000000', '#1c1d1b', '#222320', '#eeefe9', '#000000', '#000000/60', '#000000/45', '#f3f4f0', '#b6b9b0',
+    '#ffffff/9', '#ffffff/14', '#ffffff/20', '#2d2f2a', '#4c4e48', '#8a8d86',
+    '#5de5a5', '#073120', '#fcbe54', '#3e2909', '#ff8386', '#441318', '#571c21', '#672329', '#cdabfd', '#311f4f'])),
+  slate: one('Slate', 'dark', accent('#6949ba', '#5839a1', '#42277f', '#e9e4fe', '#c9b7fe', '#d2c3ff', '#4e476b', '#ded3fe'), named([
+    '#353941', '#282b32', '#3f444c', '#42474f', '#e5e8ed', '#23272d', '#000000/40', '#000000/26', '#f5f7f9', '#ccd1da',
+    '#dbe4ff/8', '#dbe4ff/12', '#dbe4ff/17', '#50555e', '#696f79', '#a4abb8',
+    '#9ceead', '#31503c', '#f6d480', '#5a4b2c', '#ffbebd', '#693437', '#72393c', '#7b3d40', '#f0bdf2', '#5c3d61'])),
+  plum: one('Plum', 'dark', accent('#9d1869', '#830f56', '#660741', '#fedeec', '#ff98ca', '#fea9d1', '#6a1f46', '#fec4de'), named([
+    '#38102d', '#2b0c22', '#47183a', '#4a1a3d', '#f5e2ec', '#340f29', '#000000/50', '#000000/32', '#f8eaf1', '#d7b6c9',
+    '#ffd6f0/9', '#ffd6f0/13', '#ffd6f0/18', '#5c2c4e', '#774467', '#b087a0',
+    '#94e997', '#27452d', '#fbcd68', '#563d16', '#ffa697', '#651d17', '#72241e', '#7e2a23', '#ccb1fe', '#482971'])),
+  lagoon: one('Lagoon', 'dark', accent('#026565', '#015353', '#003e41', '#cef4f1', '#50ecdf', '#71f0e4', '#025351', '#a6f6ed'), named([
+    '#003038', '#00262c', '#013d46', '#00404a', '#d9eced', '#002a31', '#000000/45', '#000000/30', '#ebf6f7', '#aeced2',
+    '#c8f4ff/9', '#c8f4ff/13', '#c8f4ff/18', '#13505b', '#336a74', '#7ba3ab',
+    '#94ef80', '#264d28', '#fbcd68', '#57451e', '#ffaaa7', '#652a2d', '#713033', '#793437', '#d1b9fe', '#46376d'])),
+  ember: one('Ember', 'dark', accent('#a0340b', '#852b09', '#671e04', '#fee1d4', '#fe8f58', '#fe9f6d', '#67311b', '#febd97'), named([
+    '#391510', '#2b0e0a', '#481e18', '#4c201a', '#f4e4da', '#31120e', '#000000/50', '#000000/32', '#f8ece3', '#d8b9ac',
+    '#ffdccb/9', '#ffdccb/13', '#ffdccb/18', '#5f3129', '#7a493f', '#b48a7d',
+    '#ace48c', '#283f23', '#fed25f', '#573d0f', '#fea8ba', '#681731', '#751e3a', '#7f2340', '#d8b2f5', '#482c5e'])),
+  cobalt: { ...one('Cobalt', 'dark', accent('#775801', '#614500', '#4b3301', '#fbf0ba', '#fbda37', '#fce260', '#234485', '#fded95'), named([
+    '#0a2466', '#061b53', '#13317a', '#15337e', '#e4ebf9', '#071d58', '#000000/50', '#000000/32', '#f2f5fc', '#c1cdec',
+    '#d6e2ff/9', '#d6e2ff/13', '#d6e2ff/18', '#254590', '#3e60aa', '#8aa1d4',
+    '#86f09f', '#1c503c', '#ffbf81', '#624227', '#feaeb4', '#701a33', '#7c213b', '#852641', '#ebb9f7', '#5e2b7f'])), soft: '#9cc0ff' },
   // Glass: every colour here is solid and is what shows where see-through surfaces are off or can't be drawn. `glass` says
   // how much of each surface is left (in percent, light and dark) over the `wallpaper`, whose colours lie on the page colour.
   glass: {

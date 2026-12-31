@@ -112,7 +112,7 @@ const reached = {
   tab: '<button class="ui-tab" aria-selected="true">Details</button>', 'side item': '<a class="ui-side-item" href="#" aria-current="page">Inbox</a>', 'red menu item': '<button class="ui-option ui-option-danger">Delete</button>',
   row: '<button class="ui-row">Ada</button>', link: '<a class="ui-link" href="#">Read</a>', 'page number': '<button class="ui-page" aria-current="page">3</button>',
 };
-it.each(['default', 'signal', 'pine', 'glass'].flatMap((p) => ['light', 'dark'].map((t) => [p, t] as const)))('%s, %s: a control the keyboard is on stands out 3 to 1, and its words 4.5 to 1', async (palette, theme) => {
+it.each(['default', 'signal', 'pine', 'slate', 'cobalt', 'glass'].flatMap((p) => ['light', 'dark'].map((t) => [p, t] as const)))('%s, %s: a control the keyboard is on stands out 3 to 1, and its words 4.5 to 1', async (palette, theme) => {
   document.body.innerHTML = `<main data-palette="${palette}" data-theme="${theme}" style="padding:40px;background:var(--ui-page)">${Object.values(reached).join('<br>')}</main>`;
   const low: string[] = [], under = rgb(getComputedStyle(document.querySelector('main')!).backgroundColor);
   for (const [i, name] of Object.keys(reached).entries()) {

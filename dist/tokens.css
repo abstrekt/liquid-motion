@@ -107,6 +107,7 @@
   --ui-brand-dark-tint: #262b47;
   --ui-brand-dark-hover: #779cff;
   --ui-brand-dark-pressed: #94b1ff;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: initial;
 }
@@ -121,6 +122,7 @@
   --ui-brand-dark-tint: #242d47;
   --ui-brand-dark-hover: #69acff;
   --ui-brand-dark-pressed: #8bbfff;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: initial;
 }
@@ -135,6 +137,7 @@
   --ui-brand-dark-tint: #233044;
   --ui-brand-dark-hover: #61bcea;
   --ui-brand-dark-pressed: #85cbef;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: initial;
 }
@@ -149,6 +152,7 @@
   --ui-brand-dark-tint: #2e2b47;
   --ui-brand-dark-hover: #b09aff;
   --ui-brand-dark-pressed: #c2b1ff;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: initial;
 }
@@ -163,6 +167,7 @@
   --ui-brand-dark-tint: #37273b;
   --ui-brand-dark-hover: #f480ab;
   --ui-brand-dark-pressed: #f79cbe;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: initial;
 }
@@ -177,18 +182,19 @@
   --ui-brand-dark-tint: #393947;
   --ui-brand-dark-hover: #dcdde3;
   --ui-brand-dark-pressed: #c3c5ce;
+  --ui-own-soft: initial;
   --ui-own-focus: #3b3b3d;
   --ui-own-dark-focus: #cfcfd1;
 }
 
 /* --ui-brand-… are the accent itself; --ui-accent-… say what it is used for. Worked out from the accent above, so a project only sets the --ui-brand-… colours it wants to change. */
 :root, [data-accent] {
-  --ui-brand-soft: color-mix(in srgb, var(--ui-brand-main) 18%, transparent);
-  --ui-brand-soft-hover: color-mix(in srgb, var(--ui-brand-main) 24%, transparent);
-  --ui-brand-soft-pressed: color-mix(in srgb, var(--ui-brand-main) 30%, transparent);
-  --ui-brand-dark-soft: color-mix(in srgb, var(--ui-brand-dark) 20%, transparent);
-  --ui-brand-dark-soft-hover: color-mix(in srgb, var(--ui-brand-dark) 25%, transparent);
-  --ui-brand-dark-soft-pressed: color-mix(in srgb, var(--ui-brand-dark) 15%, transparent);
+  --ui-brand-soft: color-mix(in srgb, var(--ui-own-soft, var(--ui-brand-main)) 18%, transparent);
+  --ui-brand-soft-hover: color-mix(in srgb, var(--ui-own-soft, var(--ui-brand-main)) 24%, transparent);
+  --ui-brand-soft-pressed: color-mix(in srgb, var(--ui-own-soft, var(--ui-brand-main)) 30%, transparent);
+  --ui-brand-dark-soft: color-mix(in srgb, var(--ui-own-soft, var(--ui-brand-dark)) 20%, transparent);
+  --ui-brand-dark-soft-hover: color-mix(in srgb, var(--ui-own-soft, var(--ui-brand-dark)) 25%, transparent);
+  --ui-brand-dark-soft-pressed: color-mix(in srgb, var(--ui-own-soft, var(--ui-brand-dark)) 15%, transparent);
   --ui-brand-focus: var(--ui-own-focus, color-mix(in srgb, var(--ui-brand-main) 45%, #11111b));
   --ui-brand-dark-focus: var(--ui-own-dark-focus, color-mix(in srgb, var(--ui-brand-dark) 45%, #ffffff));
   --ui-focus: light-dark(var(--ui-brand-focus), var(--ui-brand-dark-focus));
@@ -243,6 +249,7 @@
   --ui-brand-dark-tint: #262b47;
   --ui-brand-dark-hover: #779cff;
   --ui-brand-dark-pressed: #94b1ff;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: initial;
 }
@@ -286,6 +293,7 @@
   --ui-brand-dark-tint: #4a2a24;
   --ui-brand-dark-hover: #f29a83;
   --ui-brand-dark-pressed: #f6b1a0;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: initial;
 }
@@ -329,6 +337,7 @@
   --ui-brand-dark-tint: #453619;
   --ui-brand-dark-hover: #f4c270;
   --ui-brand-dark-pressed: #f7d196;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: #b88b40;
 }
@@ -372,6 +381,7 @@
   --ui-brand-dark-tint: #453813;
   --ui-brand-dark-hover: #f5c157;
   --ui-brand-dark-pressed: #f8d284;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: #b88a2c;
 }
@@ -415,6 +425,7 @@
   --ui-brand-dark-tint: #4c2f1e;
   --ui-brand-dark-hover: #f8ac72;
   --ui-brand-dark-pressed: #fac096;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: initial;
 }
@@ -458,6 +469,7 @@
   --ui-brand-dark-tint: #303030;
   --ui-brand-dark-hover: #ffffff;
   --ui-brand-dark-pressed: #c4c4c4;
+  --ui-own-soft: initial;
   --ui-own-focus: #333333;
   --ui-own-dark-focus: #cfcfd1;
 }
@@ -501,6 +513,7 @@
   --ui-brand-dark-tint: #4d3128;
   --ui-brand-dark-hover: #e7ab92;
   --ui-brand-dark-pressed: #eebca8;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: initial;
 }
@@ -544,6 +557,7 @@
   --ui-brand-dark-tint: #1b3638;
   --ui-brand-dark-hover: #7ecfce;
   --ui-brand-dark-pressed: #9edbda;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: initial;
 }
@@ -588,6 +602,7 @@
   --ui-brand-dark-tint: #5a3024;
   --ui-brand-dark-hover: #ffe0d5;
   --ui-brand-dark-pressed: #ffece5;
+  --ui-own-soft: initial;
   --ui-own-focus: #814534;
   --ui-own-dark-focus: #cfaba1;
 }
@@ -632,6 +647,7 @@
   --ui-brand-dark-tint: #2a3c66;
   --ui-brand-dark-hover: #dae4ff;
   --ui-brand-dark-pressed: #e8eeff;
+  --ui-own-soft: initial;
   --ui-own-focus: #41588e;
   --ui-own-dark-focus: #a1aed1;
 }
@@ -676,6 +692,7 @@
   --ui-brand-dark-tint: #5d492f;
   --ui-brand-dark-hover: #ffdda8;
   --ui-brand-dark-pressed: #ffe8c4;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: #cfaa74;
 }
@@ -720,6 +737,7 @@
   --ui-brand-dark-tint: #66453a;
   --ui-brand-dark-hover: #ffd1bb;
   --ui-brand-dark-pressed: #ffdfd0;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: #cf9f8a;
 }
@@ -764,6 +782,7 @@
   --ui-brand-dark-tint: #232c4d;
   --ui-brand-dark-hover: #a9bcff;
   --ui-brand-dark-pressed: #c3d1ff;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: initial;
 }
@@ -808,6 +827,7 @@
   --ui-brand-dark-tint: #4a2338;
   --ui-brand-dark-hover: #f8b1d1;
   --ui-brand-dark-pressed: #fbc8de;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: #bc789a;
 }
@@ -852,6 +872,7 @@
   --ui-brand-dark-tint: #16314a;
   --ui-brand-dark-hover: #99d1f4;
   --ui-brand-dark-pressed: #b6def7;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: #6197bb;
 }
@@ -896,8 +917,279 @@
   --ui-brand-dark-tint: #35240f;
   --ui-brand-dark-hover: #e5b381;
   --ui-brand-dark-pressed: #efc99f;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: initial;
+}
+
+[data-palette=onyx] {
+  color-scheme: dark;
+  --ui-page: #000000;
+  --ui-card: #000000;
+  --ui-raised: #1c1d1b;
+  --ui-float: #222320;
+  --ui-inverse: #eeefe9;
+  --ui-on-inverse: #000000;
+  --ui-shadow-far: rgb(0 0 0 / 60%);
+  --ui-shadow-near: rgb(0 0 0 / 45%);
+  --ui-ink: #f3f4f0;
+  --ui-muted: #b6b9b0;
+  --ui-control: rgb(255 255 255 / 9%);
+  --ui-control-hover: rgb(255 255 255 / 14%);
+  --ui-control-pressed: rgb(255 255 255 / 20%);
+  --ui-line: #2d2f2a;
+  --ui-line-strong: #4c4e48;
+  --ui-line-control: #8a8d86;
+  --ui-green: #5de5a5;
+  --ui-green-tint: #073120;
+  --ui-yellow: #fcbe54;
+  --ui-yellow-tint: #3e2909;
+  --ui-red: #ff8386;
+  --ui-red-tint: #441318;
+  --ui-red-hover: #571c21;
+  --ui-red-pressed: #672329;
+  --ui-purple: #cdabfd;
+  --ui-purple-tint: #311f4f;
+}
+
+[data-palette=onyx] {
+  --ui-brand-main: #475f02;
+  --ui-brand-hover: #394d00;
+  --ui-brand-pressed: #293900;
+  --ui-brand-tint: #e7f6c9;
+  --ui-brand-dark: #c2f433;
+  --ui-brand-dark-text: #cdf857;
+  --ui-brand-dark-tint: #24300b;
+  --ui-brand-dark-hover: #cdf857;
+  --ui-brand-dark-pressed: #e1fd8e;
+  --ui-own-soft: initial;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: #9fc72e;
+}
+
+[data-palette=slate] {
+  color-scheme: dark;
+  --ui-page: #353941;
+  --ui-card: #282b32;
+  --ui-raised: #3f444c;
+  --ui-float: #42474f;
+  --ui-inverse: #e5e8ed;
+  --ui-on-inverse: #23272d;
+  --ui-shadow-far: rgb(0 0 0 / 40%);
+  --ui-shadow-near: rgb(0 0 0 / 26%);
+  --ui-ink: #f5f7f9;
+  --ui-muted: #ccd1da;
+  --ui-control: rgb(219 228 255 / 8%);
+  --ui-control-hover: rgb(219 228 255 / 12%);
+  --ui-control-pressed: rgb(219 228 255 / 17%);
+  --ui-line: #50555e;
+  --ui-line-strong: #696f79;
+  --ui-line-control: #a4abb8;
+  --ui-green: #9ceead;
+  --ui-green-tint: #31503c;
+  --ui-yellow: #f6d480;
+  --ui-yellow-tint: #5a4b2c;
+  --ui-red: #ffbebd;
+  --ui-red-tint: #693437;
+  --ui-red-hover: #72393c;
+  --ui-red-pressed: #7b3d40;
+  --ui-purple: #f0bdf2;
+  --ui-purple-tint: #5c3d61;
+}
+
+[data-palette=slate] {
+  --ui-brand-main: #6949ba;
+  --ui-brand-hover: #5839a1;
+  --ui-brand-pressed: #42277f;
+  --ui-brand-tint: #e9e4fe;
+  --ui-brand-dark: #c9b7fe;
+  --ui-brand-dark-text: #d2c3ff;
+  --ui-brand-dark-tint: #4e476b;
+  --ui-brand-dark-hover: #d2c3ff;
+  --ui-brand-dark-pressed: #ded3fe;
+  --ui-own-soft: initial;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: #9b8ec5;
+}
+
+[data-palette=plum] {
+  color-scheme: dark;
+  --ui-page: #38102d;
+  --ui-card: #2b0c22;
+  --ui-raised: #47183a;
+  --ui-float: #4a1a3d;
+  --ui-inverse: #f5e2ec;
+  --ui-on-inverse: #340f29;
+  --ui-shadow-far: rgb(0 0 0 / 50%);
+  --ui-shadow-near: rgb(0 0 0 / 32%);
+  --ui-ink: #f8eaf1;
+  --ui-muted: #d7b6c9;
+  --ui-control: rgb(255 214 240 / 9%);
+  --ui-control-hover: rgb(255 214 240 / 13%);
+  --ui-control-pressed: rgb(255 214 240 / 18%);
+  --ui-line: #5c2c4e;
+  --ui-line-strong: #774467;
+  --ui-line-control: #b087a0;
+  --ui-green: #94e997;
+  --ui-green-tint: #27452d;
+  --ui-yellow: #fbcd68;
+  --ui-yellow-tint: #563d16;
+  --ui-red: #ffa697;
+  --ui-red-tint: #651d17;
+  --ui-red-hover: #72241e;
+  --ui-red-pressed: #7e2a23;
+  --ui-purple: #ccb1fe;
+  --ui-purple-tint: #482971;
+}
+
+[data-palette=plum] {
+  --ui-brand-main: #9d1869;
+  --ui-brand-hover: #830f56;
+  --ui-brand-pressed: #660741;
+  --ui-brand-tint: #fedeec;
+  --ui-brand-dark: #ff98ca;
+  --ui-brand-dark-text: #fea9d1;
+  --ui-brand-dark-tint: #6a1f46;
+  --ui-brand-dark-hover: #fea9d1;
+  --ui-brand-dark-pressed: #fec4de;
+  --ui-own-soft: initial;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: #c4769e;
+}
+
+[data-palette=lagoon] {
+  color-scheme: dark;
+  --ui-page: #003038;
+  --ui-card: #00262c;
+  --ui-raised: #013d46;
+  --ui-float: #00404a;
+  --ui-inverse: #d9eced;
+  --ui-on-inverse: #002a31;
+  --ui-shadow-far: rgb(0 0 0 / 45%);
+  --ui-shadow-near: rgb(0 0 0 / 30%);
+  --ui-ink: #ebf6f7;
+  --ui-muted: #aeced2;
+  --ui-control: rgb(200 244 255 / 9%);
+  --ui-control-hover: rgb(200 244 255 / 13%);
+  --ui-control-pressed: rgb(200 244 255 / 18%);
+  --ui-line: #13505b;
+  --ui-line-strong: #336a74;
+  --ui-line-control: #7ba3ab;
+  --ui-green: #94ef80;
+  --ui-green-tint: #264d28;
+  --ui-yellow: #fbcd68;
+  --ui-yellow-tint: #57451e;
+  --ui-red: #ffaaa7;
+  --ui-red-tint: #652a2d;
+  --ui-red-hover: #713033;
+  --ui-red-pressed: #793437;
+  --ui-purple: #d1b9fe;
+  --ui-purple-tint: #46376d;
+}
+
+[data-palette=lagoon] {
+  --ui-brand-main: #026565;
+  --ui-brand-hover: #015353;
+  --ui-brand-pressed: #003e41;
+  --ui-brand-tint: #cef4f1;
+  --ui-brand-dark: #50ecdf;
+  --ui-brand-dark-text: #71f0e4;
+  --ui-brand-dark-tint: #025351;
+  --ui-brand-dark-hover: #71f0e4;
+  --ui-brand-dark-pressed: #a6f6ed;
+  --ui-own-soft: initial;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: #43c0b8;
+}
+
+[data-palette=ember] {
+  color-scheme: dark;
+  --ui-page: #391510;
+  --ui-card: #2b0e0a;
+  --ui-raised: #481e18;
+  --ui-float: #4c201a;
+  --ui-inverse: #f4e4da;
+  --ui-on-inverse: #31120e;
+  --ui-shadow-far: rgb(0 0 0 / 50%);
+  --ui-shadow-near: rgb(0 0 0 / 32%);
+  --ui-ink: #f8ece3;
+  --ui-muted: #d8b9ac;
+  --ui-control: rgb(255 220 203 / 9%);
+  --ui-control-hover: rgb(255 220 203 / 13%);
+  --ui-control-pressed: rgb(255 220 203 / 18%);
+  --ui-line: #5f3129;
+  --ui-line-strong: #7a493f;
+  --ui-line-control: #b48a7d;
+  --ui-green: #ace48c;
+  --ui-green-tint: #283f23;
+  --ui-yellow: #fed25f;
+  --ui-yellow-tint: #573d0f;
+  --ui-red: #fea8ba;
+  --ui-red-tint: #681731;
+  --ui-red-hover: #751e3a;
+  --ui-red-pressed: #7f2340;
+  --ui-purple: #d8b2f5;
+  --ui-purple-tint: #482c5e;
+}
+
+[data-palette=ember] {
+  --ui-brand-main: #a0340b;
+  --ui-brand-hover: #852b09;
+  --ui-brand-pressed: #671e04;
+  --ui-brand-tint: #fee1d4;
+  --ui-brand-dark: #fe8f58;
+  --ui-brand-dark-text: #fe9f6d;
+  --ui-brand-dark-tint: #67311b;
+  --ui-brand-dark-hover: #fe9f6d;
+  --ui-brand-dark-pressed: #febd97;
+  --ui-own-soft: initial;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: initial;
+}
+
+[data-palette=cobalt] {
+  color-scheme: dark;
+  --ui-page: #0a2466;
+  --ui-card: #061b53;
+  --ui-raised: #13317a;
+  --ui-float: #15337e;
+  --ui-inverse: #e4ebf9;
+  --ui-on-inverse: #071d58;
+  --ui-shadow-far: rgb(0 0 0 / 50%);
+  --ui-shadow-near: rgb(0 0 0 / 32%);
+  --ui-ink: #f2f5fc;
+  --ui-muted: #c1cdec;
+  --ui-control: rgb(214 226 255 / 9%);
+  --ui-control-hover: rgb(214 226 255 / 13%);
+  --ui-control-pressed: rgb(214 226 255 / 18%);
+  --ui-line: #254590;
+  --ui-line-strong: #3e60aa;
+  --ui-line-control: #8aa1d4;
+  --ui-green: #86f09f;
+  --ui-green-tint: #1c503c;
+  --ui-yellow: #ffbf81;
+  --ui-yellow-tint: #624227;
+  --ui-red: #feaeb4;
+  --ui-red-tint: #701a33;
+  --ui-red-hover: #7c213b;
+  --ui-red-pressed: #852641;
+  --ui-purple: #ebb9f7;
+  --ui-purple-tint: #5e2b7f;
+}
+
+[data-palette=cobalt] {
+  --ui-brand-main: #775801;
+  --ui-brand-hover: #614500;
+  --ui-brand-pressed: #4b3301;
+  --ui-brand-tint: #fbf0ba;
+  --ui-brand-dark: #fbda37;
+  --ui-brand-dark-text: #fce260;
+  --ui-brand-dark-tint: #234485;
+  --ui-brand-dark-hover: #fce260;
+  --ui-brand-dark-pressed: #fded95;
+  --ui-own-soft: #9cc0ff;
+  --ui-own-focus: initial;
+  --ui-own-dark-focus: #ccb231;
 }
 
 [data-palette=glass] {
@@ -949,6 +1241,7 @@
   --ui-brand-dark-tint: #22335f;
   --ui-brand-dark-hover: #b5ccff;
   --ui-brand-dark-pressed: #cbdbff;
+  --ui-own-soft: initial;
   --ui-own-focus: initial;
   --ui-own-dark-focus: #7a91c6;
 }
@@ -963,12 +1256,12 @@
   --ui-glass-drop: initial;
   --ui-glass-bead: initial;
   --ui-glass-scrim: initial;
-  --ui-brand-soft: color-mix(in srgb, var(--ui-brand-main) 18%, transparent);
-  --ui-brand-soft-hover: color-mix(in srgb, var(--ui-brand-main) 24%, transparent);
-  --ui-brand-soft-pressed: color-mix(in srgb, var(--ui-brand-main) 30%, transparent);
-  --ui-brand-dark-soft: color-mix(in srgb, var(--ui-brand-dark) 20%, transparent);
-  --ui-brand-dark-soft-hover: color-mix(in srgb, var(--ui-brand-dark) 25%, transparent);
-  --ui-brand-dark-soft-pressed: color-mix(in srgb, var(--ui-brand-dark) 15%, transparent);
+  --ui-brand-soft: color-mix(in srgb, var(--ui-own-soft, var(--ui-brand-main)) 18%, transparent);
+  --ui-brand-soft-hover: color-mix(in srgb, var(--ui-own-soft, var(--ui-brand-main)) 24%, transparent);
+  --ui-brand-soft-pressed: color-mix(in srgb, var(--ui-own-soft, var(--ui-brand-main)) 30%, transparent);
+  --ui-brand-dark-soft: color-mix(in srgb, var(--ui-own-soft, var(--ui-brand-dark)) 20%, transparent);
+  --ui-brand-dark-soft-hover: color-mix(in srgb, var(--ui-own-soft, var(--ui-brand-dark)) 25%, transparent);
+  --ui-brand-dark-soft-pressed: color-mix(in srgb, var(--ui-own-soft, var(--ui-brand-dark)) 15%, transparent);
   --ui-brand-focus: var(--ui-own-focus, color-mix(in srgb, var(--ui-brand-main) 45%, #11111b));
   --ui-brand-dark-focus: var(--ui-own-dark-focus, color-mix(in srgb, var(--ui-brand-dark) 45%, #ffffff));
   --ui-focus: light-dark(var(--ui-brand-focus), var(--ui-brand-dark-focus));
