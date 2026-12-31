@@ -1,6 +1,6 @@
 # Changes
 
-## Next
+## 0.7.0
 - **Six dark themes:** `data-palette` is also `onyx` (true black and lime), `slate` (a softer dark grey with pale violet), `plum` (deep plum and pink), `lagoon` (petrol and aqua), `ember` (dark rust and orange) or `cobalt` (strong blue and yellow). Each has one look and keeps its own accent.
 
 ## 0.6.0
